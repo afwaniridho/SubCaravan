@@ -1,0 +1,161 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  ALARM_COOLDOWN,
+  ALARM_WATCHDOG,
+  getJobCounts,
+  processNextJobItem,
+  retryFailedItems,
+  startJob,
+} from '../src/lib/jobEngine';
+import { getActiveJob, getSnapshots, type StorageBackend } from '../src/lib/storage';
+import type { ChannelRecord } from '../src/lib/types';
+
+function createMemoryStorage(): StorageBackend {
+  const store = new Map<string, unknown>();
+  return {
+    async get(keys) {
+      const out: Record<string, unknown> = {};
+      for (const k of keys) {
+        if (store.has(k)) out[k] = store.get(k);
+      }
+      return out;
+    },
+    async set(items) {
+      for (const [k, v] of Object.entries(items)) {
+        store.set(k, v);
+      }
+    },
+    async remove(keys) {
+      for (const k of keys) {
+        store.delete(k);
+      }
+    },
+  };
+}
+
+const CHANNELS: ChannelRecord[] = [
+  { channelId: 'UC1111111111111111111111', title: 'Channel One' },
+  { channelId: 'UC2222222222222222222222', title: 'Channel Two' },
+  { channelId: 'UC3333333333333333333333', title: 'Channel Three' },
+];
+
+describe('jobEngine', () => {
+  it('updates items by exact index so an earlier failure is never overwritten by a later success', async () => {
+    const storage = createMemoryStorage();
+    await startJob(
+      {
+        action: 'subscribe',
+        channels: CHANNELS,
+        bellSync: 'keep-default',
+        pacing: {
+          preset: 'safe',
+          minDelayMs: 500,
+          maxDelayMs: 500,
+          batchPauseEvery: 0,
+          batchPauseMs: 0,
+        },
+      },
+      { storage },
+    );
+
+    const executeItem = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, errorCode: 'NOT_FOUND', errorMessage: 'Missing channel' })
+      .mockResolvedValueOnce({ ok: true })
+      .mockResolvedValueOnce({ ok: true, skipped: true });
+
+    await processNextJobItem({ storage, executeItem });
+    await processNextJobItem({ storage, executeItem });
+    const finalOutcome = await processNextJobItem({ storage, executeItem });
+
+    expect(finalOutcome.shouldContinue).toBe(false);
+    expect(finalOutcome.job?.status).toBe('completed');
+    expect(finalOutcome.job?.items[0]?.status).toBe('failed');
+    expect(finalOutcome.job?.items[1]?.status).toBe('success');
+    expect(finalOutcome.job?.items[2]?.status).toBe('skipped');
+
+    const counts = getJobCounts(finalOutcome.job!);
+    expect(counts).toMatchObject({ total: 3, succeeded: 1, skipped: 1, failed: 1, pending: 0 });
+
+    const retried = await retryFailedItems(finalOutcome.job!.id, { storage });
+    expect(retried?.items[0]?.status).toBe('pending');
+    expect(retried?.items[1]?.status).toBe('success');
+    expect(retried?.items[2]?.status).toBe('skipped');
+  });
+
+  it('auto-pauses on DAILY_CAP, schedules cooldown alarm, and preserves remaining items', async () => {
+    const storage = createMemoryStorage();
+    const onScheduleAlarm = vi.fn();
+    const onClearAlarm = vi.fn();
+    const onNotify = vi.fn();
+
+    await startJob(
+      {
+        action: 'subscribe',
+        channels: CHANNELS,
+        bellSync: 'keep-default',
+        pacing: {
+          preset: 'safe',
+          minDelayMs: 500,
+          maxDelayMs: 500,
+          batchPauseEvery: 0,
+          batchPauseMs: 0,
+        },
+      },
+      { storage, onScheduleAlarm },
+    );
+
+    const executeItem = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true })
+      .mockResolvedValueOnce({ ok: false, errorCode: 'DAILY_CAP', errorMessage: 'Limit reached' });
+
+    await processNextJobItem({ storage, executeItem });
+    const paused = await processNextJobItem({
+      storage,
+      executeItem,
+      onScheduleAlarm,
+      onClearAlarm,
+      onNotify,
+      now: () => 1000000,
+    });
+
+    expect(paused.shouldContinue).toBe(false);
+    expect(paused.job?.status).toBe('rate_limited');
+    expect(paused.job?.items[0]?.status).toBe('success');
+    expect(paused.job?.items[1]?.status).toBe('rate_limited');
+    expect(paused.job?.items[2]?.status).toBe('pending');
+    expect(onClearAlarm).toHaveBeenCalledWith(ALARM_WATCHDOG);
+    expect(onScheduleAlarm).toHaveBeenCalledWith(ALARM_COOLDOWN, { delayInMinutes: 1440 });
+    expect(onNotify).toHaveBeenCalledTimes(1);
+  });
+
+  it('automatically saves a pre-unsubscribe backup snapshot before unsubscribing', async () => {
+    const storage = createMemoryStorage();
+    const job = await startJob(
+      {
+        action: 'unsubscribe',
+        channels: CHANNELS,
+        bellSync: 'keep-default',
+        pacing: {
+          preset: 'safe',
+          minDelayMs: 500,
+          maxDelayMs: 500,
+          batchPauseEvery: 0,
+          batchPauseMs: 0,
+        },
+        targetAccountTitle: 'Personal',
+      },
+      { storage },
+    );
+
+    const snapshots = await getSnapshots(storage);
+    expect(snapshots).toHaveLength(1);
+    expect(snapshots[0]?.source).toBe('pre-unsubscribe-backup');
+    expect(snapshots[0]?.channels).toHaveLength(3);
+    expect(job.backupSnapshotId).toBe(snapshots[0]?.id);
+
+    const active = await getActiveJob(storage);
+    expect(active?.id).toBe(job.id);
+  });
+});

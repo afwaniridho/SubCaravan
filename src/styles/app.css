@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --sc-bg-light: #f5f5f7;
+  --sc-bg-dark: #101113;
+  --sc-surface-light: #ffffff;
+  --sc-surface-dark: #1b1c20;
+  --sc-surface-subtle-light: #f0f1f4;
+  --sc-surface-subtle-dark: #25272d;
+  --sc-text-light: #111214;
+  --sc-text-dark: #f4f5f7;
+  --sc-muted-light: #636773;
+  --sc-muted-dark: #9ca1ae;
+  --sc-border-light: oklch(0 0 0 / 0.08);
+  --sc-border-dark: oklch(1 0 0 / 0.1);
+  --sc-accent-light: #d91b42;
+  --sc-accent-dark: #fb4b68;
+  --sc-accent-soft-light: oklch(0.58 0.22 14 / 0.11);
+  --sc-accent-soft-dark: oklch(0.68 0.21 14 / 0.18);
+  --sc-success-light: #0f8a5f;
+  --sc-success-dark: #34d399;
+  --sc-warn-light: #b45309;
+  --sc-warn-dark: #fbbf24;
+  --sc-avatar-ring-light: oklch(0 0 0 / 0.1);
+  --sc-avatar-ring-dark: oklch(1 0 0 / 0.1);
+
+  --sc-bg: var(--sc-bg-light);
+  --sc-surface: var(--sc-surface-light);
+  --sc-surface-subtle: var(--sc-surface-subtle-light);
+  --sc-text: var(--sc-text-light);
+  --sc-muted: var(--sc-muted-light);
+  --sc-border: var(--sc-border-light);
+  --sc-accent: var(--sc-accent-light);
+  --sc-accent-soft: var(--sc-accent-soft-light);
+  --sc-success: var(--sc-success-light);
+  --sc-warn: var(--sc-warn-light);
+  --sc-avatar-ring: var(--sc-avatar-ring-light);
+  --sc-shadow-card: 0 1px 2px oklch(0 0 0 / 0.05), 0 6px 20px oklch(0 0 0 / 0.04);
+  --sc-shadow-popover: 0 10px 30px oklch(0 0 0 / 0.16), 0 1px 3px oklch(0 0 0 / 0.08);
+
+  --radius-card: 16px;
+  --radius-inner: 10px;
+  --radius-pill: 9999px;
+
+  --sc-scrollbar-thumb: #b4b8c2;
+  --sc-scrollbar-track: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sc-bg: var(--sc-bg-dark);
+    --sc-surface: var(--sc-surface-dark);
+    --sc-surface-subtle: var(--sc-surface-subtle-dark);
+    --sc-text: var(--sc-text-dark);
+    --sc-muted: var(--sc-muted-dark);
+    --sc-border: var(--sc-border-dark);
+    --sc-accent: var(--sc-accent-dark);
+    --sc-accent-soft: var(--sc-accent-soft-dark);
+    --sc-success: var(--sc-success-dark);
+    --sc-warn: var(--sc-warn-dark);
+    --sc-avatar-ring: var(--sc-avatar-ring-dark);
+    --sc-shadow-card: 0 1px 0 oklch(1 0 0 / 0.05), 0 8px 24px oklch(0 0 0 / 0.35);
+    --sc-shadow-popover: 0 18px 40px oklch(0 0 0 / 0.55), 0 1px 0 oklch(1 0 0 / 0.08);
+    --sc-scrollbar-thumb: #4b505d;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --sc-bg: light-dark(var(--sc-bg-light), var(--sc-bg-dark));
+    --sc-surface: light-dark(var(--sc-surface-light), var(--sc-surface-dark));
+    --sc-surface-subtle: light-dark(var(--sc-surface-subtle-light), var(--sc-surface-subtle-dark));
+    --sc-text: light-dark(var(--sc-text-light), var(--sc-text-dark));
+    --sc-muted: light-dark(var(--sc-muted-light), var(--sc-muted-dark));
+    --sc-border: light-dark(var(--sc-border-light), var(--sc-border-dark));
+    --sc-accent: light-dark(var(--sc-accent-light), var(--sc-accent-dark));
+    --sc-accent-soft: light-dark(var(--sc-accent-soft-light), var(--sc-accent-soft-dark));
+    --sc-success: light-dark(var(--sc-success-light), var(--sc-success-dark));
+    --sc-warn: light-dark(var(--sc-warn-light), var(--sc-warn-dark));
+    --sc-avatar-ring: light-dark(var(--sc-avatar-ring-light), var(--sc-avatar-ring-dark));
+    --sc-scrollbar-thumb: light-dark(#b4b8c2, #4b505d);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --sc-shadow-card: 0 1px 0 oklch(1 0 0 / 0.05), 0 8px 24px oklch(0 0 0 / 0.35);
+  --sc-shadow-popover: 0 18px 40px oklch(0 0 0 / 0.55), 0 1px 0 oklch(1 0 0 / 0.08);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --sc-shadow-card: 0 1px 2px oklch(0 0 0 / 0.05), 0 6px 20px oklch(0 0 0 / 0.04);
+  --sc-shadow-popover: 0 10px 30px oklch(0 0 0 / 0.16), 0 1px 3px oklch(0 0 0 / 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--sc-bg);
+  color: var(--sc-text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  accent-color: var(--sc-accent);
+}
+
+.sc-card {
+  background-color: var(--sc-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--sc-shadow-card);
+  border: 1px solid var(--sc-border);
+}
+
+.sc-inner {
+  border-radius: var(--radius-inner);
+}
+
+.avatar-ring {
+  outline: 1px solid var(--sc-avatar-ring);
+  outline-offset: -1px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile button press and hover discipline */
+.sc-btn {
+  transition-property: transform, opacity, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sc-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sc-btn-hover:hover:not(:disabled) {
+    filter: brightness(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-btn {
+    transition-property: opacity, background-color, border-color;
+  }
+  .sc-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Scrollbar styling */
+.sc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sc-scrollbar-thumb) var(--sc-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .sc-scroll {
+    scrollbar-width: auto;
+  }
+  .sc-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .sc-scroll::-webkit-scrollbar-thumb {
+    background: var(--sc-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .sc-scroll::-webkit-scrollbar-track {
+    background: var(--sc-scrollbar-track);
+  }
+}
+
+/* Native <dialog> modal styling */
+dialog.sc-dialog {
+  border: 1px solid var(--sc-border);
+  border-radius: var(--radius-card);
+  background-color: var(--sc-surface);
+  color: var(--sc-text);
+  box-shadow: var(--sc-shadow-popover);
+  padding: 0;
+  max-width: min(440px, calc(100vw - 24px));
+  width: 100%;
+  margin: auto;
+}
+
+dialog.sc-dialog[open] {
+  display: block;
+}
+
+dialog.sc-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.sc-dialog::backdrop {
+  background: oklch(0 0 0 / 0.42);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <progress> styling with separate vendor rules */
+progress.sc-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--sc-surface-subtle);
+  container-type: inline-size;
+  --sc-indeterminate-size: 30%;
+  --sc-indeterminate-duration: 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.sc-progress {
+    --sc-indeterminate-duration: 8s;
+  }
+}
+
+progress.sc-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.sc-progress::-webkit-progress-value {
+  background: var(--sc-accent);
+  border-radius: 9999px;
+  transition: inline-size 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: var(--sc-progress-anim, revert-rule);
+}
+
+progress.sc-progress::-moz-progress-bar {
+  background: var(--sc-accent);
+  border-radius: 9999px;
+  transition: inline-size 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: var(--sc-progress-anim, revert-rule);
+}
+
+progress.sc-progress:indeterminate {
+  --sc-progress-anim: sc-progress-indeterminate var(--sc-indeterminate-duration) infinite linear;
+}
+
+@keyframes sc-progress-indeterminate {
+  from,
+  to {
+    inline-size: var(--sc-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
+}

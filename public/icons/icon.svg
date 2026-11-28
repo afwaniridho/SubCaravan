@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="32" x2="432" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB4B68"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="256" y1="24" x2="256" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="drop" x="80" y="96" width="352" height="332" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#58061F" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="232" rx="112" fill="url(#sheen)"/>
+  <rect x="25.5" y="25.5" width="461" height="461" rx="110.5" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="3"/>
+  <g filter="url(#drop)">
+    <rect x="116" y="144" width="196" height="196" rx="44" fill="#FFFFFF" fill-opacity="0.34"/>
+    <rect x="166" y="172" width="230" height="196" rx="46" fill="#FFFFFF"/>
+    <path d="M242 232L318 270L242 308V232Z" fill="#E11D48"/>
+    <path d="M132 242H194M178 222L198 242L178 262" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

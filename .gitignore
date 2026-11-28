@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build & WXT artifacts
+dist/
+.output/
+.wxt/
+coverage/
+
+# Packaged extension archives & signing keys
+*.zip
+*.crx
+*.xpi
+*.nex
+*.pem
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
