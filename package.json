@@ -39,8 +39,9 @@
     "zip:firefox": "wxt zip -b firefox --mv3",
     "lint": "biome check src entrypoints tests scripts",
     "format": "biome format --write src entrypoints tests scripts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
+    "postinstall": "wxt prepare",
     "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
