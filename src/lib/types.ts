@@ -158,6 +158,13 @@ export const UserSettingsSchema = z.object({
 });
 export type UserSettings = z.infer<typeof UserSettingsSchema>;
 
+export const RatingPromptStateSchema = z.object({
+  dismissed: z.boolean(),
+  rated: z.boolean(),
+  completedActions: z.number().int().nonnegative(),
+});
+export type RatingPromptState = z.infer<typeof RatingPromptStateSchema>;
+
 export type StartJobPayload = {
   action: JobAction;
   channels: ChannelRecord[];

@@ -173,7 +173,7 @@ async function runJobLoopStep(): Promise<void> {
 }
 
 export default defineBackground(() => {
-  chrome.runtime.onInstalled.addListener(async () => {
+  chrome.runtime.onInstalled.addListener(async (details) => {
     try {
       await chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true });
     } catch {
@@ -182,6 +182,13 @@ export default defineBackground(() => {
     const existing = await chrome.storage.local.get('subcaravan:v1:settings');
     if (!existing['subcaravan:v1:settings']) {
       await saveSettings(DEFAULT_SETTINGS);
+    }
+    if (details.reason === 'install') {
+      try {
+        await chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+      } catch {
+        // Ignore tab creation failures during headless installs
+      }
     }
   });
 

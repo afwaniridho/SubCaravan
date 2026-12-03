@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - YouTube™ 구독 채널 이전·백업·일괄 구독 취소"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "YouTube 구독 목록을 다른 계정으로 이전, 백업, CSV/OPML 내보내기 및 일괄 구독 취소하세요. 스마트 비교, Google Takeout 가져오기 지원, 100% 로컬."
+  },
+  "actionTitle": {
+    "message": "SubCaravan 열기"
+  }
+}

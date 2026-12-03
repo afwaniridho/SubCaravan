@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - 转移、导出备份与批量管理 YouTube™ 订阅频道"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "跨账号一键转移、备份、导出与批量取消订阅 YouTube 频道。支持智能对比、Google Takeout 导入、RSS OPML 导出与限流续传，100% 本地隐私运行。"
+  },
+  "actionTitle": {
+    "message": "打开 SubCaravan"
+  }
+}

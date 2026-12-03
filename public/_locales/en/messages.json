@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "SubCaravan - Transfer, Export & Manage Subscriptions for YouTube™",
+    "description": "Extension name shown in the browser and web store"
+  },
+  "appShortName": {
+    "message": "SubCaravan",
+    "description": "Short extension name (max 12 chars)"
+  },
+  "appDesc": {
+    "message": "Transfer, export, back up & bulk unsubscribe YouTube subscriptions across accounts. Smart diff, Takeout/OPML import, 100% local.",
+    "description": "Short store summary (max 132 chars)"
+  },
+  "actionTitle": {
+    "message": "Open SubCaravan",
+    "description": "Toolbar action tooltip"
+  }
+}

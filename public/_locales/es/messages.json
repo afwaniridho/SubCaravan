@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - Transferir y Exportar Suscripciones para YouTube™"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "Transfiere, exporta, respalda y cancela suscripciones de YouTube en lote entre cuentas. Smart Diff, Takeout/OPML y 100% local."
+  },
+  "actionTitle": {
+    "message": "Abrir SubCaravan"
+  }
+}

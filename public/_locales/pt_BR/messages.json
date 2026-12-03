@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - Transferir e Exportar Inscrições para YouTube™"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "Transfira, exporte, salve backup e cancele inscrições do YouTube em massa entre contas. Smart Diff, Takeout/OPML e 100% local."
+  },
+  "actionTitle": {
+    "message": "Abrir SubCaravan"
+  }
+}

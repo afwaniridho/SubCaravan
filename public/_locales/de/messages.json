@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - Abos übertragen, exportieren & verwalten für YouTube™"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "YouTube-Abos zwischen Konten übertragen, sichern, exportieren & gesammelt deabonnieren. Smart Diff, Takeout/OPML, 100% lokal."
+  },
+  "actionTitle": {
+    "message": "SubCaravan öffnen"
+  }
+}

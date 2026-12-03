@@ -1,10 +1,18 @@
 import { Archive, ArrowUpRight, Download, Search, Trash2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { exportToCsv, exportToJson, exportToOpml, triggerDownload } from '../lib/importExport';
 import { formatRelativeDate } from '../lib/runtime';
-import { deleteSnapshot } from '../lib/storage';
-import type { Snapshot } from '../lib/types';
+import {
+  DEFAULT_RATING_PROMPT_STATE,
+  deleteSnapshot,
+  dismissRatingPrompt,
+  getRatingPromptState,
+  recordSuccessfulOutcome,
+  shouldShowRatingPrompt,
+} from '../lib/storage';
+import type { RatingPromptState, Snapshot } from '../lib/types';
 import { ConfirmDialog } from './ConfirmDialog';
+import { RatingBanner } from './RatingBanner';
 
 interface SnapshotsViewProps {
   snapshots: Snapshot[];
@@ -15,6 +23,16 @@ interface SnapshotsViewProps {
 export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: SnapshotsViewProps) {
   const [query, setQuery] = useState('');
   const [deleteTarget, setDeleteTarget] = useState<Snapshot | null>(null);
+  const [ratingState, setRatingState] = useState<RatingPromptState>(DEFAULT_RATING_PROMPT_STATE);
+
+  useEffect(() => {
+    void getRatingPromptState().then(setRatingState);
+  }, []);
+
+  const handleExportDownload = (filename: string, content: string, mime: string) => {
+    triggerDownload(filename, content, mime);
+    void recordSuccessfulOutcome(1).then(setRatingState);
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,7 +103,7 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
                     <button
                       type="button"
                       onClick={() =>
-                        triggerDownload(
+                        handleExportDownload(
                           `${slug}.csv`,
                           exportToCsv(snap.channels),
                           'text/csv;charset=utf-8',
@@ -99,7 +117,7 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
                     <button
                       type="button"
                       onClick={() =>
-                        triggerDownload(
+                        handleExportDownload(
                           `${slug}.json`,
                           exportToJson(snap),
                           'application/json;charset=utf-8',
@@ -113,7 +131,7 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
                     <button
                       type="button"
                       onClick={() =>
-                        triggerDownload(
+                        handleExportDownload(
                           `${slug}.opml`,
                           exportToOpml(snap.channels, snap.name),
                           'text/x-opml;charset=utf-8',
@@ -139,6 +157,13 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
             );
           })}
         </div>
+      )}
+
+      {shouldShowRatingPrompt(ratingState) && (
+        <RatingBanner
+          onRate={() => void dismissRatingPrompt(true).then(setRatingState)}
+          onDismiss={() => void dismissRatingPrompt(false).then(setRatingState)}
+        />
       )}
 
       <ConfirmDialog

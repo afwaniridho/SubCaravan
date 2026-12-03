@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - YouTube™ 登録チャンネル移行・バックアップ・一括解除"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "YouTubeの登録チャンネルを別アカウントへ移行・バックアップ・CSV/OPML出力・一括登録解除。スマート差分比較やGoogle Takeout取込対応、完全ローカル動作。"
+  },
+  "actionTitle": {
+    "message": "SubCaravan を開く"
+  }
+}
