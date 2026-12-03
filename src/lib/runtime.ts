@@ -26,6 +26,16 @@ export function formatRelativeDate(timestamp: number): string {
   }).format(new Date(timestamp));
 }
 
+export const CHROME_WEB_STORE_URL =
+  'https://chromewebstore.google.com/detail/subcaravan/nlckeoeiajekbeioojdnihcmleilejjl';
+
+export const FIREFOX_ADDONS_URL = 'https://addons.mozilla.org/firefox/addon/subcaravan/';
+
+export function getStoreReviewUrl(): string {
+  const isFirefox = typeof navigator !== 'undefined' && /Firefox/i.test(navigator.userAgent);
+  return isFirefox ? `${FIREFOX_ADDONS_URL}reviews/` : `${CHROME_WEB_STORE_URL}/reviews`;
+}
+
 export function formatDurationMs(ms: number): string {
   const totalSec = Math.max(0, Math.round(ms / 1000));
   if (totalSec < 60) return `${totalSec}s`;

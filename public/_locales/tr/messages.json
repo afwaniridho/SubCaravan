@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "SubCaravan - YouTube™ için Abonelik Aktarma, Yedekleme ve Yönetim"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "YouTube aboneliklerini hesaplar arası aktarın, yedekleyin, dışa aktarın ve toplu abonelikten çıkın. Takeout/OPML, %100 yerel."
+  },
+  "actionTitle": {
+    "message": "SubCaravan'ı Aç"
+  }
+}

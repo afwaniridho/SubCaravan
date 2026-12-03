@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>SubCaravan — Free Extension to Transfer, Export &amp; Manage Subscriptions for YouTube™</title>
+    <meta
+      name="description"
+      content="Transfer, export, back up, and bulk unsubscribe YouTube subscriptions across personal and Brand Accounts. Import localized Google Takeout .zip/.csv, export RSS OPML, Smart Diff, and adaptive rate-limit resume — 100% local &amp; open source."
+    />
+    <meta
+      name="keywords"
+      content="transfer youtube subscriptions, move youtube subscriptions to another account, export youtube subscriptions, import google takeout subscriptions csv, bulk unsubscribe youtube, youtube subscription manager, youtube subscriptions to opml, rss opml youtube, chrome extension, firefox addon"
+    />
+    <link rel="canonical" href="https://afwaniridho.github.io/subcaravan/" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="SubCaravan — Transfer, Export &amp; Manage Subscriptions for YouTube™"
+    />
+    <meta
+      property="og:description"
+      content="Move, back up, diff, and bulk unsubscribe YouTube subscriptions across accounts with Smart Diff, localized Google Takeout import, RSS OPML export, and adaptive rate-limit resume — free &amp; 100% local."
+    />
+    <meta property="og:url" content="https://afwaniridho.github.io/subcaravan/" />
+    <meta
+      property="og:image"
+      content="https://afwaniridho.github.io/subcaravan/assets/social-preview.png"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SubCaravan — Free YouTube™ Subscription Transfer, Backup &amp; Manager"
+    />
+    <meta
+      name="twitter:description"
+      content="Transfer YouTube subscriptions across personal &amp; Brand Accounts, import any Google Takeout .zip/.csv, export RSS OPML, or bulk unsubscribe safely — 100% local in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://afwaniridho.github.io/subcaravan/assets/social-preview.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "SubCaravan - Transfer, Export & Manage Subscriptions for YouTube™",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome, Edge, Brave, Firefox",
+            "url": "https://afwaniridho.github.io/subcaravan/",
+            "downloadUrl": "https://chromewebstore.google.com/detail/subcaravan/nlckeoeiajekbeioojdnihcmleilejjl",
+            "softwareVersion": "1.1.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "Free, open-source, local-first browser extension to transfer, back up, export (CSV, JSON, RSS OPML), diff, and safely bulk unsubscribe YouTube channel subscriptions across personal and Brand Accounts with zero API setup.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I import Google Takeout subscriptions.csv into a new YouTube account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download your Google Takeout archive, sign in to your destination YouTube account, open SubCaravan, and drop the Takeout .zip or subscriptions.csv file directly into the importer. SubCaravan reads Takeout files in any Google account language, compares them against your target account with Smart Diff, and subscribes safely in the background."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does SubCaravan support YouTube Brand Accounts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. SubCaravan automatically detects whether your active YouTube tab is a personal Google channel or a Brand Account, so you can capture and transfer subscriptions cleanly between personal accounts, work accounts, and Brand Accounts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does YouTube pause large subscription transfers around 75 channels per day?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "YouTube enforces a daily anti-spam cap on new subscriptions (typically around 75 channels per day). SubCaravan uses adaptive jittered pacing, detects rate limits automatically, saves your remaining queue locally, and alerts you when the cooldown ends so you can resume right where you left off."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export YouTube subscriptions to RSS (OPML), CSV, or JSON for NewPipe or Grayjay?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Any captured or imported snapshot can be exported in one click to CSV, JSON, or standard RSS-ready OPML feeds compatible with RSS readers, NewPipe, Grayjay, and other tools."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does SubCaravan collect my data or require a Google Cloud API key?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. SubCaravan requires zero API keys or OAuth setup and runs 100% locally inside your browser. No subscription lists, account details, or analytics are ever transmitted to external servers."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg-light: #f5f5f7;
+        --bg-dark: #101113;
+        --surface-light: #ffffff;
+        --surface-dark: #191a1f;
+        --subtle-light: #eceef2;
+        --subtle-dark: #23252c;
+        --text-light: #111214;
+        --text-dark: #f4f5f7;
+        --muted-light: #595e6b;
+        --muted-dark: #9ca1ae;
+        --border-light: rgba(17, 18, 20, 0.1);
+        --border-dark: rgba(255, 255, 255, 0.11);
+        --accent-light: #d91b42;
+        --accent-dark: #fb4b68;
+        --accent-soft-light: rgba(217, 27, 66, 0.1);
+        --accent-soft-dark: rgba(251, 75, 104, 0.18);
+        --success-light: #0f8a5f;
+        --success-dark: #34d399;
+
+        --bg: var(--bg-light);
+        --surface: var(--surface-light);
+        --subtle: var(--subtle-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --border: var(--border-light);
+        --accent: var(--accent-light);
+        --accent-soft: var(--accent-soft-light);
+        --success: var(--success-light);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: var(--bg-dark);
+          --surface: var(--surface-dark);
+          --subtle: var(--subtle-dark);
+          --text: var(--text-dark);
+          --muted: var(--muted-dark);
+          --border: var(--border-dark);
+          --accent: var(--accent-dark);
+          --accent-soft: var(--accent-soft-dark);
+          --success: var(--success-dark);
+        }
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --bg: light-dark(var(--bg-light), var(--bg-dark));
+          --surface: light-dark(var(--surface-light), var(--surface-dark));
+          --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+          --text: light-dark(var(--text-light), var(--text-dark));
+          --muted: light-dark(var(--muted-light), var(--muted-dark));
+          --border: light-dark(var(--border-light), var(--border-dark));
+          --accent: light-dark(var(--accent-light), var(--accent-dark));
+          --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+          --success: light-dark(var(--success-light), var(--success-dark));
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui,
+          sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        accent-color: var(--accent);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      header.site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 64px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .nav-links a {
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 11px;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: opacity 150ms ease, transform 150ms ease;
+      }
+
+      .btn:hover {
+        opacity: 0.92;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-sm {
+        padding: 8px 14px;
+        font-size: 13.5px;
+        border-radius: 9px;
+      }
+
+      .hero {
+        padding: 72px 0 48px;
+        text-align: center;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        margin: 0 auto;
+        max-width: 820px;
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+      }
+
+      .hero p.lead {
+        margin: 18px auto 0;
+        max-width: 680px;
+        font-size: 17.5px;
+        color: var(--muted);
+      }
+
+      .cta-row {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .trust-note {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .hero-media {
+        margin-top: 40px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      section.block {
+        padding: 56px 0;
+      }
+
+      section.block h2 {
+        margin: 0 0 10px;
+        font-size: clamp(24px, 3vw, 32px);
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+      }
+
+      section.block p.section-sub {
+        margin: 0 0 28px;
+        color: var(--muted);
+        max-width: 660px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16.5px;
+        letter-spacing: -0.015em;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .shot-figure {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .shot-figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .shot-figure figcaption {
+        padding: 14px 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+
+      th,
+      td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      th {
+        background: var(--subtle);
+        font-weight: 700;
+      }
+
+      .accordion details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+
+      .accordion summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 20px;
+        font-weight: 600;
+        font-size: 15.5px;
+        cursor: pointer;
+      }
+
+      .accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .accordion summary::before {
+        content: "▸";
+        display: inline-block;
+        color: var(--accent);
+        flex-shrink: 0;
+        transform: rotate(0deg);
+      }
+
+      .accordion details[open] > summary::before {
+        transform: rotate(90deg);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .accordion summary::before {
+          transition: transform 0.2s ease;
+        }
+      }
+
+      .accordion .answer {
+        padding: 0 20px 18px 40px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .cta-banner {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px 28px;
+        text-align: center;
+      }
+
+      .cta-banner h2 {
+        margin: 0 0 10px;
+      }
+
+      .cta-banner p {
+        margin: 0 auto 22px;
+        max-width: 580px;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 32px;
+        padding: 32px 0 48px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 680px) {
+        .nav-links a.hide-sm {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          <span>SubCaravan</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#compare">Why SubCaravan</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a class="hide-sm" href="https://github.com/afwaniridho/subcaravan">GitHub</a>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://chromewebstore.google.com/detail/subcaravan/nlckeoeiajekbeioojdnihcmleilejjl"
+          >
+            Add to Chrome
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="pill">Free · Open Source · 100% Local in Browser</span>
+        <h1>Transfer, export &amp; manage YouTube™ subscriptions cleanly.</h1>
+        <p class="lead">
+          Move subscriptions across Personal and Brand Accounts, import localized Google Takeout
+          <code>.zip</code> or <code>.csv</code> archives, export RSS-ready OPML backups, or bulk
+          unsubscribe safely — with Smart Diff, adaptive rate-limit resume, and zero API setup.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://chromewebstore.google.com/detail/subcaravan/nlckeoeiajekbeioojdnihcmleilejjl"
+          >
+            Add to Chrome — Free
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/afwaniridho/subcaravan/releases"
+          >
+            Download for Edge &amp; Firefox
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/afwaniridho/subcaravan">
+            View Source on GitHub
+          </a>
+        </div>
+        <p class="trust-note">
+          Works in Chrome, Edge, Brave &amp; Firefox · Zero telemetry · Zero Google Cloud API keys
+        </p>
+
+        <div class="hero-media">
+          <img
+            src="assets/hero-smart-diff.png"
+            alt="SubCaravan Smart Diff workspace comparing YouTube subscriptions across accounts"
+            width="1280"
+            height="800"
+          />
+        </div>
+      </section>
+
+      <section id="features" class="block">
+        <h2>Everything YouTube forgot to build for subscriptions</h2>
+        <p class="section-sub">
+          Designed for creators, power viewers, and anyone switching Google accounts or migrating
+          to RSS readers.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Full Account &amp; Brand Account Capture</h3>
+            <p>
+              Reads every subscribed channel directly from your active YouTube session in seconds,
+              including Brand Accounts, in any YouTube UI language.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Non-Destructive Smart Diff</h3>
+            <p>
+              Compare any saved snapshot or Takeout file against your target account so channels
+              you already subscribe to are skipped automatically.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Universal Google Takeout &amp; OPML</h3>
+            <p>
+              Drop any Google Takeout <code>.zip</code>, <code>subscriptions.csv</code>,
+              <code>.json</code>, or <code>.opml</code> file in any language, and export RSS-ready
+              OPML or CSV backups anytime.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Adaptive Pacing &amp; Multi-Day Resume</h3>
+            <p>
+              Uses Safe or Balanced jittered pacing, automatically pauses if YouTube triggers a
+              daily subscribe cap, and notifies you when ready to continue.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Safe Bulk Unsubscribe + Auto-Backup</h3>
+            <p>
+              Clean up hundreds of channels with explicit confirmation and an automatic local
+              Pre-Unsubscribe Backup snapshot saved before anything is removed.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Notification Bell Sync &amp; Run Reports</h3>
+            <p>
+              Mirror source notification bells or apply All, Personalized, or None globally. Export
+              CSV run reports and retry any failed channel in one click.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Built to stay out of your way</h2>
+        <p class="section-sub">
+          Runs inside Chrome&apos;s persistent Side Panel or a full Workspace tab, so switching
+          tabs never interrupts your import or background queue.
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="shot-figure">
+            <img
+              src="assets/feature-takeout-opml.png"
+              alt="SubCaravan Side Panel with Google Takeout ZIP and OPML importer"
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>
+              Drop localized Google Takeout <code>.zip</code> / <code>.csv</code> files or export
+              portable CSV, JSON, and RSS OPML backups.
+            </figcaption>
+          </figure>
+          <figure class="shot-figure">
+            <img
+              src="assets/feature-background-queue.png"
+              alt="SubCaravan live background subscription queue with adaptive rate-limit pacing"
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+            <figcaption>
+              Durable background queue with live badge counter, desktop alerts, and multi-day
+              cooldown recovery.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="compare" class="block">
+        <h2>Why choose SubCaravan?</h2>
+        <p class="section-sub">
+          Compare SubCaravan against manual Google Takeout workarounds, browser console scripts,
+          and paywalled importers.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Typical Scripts &amp; Tools</th>
+                <th>SubCaravan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Setup &amp; API Keys</strong></td>
+                <td>Often requires Google Cloud Console OAuth &amp; API keys</td>
+                <td><strong>Zero setup</strong> — works immediately on your signed-in YouTube tab</td>
+              </tr>
+              <tr>
+                <td><strong>YouTube Languages</strong></td>
+                <td>Breaks outside English (US) layouts</td>
+                <td><strong>100% language-independent</strong> (UI &amp; localized Takeout archives)</td>
+              </tr>
+              <tr>
+                <td><strong>Brand Accounts</strong></td>
+                <td>Easy to accidentally modify the wrong channel</td>
+                <td><strong>Auto-detects active Personal &amp; Brand Accounts</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Rate-Limit Handling</strong></td>
+                <td>Fails silently mid-run or loses progress</td>
+                <td><strong>Adaptive jittered pacing, auto-pause &amp; multi-day resume</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Bulk Unsubscribe Safety</strong></td>
+                <td>Irreversible with no backup</td>
+                <td><strong>Auto Pre-Unsubscribe Backup + CSV error report &amp; 1-click Retry</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Privacy &amp; Pricing</strong></td>
+                <td>Paywalled channel caps or external servers</td>
+                <td><strong>100% free, open-source (MIT) &amp; strictly local in browser</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faq" class="block accordion" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <p class="section-sub">
+          Quick answers to the most common YouTube subscription transfer, Google Takeout, and
+          privacy questions.
+        </p>
+
+        <details>
+          <summary>How do I import Google Takeout subscriptions.csv into a new YouTube account?</summary>
+          <div class="answer">
+            Download your YouTube subscriptions from Google Takeout, open YouTube signed in to your
+            destination account, click the SubCaravan icon, and drop the Takeout <code>.zip</code>
+            or <code>subscriptions.csv</code> directly into the importer. Use Smart Diff to skip
+            already-subscribed channels, then click Start Subscribe.
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I move subscriptions to or from a YouTube Brand Account?</summary>
+          <div class="answer">
+            Yes. SubCaravan automatically detects whether your active YouTube tab is a personal
+            account or a Brand Account and displays a Brand badge in the top bar before you capture
+            or transfer.
+          </div>
+        </details>
+
+        <details>
+          <summary>Why did YouTube pause my transfer around ~75 channels?</summary>
+          <div class="answer">
+            YouTube enforces a daily anti-spam cap on new subscriptions (typically ~75 channels per
+            day). When triggered, SubCaravan automatically pauses, keeps your remaining channels
+            saved locally, and sends a browser notification once the cooldown lifts so you can
+            resume seamlessly.
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I export my subscriptions for RSS readers, NewPipe, or Grayjay?</summary>
+          <div class="answer">
+            Yes. Open the Snapshots tab in SubCaravan to export any captured list as standard
+            RSS-ready OPML (<code>feeds/videos.xml?channel_id=...</code>), CSV, or JSON in one
+            click.
+          </div>
+        </details>
+
+        <details>
+          <summary>Is SubCaravan private and safe for my Google account?</summary>
+          <div class="answer">
+            SubCaravan never collects personal data, never sends requests to third-party servers,
+            and has zero analytics. Permissions are strictly scoped to <code>youtube.com</code>,
+            and all source code is publicly auditable under the MIT license on GitHub.
+          </div>
+        </details>
+      </section>
+
+      <section class="block">
+        <div class="cta-banner">
+          <h2>Move your YouTube subscriptions in minutes</h2>
+          <p>
+            Install SubCaravan free from the Chrome Web Store — no sign-up, no API keys, and zero
+            channel limits.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://chromewebstore.google.com/detail/subcaravan/nlckeoeiajekbeioojdnihcmleilejjl"
+            >
+              Install from Chrome Web Store
+            </a>
+            <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          SubCaravan is an independent, open-source project under the MIT License and is not
+          affiliated with, endorsed by, or sponsored by Google LLC or YouTube. YouTube™ is a
+          trademark of Google LLC.
+        </div>
+        <div class="footer-links">
+          <a href="https://chromewebstore.google.com/detail/subcaravan/nlckeoeiajekbeioojdnihcmleilejjl">
+            Chrome Web Store
+          </a>
+          <a href="https://github.com/afwaniridho/subcaravan">GitHub</a>
+          <a href="https://github.com/afwaniridho/subcaravan/issues">Issues &amp; Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

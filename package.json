@@ -1,11 +1,11 @@
 {
   "name": "subcaravan",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "afwaniridho <zikrurridhoafwani@outlook.com>",
-  "homepage": "https://github.com/afwaniridho/subcaravan#readme",
+  "homepage": "https://afwaniridho.github.io/subcaravan/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/afwaniridho/subcaravan.git"
@@ -17,19 +17,24 @@
     "youtube",
     "youtube-subscriptions",
     "youtube-subscriptions-transfer",
+    "youtube-subscription-manager",
     "migrate-youtube-subscriptions",
+    "bulk-unsubscribe-youtube",
     "google-takeout",
     "opml",
+    "rss",
     "chrome-extension",
+    "edge-extension",
     "firefox-addon",
     "manifest-v3",
     "side-panel",
+    "privacy-first",
     "wxt",
     "react",
     "typescript",
     "tailwindcss"
   ],
-  "description": "Transfer, back up, and manage YouTube subscriptions across accounts with smart diffing, adaptive pacing, and Takeout/OPML support.",
+  "description": "Transfer, export, back up & bulk unsubscribe YouTube subscriptions across accounts with smart diffing, adaptive pacing, and Takeout/OPML support.",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox --mv3",
@@ -42,7 +47,8 @@
     "typecheck": "wxt prepare && tsc --noEmit",
     "test": "vitest run",
     "postinstall": "wxt prepare",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "store-assets": "node scripts/generate-store-assets.mjs"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.13.12",

@@ -5,6 +5,8 @@ import {
   DailyStatsSchema,
   type PacingConfig,
   type PacingPreset,
+  type RatingPromptState,
+  RatingPromptStateSchema,
   type Snapshot,
   SnapshotSchema,
   type SnapshotSource,
@@ -20,7 +22,14 @@ export const STORAGE_KEYS = {
   history: 'subcaravan:v1:history',
   settings: 'subcaravan:v1:settings',
   dailyStats: 'subcaravan:v1:dailyStats',
+  ratingPrompt: 'subcaravan:v1:ratingPrompt',
 } as const;
+
+export const DEFAULT_RATING_PROMPT_STATE: RatingPromptState = {
+  dismissed: false,
+  rated: false,
+  completedActions: 0,
+};
 
 export const DEFAULT_SETTINGS: UserSettings = {
   theme: 'system',
@@ -208,6 +217,46 @@ export async function incrementDailyCount(
   };
   await backend.set({ [STORAGE_KEYS.dailyStats]: next });
   return next;
+}
+
+export async function getRatingPromptState(
+  backend = chromeStorageBackend,
+): Promise<RatingPromptState> {
+  const res = await backend.get([STORAGE_KEYS.ratingPrompt]);
+  const parsed = RatingPromptStateSchema.safeParse(res[STORAGE_KEYS.ratingPrompt]);
+  return parsed.success ? parsed.data : DEFAULT_RATING_PROMPT_STATE;
+}
+
+export async function recordSuccessfulOutcome(
+  increment = 1,
+  backend = chromeStorageBackend,
+): Promise<RatingPromptState> {
+  const current = await getRatingPromptState(backend);
+  const next: RatingPromptState = {
+    ...current,
+    completedActions: current.completedActions + Math.max(1, increment),
+  };
+  await backend.set({ [STORAGE_KEYS.ratingPrompt]: next });
+  return next;
+}
+
+export async function dismissRatingPrompt(
+  rated = false,
+  backend = chromeStorageBackend,
+): Promise<RatingPromptState> {
+  const current = await getRatingPromptState(backend);
+  const next: RatingPromptState = {
+    ...current,
+    dismissed: true,
+    rated: current.rated || rated,
+  };
+  await backend.set({ [STORAGE_KEYS.ratingPrompt]: next });
+  return next;
+}
+
+export function shouldShowRatingPrompt(state: RatingPromptState, succeededInRun = 0): boolean {
+  if (state.dismissed || state.rated) return false;
+  return succeededInRun >= 3 || state.completedActions >= 2;
 }
 
 export async function clearAllLocalData(backend = chromeStorageBackend): Promise<void> {

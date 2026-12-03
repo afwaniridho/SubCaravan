@@ -11,11 +11,11 @@ export default defineConfig({
     },
   }),
   manifest: ({ browser }) => ({
-    name: 'SubCaravan',
-    short_name: 'SubCaravan',
-    description:
-      'Transfer, back up, and manage YouTube subscriptions across accounts with smart diffing, rate-limit pacing, and Takeout import.',
-    version: '1.0.0',
+    default_locale: 'en',
+    name: '__MSG_appName__',
+    short_name: '__MSG_appShortName__',
+    description: '__MSG_appDesc__',
+    version: '1.1.0',
     permissions: [
       'storage',
       'tabs',
@@ -31,7 +31,7 @@ export default defineConfig({
       128: 'icons/icon-128.png',
     },
     action: {
-      default_title: 'Open SubCaravan',
+      default_title: '__MSG_actionTitle__',
       default_icon: {
         16: 'icons/icon-16.png',
         32: 'icons/icon-32.png',
