@@ -32,7 +32,7 @@
   </p>
 
   <p>
-    <a href="https://afwaniridho.github.io/subcaravan/">Website</a> &middot;
+    <a href="https://afwaniridho.github.io/SubCaravan/">Website</a> &middot;
     <a href="#quick-start">Install</a> &middot;
     <a href="#why-subcaravan">Why SubCaravan</a> &middot;
     <a href="#faq">FAQ</a> &middot;

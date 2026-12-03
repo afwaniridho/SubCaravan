@@ -66,7 +66,7 @@ Version 1.0.0 — Initial release with full subscription capture, Brand Account 
 ### Category & Links
 - **Category:** `Productivity`
 - **Default Language:** `English` *(with 10 bundled `_locales/` — see Section 2)*
-- **Official URL / Homepage URL:** `https://afwaniridho.github.io/subcaravan/` *(verify in Google Search Console)*
+- **Official URL / Homepage URL:** `https://afwaniridho.github.io/SubCaravan/` *(verify in Google Search Console)*
 - **Support URL:** `https://github.com/afwaniridho/subcaravan/issues`
 - **Contact Email:** `zikrurridhoafwani@outlook.com`
 
@@ -501,7 +501,7 @@ Transfer, back up, export, and bulk manage YouTube channel subscriptions locally
 ### Privacy Policy URL
 1. **GitHub Pages (Recommended):**
    ```text
-   https://afwaniridho.github.io/subcaravan/privacy.html
+   https://afwaniridho.github.io/SubCaravan/privacy.html
    ```
 2. **Direct GitHub Markdown fallback:**
    ```text
@@ -528,7 +528,7 @@ Free, privacy-first Chrome & Firefox extension to transfer, export, back up, and
 
 ### GitHub Repository → About → Website
 ```text
-https://afwaniridho.github.io/subcaravan/
+https://afwaniridho.github.io/SubCaravan/
 ```
 
 ### GitHub Repository → About → Topics (20)
@@ -540,7 +540,7 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 - Upload `docs/assets/social-preview.png` (`1280×640` 24-bit RGB PNG) in **Settings → General → Social preview**.
 
 ### Post-Publish Growth Steps
-1. **Verify Official URL in Google Search Console:** Verify `https://afwaniridho.github.io/subcaravan/`, submit `https://afwaniridho.github.io/subcaravan/sitemap.xml`, and attach the verified domain as the **Official URL** in Chrome Web Store Developer Dashboard.
+1. **Verify Official URL in Google Search Console:** Verify `https://afwaniridho.github.io/SubCaravan/`, submit `https://afwaniridho.github.io/SubCaravan/sitemap.xml`, and attach the verified domain as the **Official URL** in Chrome Web Store Developer Dashboard.
 2. **Nominate for the CWS Featured Badge:** Once `v1.1.0` is live with all 5 screenshots, promo tiles, Official URL, and clean privacy practices, submit a self-nomination via Chrome Web Store One Stop Support.
 3. **Cross-Publish to Microsoft Edge Add-ons & Firefox AMO:** Upload `dist/subcaravan-1.1.0-chrome.zip` to Microsoft Partner Center and `dist/subcaravan-1.1.0-firefox.zip` to addons.mozilla.org.
 4. **Organic Community Launch:** Share on Hacker News (`Show HN`), AlternativeTo (as an open-source alternative to SubShift & YouTube Subscriptions Transfer), and helpful posts in `r/chrome_extensions`, `r/firefox`, `r/youtube`, `r/degoogle`, `r/NewPipe`, and `r/rss`.

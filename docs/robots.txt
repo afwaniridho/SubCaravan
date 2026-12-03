@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afwaniridho.github.io/subcaravan/sitemap.xml
+Sitemap: https://afwaniridho.github.io/SubCaravan/sitemap.xml
