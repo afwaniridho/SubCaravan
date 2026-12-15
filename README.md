@@ -131,7 +131,7 @@ YouTube offers no native way to move subscriptions between accounts—and Google
 - **Durable MV3 Background Queue:** Survives tab switches and service-worker suspends via `chrome.storage.local` + `chrome.alarms` watchdogs, updating the toolbar badge (`42/120`) and sending desktop notifications when finished.
 - **Adaptive Rate-Limit Protection:** Choose **Safe** (`1.8–3.5s` jitter + batch cooldowns), **Balanced**, or **Custom** delays. If YouTube's daily subscribe cap (~75/day) triggers, SubCaravan pauses automatically, preserves remaining channels, and schedules a cooldown reminder.
 - **Safe Bulk Unsubscribe:** Requires explicit `<dialog>` confirmation and automatically saves a **Pre-Unsubscribe Backup** snapshot before removing any channel.
-- **10-Language Store Localization:** Localized metadata for English, Spanish, Portuguese (Brazil), German, French, Japanese, Korean, Simplified Chinese, Indonesian, and Turkish.
+- **19 languages** — SubCaravan follows your browser’s display language. English is the default and fallback. The welcome guide, side panel, workspace, notifications, and store metadata also support Arabic (right to left), Brazilian Portuguese, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Russian, Simplified Chinese, Spanish, Thai, Traditional Chinese, Turkish, and Vietnamese.
 
 ---
 
@@ -140,7 +140,7 @@ YouTube offers no native way to move subscriptions between accounts—and Google
 <details>
 <summary><strong>How do I import Google Takeout <code>subscriptions.csv</code> into a new YouTube account?</strong></summary>
 
-Export your YouTube subscriptions from [Google Takeout](https://takeout.google.com/), open YouTube signed in to your destination account, click the SubCaravan icon, and drop the Takeout `.zip` or `subscriptions.csv` file directly into the importer. Click **Compare with Active Account** to skip channels you already follow, then click **Start Subscribe**.
+Export your YouTube subscriptions from [Google Takeout](https://takeout.google.com/), open YouTube signed in to your destination account, click the SubCaravan icon, and drop the Takeout `.zip` or `subscriptions.csv` file directly into the importer. Click **Compare with active account** to skip channels you already follow. Review the selected channels, choose **Continue**, then click **Start subscribing**.
 </details>
 
 <details>
@@ -204,7 +204,7 @@ subcaravan/
 │   ├── sidepanel/                 # Chrome Side Panel / Firefox Sidebar entrypoint
 │   ├── workspace/                 # Full-tab workspace entrypoint
 │   └── welcome/                   # First-install quick-start guide
-├── public/_locales/               # 10-language store localization bundles
+├── public/_locales/               # 19 catalogs for the interface and store metadata
 ├── src/
 │   ├── components/
 │   │   ├── AppShell.tsx           # Shell, active Brand Account banner, navigation
@@ -216,6 +216,7 @@ subcaravan/
 │   │   └── SettingsView.tsx       # Appearance, pacing defaults, privacy controls
 │   └── lib/
 │       ├── diff.ts                # Non-destructive channel diff & deduplication
+│       ├── i18n.ts                # Chrome messages, plural forms, formatting, text direction
 │       ├── importExport.ts        # Localized Takeout ZIP, CSV, JSON, OPML parsers
 │       ├── jobEngine.ts           # Exact-index durable queue & rate-limit state machine
 │       ├── storage.ts             # Typed chrome.storage.local repository
@@ -224,7 +225,7 @@ subcaravan/
 ├── store-assets/                  # 24-bit RGB CWS screenshots & promo tiles
 ├── scripts/                       # Icon & store-asset generators
 ├── tests/                         # Vitest unit test suites
-└── CHROMEWEBSTORE.md              # Multi-store & 10-language copy-paste launch kit
+└── CHROMEWEBSTORE.md              # Store listings and localized descriptions
 ```
 
 ---

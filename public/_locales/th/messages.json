@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - ย้าย ส่งออก และจัดการช่องที่ติดตามใน YouTube™"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "ย้ายช่องที่ติดตามใน YouTube ข้ามบัญชี สำรองข้อมูล หรือเลิกติดตามหลายช่องพร้อมกัน เปรียบเทียบรายการและนำเข้า Takeout หรือ OPML"
+  },
+  "actionTitle": {
+    "message": "เปิด SubCaravan"
+  },
+  "languageTag": {
+    "message": "th"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "ยินดีต้อนรับสู่ SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "พื้นที่ทำงานของ SubCaravan"
+  },
+  "local": {
+    "message": "ในเครื่อง"
+  },
+  "refreshAccount": {
+    "message": "รีเฟรชบัญชี YouTube ที่ใช้อยู่"
+  },
+  "openWorkspaceTab": {
+    "message": "เปิดพื้นที่ทำงานในแท็บใหม่"
+  },
+  "workspace": {
+    "message": "พื้นที่ทำงาน"
+  },
+  "brand": {
+    "message": "แบรนด์"
+  },
+  "detectingAccount": {
+    "message": "กำลังตรวจหาบัญชี YouTube…"
+  },
+  "connectAccount": {
+    "message": "เปิด YouTube เพื่อเชื่อมต่อช่องของคุณ"
+  },
+  "openYouTube": {
+    "message": "เปิด YouTube"
+  },
+  "pausedLimit": {
+    "message": "หยุดชั่วคราว (ถึงขีดจำกัด)"
+  },
+  "navigation": {
+    "message": "ส่วนหลัก"
+  },
+  "migrate": {
+    "message": "ย้าย"
+  },
+  "snapshots": {
+    "message": "สำเนา"
+  },
+  "history": {
+    "message": "ประวัติ"
+  },
+  "settings": {
+    "message": "ตั้งค่า"
+  },
+  "cancel": {
+    "message": "ยกเลิก"
+  },
+  "back": {
+    "message": "ย้อนกลับ"
+  },
+  "tagline": {
+    "message": "ย้าย ส่งออก และจัดการช่องที่ติดตามใน YouTube™"
+  },
+  "privacyBadge": {
+    "message": "ทำงานในเครื่องทั้งหมด · ไม่ติดตามการใช้งาน · ไม่ต้องใช้คีย์ API"
+  },
+  "welcomeHeading": {
+    "message": "ย้ายหรือสำรองรายชื่อช่องที่ติดตามใน YouTube"
+  },
+  "welcomeIntro": {
+    "message": "บันทึกรายชื่อช่องที่ติดตามจากบัญชีส่วนตัวหรือบัญชีแบรนด์ได้ทุกภาษา หรือนำเข้าไฟล์จาก Google Takeout เปรียบเทียบรายการ ส่งออกข้อมูลสำรองเป็น CSV, JSON หรือ OPML หรือเลิกติดตามหลายช่องพร้อมกันได้ในเบราว์เซอร์"
+  },
+  "quickStart": {
+    "message": "เริ่มต้นใช้งาน"
+  },
+  "step": {
+    "message": "ขั้นตอนที่ $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "ปักหมุด SubCaravan"
+  },
+  "pinHelp": {
+    "message": "คลิกไอคอนจิ๊กซอว์บนแถบเครื่องมือของเบราว์เซอร์ แล้วปักหมุด SubCaravan เพื่อเปิดแผงด้านข้างคู่กับ YouTube ได้ทุกเมื่อ"
+  },
+  "captureTitle": {
+    "message": "ดึงหรือนำเข้ารายชื่อช่อง"
+  },
+  "captureHelp": {
+    "message": "ลงชื่อเข้าใช้ YouTube ด้วยบัญชีต้นทางแล้วคลิก “$BUTTON$” หรือลากไฟล์ .zip, .csv หรือ .opml จาก Google Takeout มาวาง",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "สลับบัญชี เปรียบเทียบ และเริ่มย้าย"
+  },
+  "compareHelp": {
+    "message": "สลับไปยังบัญชี YouTube ปลายทางแล้วคลิก “$BUTTON$” เพื่อข้ามช่องที่ซ้ำ จากนั้นเริ่มย้ายในเบื้องหลัง",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "เปิดแท็บ YouTube ไว้ระหว่างย้าย เมื่อถึงขีดจำกัดรายวันของ YouTube (ติดตามใหม่ได้ประมาณ $LIMIT$ ช่อง) SubCaravan จะหยุดชั่วคราว บันทึกคิว และแจ้งให้ทราบเมื่อทำต่อได้",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "เปิดช่องที่ติดตามใน YouTube"
+  },
+  "openWorkspace": {
+    "message": "เปิดพื้นที่ทำงานแบบเต็ม"
+  },
+  "disclaimer": {
+    "message": "ใช้ฟรีและเป็นโอเพนซอร์ส · ไม่เกี่ยวข้องกับ Google LLC หรือ YouTube"
+  },
+  "feedback": {
+    "message": "รายงานปัญหาหรือเสนอฟีเจอร์"
+  },
+  "capture": {
+    "message": "ดึงข้อมูล"
+  },
+  "curate": {
+    "message": "เลือก"
+  },
+  "run": {
+    "message": "เริ่ม"
+  },
+  "report": {
+    "message": "รายงาน"
+  },
+  "captureHeading": {
+    "message": "ดึงข้อมูลจากแท็บ YouTube ที่ใช้อยู่"
+  },
+  "captureDescription": {
+    "message": "อ่านรายชื่อช่องที่ติดตามทั้งหมดจากบัญชีที่ลงชื่อเข้าใช้ YouTube รวมถึงบัญชีแบรนด์ ใช้ได้กับ YouTube ทุกภาษาโดยไม่ต้องใช้คีย์ API"
+  },
+  "capturing": {
+    "message": "กำลังดึงรายชื่อช่องที่ติดตาม…"
+  },
+  "captureProgress": {
+    "message": "กำลังดึงข้อมูล… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "ดึงข้อมูลจาก $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "ดึงข้อมูลจากบัญชีที่ใช้อยู่"
+  },
+  "importHeading": {
+    "message": "นำเข้าจาก Google Takeout หรือไฟล์"
+  },
+  "importDescription": {
+    "message": "รองรับไฟล์เก็บถาวรของ Google Takeout (.zip) ทุกภาษา รวมถึงไฟล์ .csv, .json และ .opml"
+  },
+  "readingArchive": {
+    "message": "กำลังอ่านไฟล์เก็บถาวร…"
+  },
+  "dropFile": {
+    "message": "วางไฟล์ .zip หรือ .csv จาก Takeout ที่นี่ หรือคลิกเพื่อเลือกไฟล์"
+  },
+  "processedLocally": {
+    "message": "ประมวลผลทั้งหมดในเบราว์เซอร์ของคุณ"
+  },
+  "hidePaste": {
+    "message": "ซ่อนช่องวางข้อความ"
+  },
+  "showPaste": {
+    "message": "วางแฮนเดิลหรือ URL"
+  },
+  "savedSnapshots": {
+    "message": "สำเนาที่บันทึกไว้ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "เช่น @mkbhd หรือ https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "โหลดรายชื่อช่องที่วาง"
+  },
+  "recentSnapshots": {
+    "message": "สำเนาล่าสุดในเครื่อง"
+  },
+  "fallbackCapture": {
+    "message": "ดึงรายชื่อช่องจากโครงสร้างของหน้าเว็บ (DOM) แล้ว"
+  },
+  "importSuccess": {
+    "message": "นำเข้า $CHANNELS$ จาก $FILE$ และบันทึกสำเนาแล้ว",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "อ่านไฟล์ไม่ได้ โปรดตรวจสอบรูปแบบแล้วลองอีกครั้ง"
+  },
+  "errPaste": {
+    "message": "ไม่พบ @แฮนเดิล, URL ของช่อง หรือรหัสช่องที่ขึ้นต้นด้วย UC"
+  },
+  "pastedList": {
+    "message": "รายการที่วาง ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "เปรียบเทียบกับบัญชีปลายทาง"
+  },
+  "activeAccount": {
+    "message": "บัญชี YouTube ที่ใช้อยู่"
+  },
+  "compareResult": {
+    "message": "เปรียบเทียบกับ $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "ใหม่ ($ADDED$) · ติดตามอยู่แล้ว ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "ไฟล์ JSON ต้องมีอาร์เรย์ “channels” หรือสำเนาของ SubCaravan"
+  },
+  "errArchive": {
+    "message": "ไม่พบไฟล์ CSV รายชื่อช่องที่ติดตาม โปรดตรวจสอบว่าไฟล์จาก Google Takeout มีข้อมูลช่องที่ติดตามใน YouTube"
+  },
+  "errCsv": {
+    "message": "ไม่พบแถวข้อมูลช่องที่ถูกต้องในไฟล์ CSV"
+  },
+  "errJson": {
+    "message": "ไม่พบช่องในไฟล์ JSON"
+  },
+  "errOpml": {
+    "message": "ไม่พบฟีด RSS ของ YouTube ในไฟล์ OPML"
+  },
+  "errUnsupported": {
+    "message": "ไม่รองรับไฟล์รูปแบบนี้ โปรดเลือกไฟล์ .zip, .csv, .json หรือ .opml"
+  },
+  "opmlTitle": {
+    "message": "ช่องที่ติดตามใน YouTube ของ SubCaravan"
+  },
+  "allCount": {
+    "message": "ทั้งหมด ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "เลือกแล้ว ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "ใหม่ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "ติดตามแล้ว ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "เลือกแล้ว $SELECTED$ จาก $TOTAL$",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "กำลังเปรียบเทียบ…"
+  },
+  "compareAccount": {
+    "message": "เปรียบเทียบกับบัญชีที่ใช้อยู่"
+  },
+  "searchChannels": {
+    "message": "ค้นหาชื่อ @แฮนเดิล หรือรหัส…"
+  },
+  "selectAll": {
+    "message": "ทั้งหมด"
+  },
+  "selectNone": {
+    "message": "ล้างที่เลือก"
+  },
+  "noMatches": {
+    "message": "ไม่พบช่องที่ตรงกับคำค้นหรือตัวกรอง"
+  },
+  "subscribed": {
+    "message": "ติดตามแล้ว"
+  },
+  "bellTitle": {
+    "message": "การแจ้งเตือน · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "ถัดไป ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "ตั้งค่าการย้าย"
+  },
+  "queued": {
+    "message": "อยู่ในคิว · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "คิวของ $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "วันนี้ · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "การดำเนินการ"
+  },
+  "subscribe": {
+    "message": "ติดตาม"
+  },
+  "unsubscribe": {
+    "message": "เลิกติดตาม"
+  },
+  "bulkUnsubscribe": {
+    "message": "เลิกติดตามหลายช่อง"
+  },
+  "pacing": {
+    "message": "ความเร็วเพื่อไม่ให้เกินขีดจำกัดคำขอ"
+  },
+  "safe": {
+    "message": "ปลอดภัย"
+  },
+  "balanced": {
+    "message": "สมดุล"
+  },
+  "custom": {
+    "message": "กำหนดเอง"
+  },
+  "bellPreference": {
+    "message": "ตั้งค่าการแจ้งเตือน"
+  },
+  "bellDefault": {
+    "message": "ใช้ค่าเริ่มต้นของ YouTube"
+  },
+  "bellSource": {
+    "message": "ใช้ค่าจากสำเนาต้นทาง"
+  },
+  "bellAll": {
+    "message": "การแจ้งเตือนทั้งหมด"
+  },
+  "bellPersonalized": {
+    "message": "ปรับเปลี่ยนในแบบของคุณ"
+  },
+  "bellNone": {
+    "message": "ไม่มี"
+  },
+  "limitWarning": {
+    "message": "YouTube อนุญาตให้ติดตามต่อเนื่องได้ประมาณ $LIMIT$ ช่องต่อวัน หาก YouTube หยุดคิวชั่วคราว SubCaravan จะบันทึกรายการที่เหลือและแจ้งเมื่อทำต่อได้",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "เริ่มติดตาม ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "เลิกติดตาม ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "ต้องการเลิกติดตาม $CHANNELS$ ใช่ไหม",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "SubCaravan จะบันทึกข้อมูลสำรองโดยอัตโนมัติก่อนเลิกติดตาม เพื่อให้คุณกู้คืนรายชื่อช่องได้ในภายหลัง"
+  },
+  "subscribing": {
+    "message": "กำลังติดตามช่องในเบื้องหลัง"
+  },
+  "unsubscribing": {
+    "message": "กำลังเลิกติดตามช่องในเบื้องหลัง"
+  },
+  "working": {
+    "message": "กำลังดำเนินการ…"
+  },
+  "transferProgress": {
+    "message": "ความคืบหน้าในการย้าย"
+  },
+  "succeeded": {
+    "message": "สำเร็จ"
+  },
+  "remaining": {
+    "message": "เหลือ"
+  },
+  "failed": {
+    "message": "ไม่สำเร็จ"
+  },
+  "rateLimitHeading": {
+    "message": "ถึงขีดจำกัดของ YouTube แล้ว หยุดคิวชั่วคราว"
+  },
+  "cooldown": {
+    "message": "เวลารอที่แนะนำ · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "หยุดชั่วคราว"
+  },
+  "resume": {
+    "message": "ดำเนินคิวต่อ"
+  },
+  "stop": {
+    "message": "หยุด"
+  },
+  "backgroundHint": {
+    "message": "คุณสลับแท็บหรือท่องเว็บต่อได้ขณะย้ายข้อมูลในเบื้องหลัง"
+  },
+  "stopped": {
+    "message": "หยุดการย้ายแล้ว"
+  },
+  "complete": {
+    "message": "ย้ายเสร็จแล้ว"
+  },
+  "resultSummary": {
+    "message": "สำเร็จ ($SUCCEEDED$) · ข้าม ($SKIPPED$) · ไม่สำเร็จ ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "ส่งออก CSV"
+  },
+  "failedCount": {
+    "message": "ไม่สำเร็จ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "สำเร็จ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "ข้าม ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "ข้ามแล้ว"
+  },
+  "newTransfer": {
+    "message": "เริ่มย้ายใหม่"
+  },
+  "retryFailed": {
+    "message": "ลองรายการที่ไม่สำเร็จอีกครั้ง ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "ยังไม่มีประวัติการย้าย"
+  },
+  "historyHelp": {
+    "message": "ตรวจสอบการย้ายครั้งก่อนและลองช่องที่ไม่สำเร็จอีกครั้งได้ที่นี่"
+  },
+  "statusRunning": {
+    "message": "กำลังทำงาน"
+  },
+  "statusPaused": {
+    "message": "หยุดชั่วคราว"
+  },
+  "statusLimited": {
+    "message": "ถึงขีดจำกัด"
+  },
+  "statusCompleted": {
+    "message": "เสร็จแล้ว"
+  },
+  "statusCancelled": {
+    "message": "ยกเลิกแล้ว"
+  },
+  "exportReport": {
+    "message": "ส่งออกรายงาน"
+  },
+  "rate": {
+    "message": "ให้คะแนน SubCaravan"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan ช่วยคุณประหยัดเวลาไหม การให้คะแนนช่วยให้คนอื่นค้นพบส่วนขยายนี้ได้ง่ายขึ้น"
+  },
+  "dismissRating": {
+    "message": "ปิดคำขอให้คะแนน"
+  },
+  "searchSnapshots": {
+    "message": "ค้นหาสำเนาที่บันทึกไว้…"
+  },
+  "noSnapshots": {
+    "message": "ยังไม่มีสำเนาที่บันทึกไว้"
+  },
+  "snapshotsHelp": {
+    "message": "ในเมนู “$TAB$” ให้ดึงข้อมูลจากบัญชี YouTube ที่ใช้อยู่หรือนำเข้าไฟล์ Takeout เพื่อสร้างข้อมูลสำรองในเครื่อง",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "ลบ $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "โหลด"
+  },
+  "deleteSnapshotTitle": {
+    "message": "ลบสำเนาไหม"
+  },
+  "deleteSnapshotBody": {
+    "message": "ระบบจะลบ “$NAME$” ออกจากพื้นที่จัดเก็บในเครื่องของเบราว์เซอร์นี้อย่างถาวร",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "ลบสำเนา"
+  },
+  "sourceCapture": {
+    "message": "ดึงจาก YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "นำเข้าด้วยตนเอง"
+  },
+  "sourceBackup": {
+    "message": "ข้อมูลสำรองก่อนเลิกติดตาม"
+  },
+  "backupName": {
+    "message": "ข้อมูลสำรองก่อนเลิกติดตาม ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "สำเนา · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "รูปลักษณ์"
+  },
+  "systemTheme": {
+    "message": "ระบบ ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "สว่าง"
+  },
+  "dark": {
+    "message": "มืด"
+  },
+  "defaults": {
+    "message": "ค่าเริ่มต้นสำหรับการย้าย"
+  },
+  "defaultPacing": {
+    "message": "ความเร็วเริ่มต้น"
+  },
+  "safeOption": {
+    "message": "ปลอดภัย ($RANGE$ โดยพักระหว่างชุด)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "สมดุล ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "กำหนดช่วงเวลารอเอง"
+  },
+  "minDelay": {
+    "message": "เวลารอต่ำสุด (มิลลิวินาที)"
+  },
+  "maxDelay": {
+    "message": "เวลารอสูงสุด (มิลลิวินาที)"
+  },
+  "defaultBell": {
+    "message": "ค่าเริ่มต้นของการแจ้งเตือน"
+  },
+  "desktopNotifications": {
+    "message": "แจ้งเตือนบนเดสก์ท็อปเมื่อย้ายเสร็จหรือหยุดชั่วคราว"
+  },
+  "preferDom": {
+    "message": "เลือกใช้วิธีสำรองผ่าน DOM ก่อน"
+  },
+  "privacyData": {
+    "message": "ความเป็นส่วนตัวและข้อมูล"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan ทำงานในเบราว์เซอร์บนอุปกรณ์ของคุณ โดยไม่เก็บรายชื่อช่อง ข้อมูลเข้าสู่ระบบ หรือสถิติการใช้งาน"
+  },
+  "clearData": {
+    "message": "ล้างสำเนาในเครื่องและประวัติ"
+  },
+  "clearTitle": {
+    "message": "ล้างข้อมูลทั้งหมดในเครื่องไหม"
+  },
+  "clearBody": {
+    "message": "ระบบจะลบสำเนาที่บันทึกไว้ทั้งหมด รายการในคิว และประวัติการย้ายออกจากโปรไฟล์เบราว์เซอร์นี้อย่างถาวร"
+  },
+  "clearConfirm": {
+    "message": "ล้างทั้งหมด"
+  },
+  "readyTitle": {
+    "message": "SubCaravan พร้อมทำงานต่อ"
+  },
+  "readyBody": {
+    "message": "หมดเวลารอแล้ว เปิด SubCaravan เพื่อติดตามช่อง YouTube ที่เหลือต่อ"
+  },
+  "completeTitle": {
+    "message": "SubCaravan ย้ายข้อมูลเสร็จแล้ว"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan หยุดชั่วคราวเนื่องจากถึงขีดจำกัดของ YouTube"
+  },
+  "pausedBody": {
+    "message": "บันทึกความคืบหน้าแล้ว SubCaravan จะแจ้งเตือนเมื่อคุณทำต่อได้"
+  },
+  "subscribedTo": {
+    "message": "ติดตาม $CHANNEL$ แล้ว",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "เลิกติดตาม $CHANNEL$ แล้ว",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "ผู้ใช้หยุดชั่วคราว"
+  },
+  "resuming": {
+    "message": "กำลังดำเนินคิวต่อ…"
+  },
+  "cancelledByUser": {
+    "message": "ผู้ใช้ยกเลิก"
+  },
+  "retrying": {
+    "message": "กำลังลองช่องที่ไม่สำเร็จอีกครั้ง…"
+  },
+  "errWorker": {
+    "message": "บริการเบื้องหลังไม่ตอบสนอง โปรดเปิด SubCaravan ใหม่แล้วลองอีกครั้ง"
+  },
+  "errBackground": {
+    "message": "บริการเบื้องหลังเกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+  },
+  "errConnect": {
+    "message": "เชื่อมต่อกับแท็บ YouTube ไม่ได้ โปรดรีเฟรช YouTube แล้วลองอีกครั้ง"
+  },
+  "errNoTab": {
+    "message": "เปิด YouTube เพื่อตรวจหาช่องที่ใช้อยู่"
+  },
+  "errTarget": {
+    "message": "เปิด YouTube แล้วลงชื่อเข้าใช้บัญชีปลายทาง"
+  },
+  "errNoRetry": {
+    "message": "ไม่มีช่องที่ไม่สำเร็จให้ลองอีกครั้ง"
+  },
+  "errLimit": {
+    "message": "ถึงขีดจำกัดความถี่ของคำขอ YouTube แล้ว ระบบบันทึกคิวไว้แล้ว"
+  },
+  "errOperation": {
+    "message": "ดำเนินการไม่สำเร็จ"
+  },
+  "errLoading": {
+    "message": "เปิด YouTube แล้วรอให้โหลดเสร็จ"
+  },
+  "errSignIn": {
+    "message": "โปรดลงชื่อเข้าใช้ YouTube ก่อน"
+  },
+  "errInvalidHandle": {
+    "message": "แฮนเดิล “$HANDLE$” ไม่ถูกต้อง",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "ไม่พบรหัสช่องของ $HANDLE$",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "เข้าถึง YouTube ไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+  },
+  "errTimeout": {
+    "message": "YouTube ไม่ตอบสนองภายในเวลาที่กำหนด โปรดรีเฟรชแท็บ YouTube แล้วลองอีกครั้ง"
+  },
+  "errAuth": {
+    "message": "เซสชัน YouTube หมดอายุหรือคุณออกจากระบบแล้ว โปรดรีเฟรช YouTube และตรวจสอบบัญชีที่ใช้อยู่"
+  },
+  "errDaily": {
+    "message": "ถึงขีดจำกัดการติดตามรายวันของ YouTube แล้ว ระบบบันทึกคิวไว้ให้ทำต่อในภายหลัง"
+  },
+  "errTotal": {
+    "message": "บัญชี YouTube นี้ติดตามช่องครบจำนวนสูงสุดแล้ว"
+  },
+  "errNotFound": {
+    "message": "ไม่พบช่องนี้หรือ YouTube ปิดช่องไปแล้ว"
+  },
+  "errServer": {
+    "message": "เซิร์ฟเวอร์ YouTube เกิดข้อผิดพลาดชั่วคราว ($STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube ปฏิเสธคำขอ ($STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "ได้รับคำตอบที่ไม่คาดคิดจาก YouTube ($STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "เปิด youtube.com/feed/channels เพื่ออ่านรายชื่อช่องที่ติดตามจากหน้าเว็บ"
+  },
+  "errDomEmpty": {
+    "message": "ไม่พบช่องในหน้าช่องที่ติดตาม"
+  },
+  "errDomCapture": {
+    "message": "อ่านรายชื่อช่องที่ติดตามจากหน้าเว็บไม่ได้"
+  },
+  "errDomTarget": {
+    "message": "เปิดช่องเป้าหมายใน YouTube ก่อน"
+  },
+  "errDomSubscribe": {
+    "message": "ไม่พบปุ่มติดตาม"
+  },
+  "errDomSubscribed": {
+    "message": "ไม่พบปุ่มติดตามแล้ว"
+  },
+  "errDomUnsubscribe": {
+    "message": "ไม่พบตัวเลือกเลิกติดตาม"
+  },
+  "errDomConfirm": {
+    "message": "ไม่พบปุ่มยืนยันการเลิกติดตาม"
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ ช่อง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

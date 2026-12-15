@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - Abonnementen voor YouTube™ overzetten en beheren"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "Zet YouTube-abonnementen over, maak back-ups of zeg er meerdere tegelijk op. Vergelijk lijsten en importeer Takeout of OPML lokaal."
+  },
+  "actionTitle": {
+    "message": "SubCaravan openen"
+  },
+  "languageTag": {
+    "message": "nl"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "Welkom bij SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan-werkruimte"
+  },
+  "local": {
+    "message": "Lokaal"
+  },
+  "refreshAccount": {
+    "message": "Actief YouTube-account vernieuwen"
+  },
+  "openWorkspaceTab": {
+    "message": "Werkruimte openen in een nieuw tabblad"
+  },
+  "workspace": {
+    "message": "Werkruimte"
+  },
+  "brand": {
+    "message": "Merk"
+  },
+  "detectingAccount": {
+    "message": "YouTube-account zoeken…"
+  },
+  "connectAccount": {
+    "message": "Open YouTube om je kanaal te koppelen"
+  },
+  "openYouTube": {
+    "message": "YouTube openen"
+  },
+  "pausedLimit": {
+    "message": "Gepauzeerd (limiet)"
+  },
+  "navigation": {
+    "message": "Hoofdonderdelen"
+  },
+  "migrate": {
+    "message": "Overzetten"
+  },
+  "snapshots": {
+    "message": "Back-ups"
+  },
+  "history": {
+    "message": "Activiteit"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "back": {
+    "message": "Terug"
+  },
+  "tagline": {
+    "message": "Abonnementen voor YouTube™ overzetten, exporteren en beheren"
+  },
+  "privacyBadge": {
+    "message": "100% lokaal · Geen tracking · Geen API-sleutels"
+  },
+  "welcomeHeading": {
+    "message": "Zet je YouTube-abonnementen over of maak een back-up"
+  },
+  "welcomeIntro": {
+    "message": "Sla abonnementen van een persoonlijk account of merkaccount op in elke taal of importeer een Google Takeout-archief. Vergelijk lijsten, exporteer back-ups als CSV, JSON of OPML of zeg meerdere abonnementen tegelijk op, allemaal in je browser."
+  },
+  "quickStart": {
+    "message": "Snel aan de slag"
+  },
+  "step": {
+    "message": "Stap $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "SubCaravan vastzetten"
+  },
+  "pinHelp": {
+    "message": "Klik op het puzzelstukje in de werkbalk van je browser en zet SubCaravan vast. Zo kun je het zijvenster altijd naast YouTube openen."
+  },
+  "captureTitle": {
+    "message": "Ophalen of importeren"
+  },
+  "captureHelp": {
+    "message": "Log op YouTube in met je bronaccount en klik op ‘$BUTTON$’ of sleep een .zip-, .csv- of .opml-bestand uit Google Takeout naar het importvak.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "Wisselen, vergelijken en starten"
+  },
+  "compareHelp": {
+    "message": "Schakel over naar je YouTube-doelaccount en klik op ‘$BUTTON$’ om dubbele abonnementen over te slaan. Start daarna de overdracht op de achtergrond.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "Houd tijdens de overdracht een YouTube-tabblad open. Als je de daglimiet van YouTube bereikt (ongeveer $LIMIT$ nieuwe abonnementen), pauzeert SubCaravan, slaat de wachtrij op en laat je weten wanneer je verder kunt.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "YouTube-abonnementen openen"
+  },
+  "openWorkspace": {
+    "message": "Volledige werkruimte openen"
+  },
+  "disclaimer": {
+    "message": "Gratis en opensource · Onafhankelijk van Google LLC en YouTube."
+  },
+  "feedback": {
+    "message": "Een probleem melden of een functie voorstellen"
+  },
+  "capture": {
+    "message": "Ophalen"
+  },
+  "curate": {
+    "message": "Kiezen"
+  },
+  "run": {
+    "message": "Starten"
+  },
+  "report": {
+    "message": "Verslag"
+  },
+  "captureHeading": {
+    "message": "Ophalen uit het actieve YouTube-tabblad"
+  },
+  "captureDescription": {
+    "message": "Lees alle abonnementen van het ingelogde YouTube-account, ook van merkaccounts. Werkt in elke YouTube-taal zonder API-sleutel."
+  },
+  "capturing": {
+    "message": "Abonnementen ophalen…"
+  },
+  "captureProgress": {
+    "message": "Ophalen… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "Abonnementen van $ACCOUNT$ ophalen",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "Abonnementen van actief account ophalen"
+  },
+  "importHeading": {
+    "message": "Google Takeout of bestand importeren"
+  },
+  "importDescription": {
+    "message": "Ondersteunt Google Takeout-archieven (.zip) in elke taal en .csv-, .json- en .opml-bestanden."
+  },
+  "readingArchive": {
+    "message": "Archief lezen…"
+  },
+  "dropFile": {
+    "message": "Sleep hier een .zip- of .csv-bestand van Takeout naartoe of klik om te bladeren"
+  },
+  "processedLocally": {
+    "message": "Volledig verwerkt in je browser"
+  },
+  "hidePaste": {
+    "message": "Plakvak verbergen"
+  },
+  "showPaste": {
+    "message": "Gebruikersnamen of URL’s plakken"
+  },
+  "savedSnapshots": {
+    "message": "Opgeslagen back-ups ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "Bijvoorbeeld @mkbhd of https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "Geplakte kanalen laden"
+  },
+  "recentSnapshots": {
+    "message": "Recente lokale back-ups"
+  },
+  "fallbackCapture": {
+    "message": "Abonnementen opgehaald via de paginastructuur (DOM)."
+  },
+  "importSuccess": {
+    "message": "$CHANNELS$ geïmporteerd uit $FILE$ en een back-up opgeslagen.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "Kan het bestand niet lezen. Controleer de indeling en probeer het opnieuw."
+  },
+  "errPaste": {
+    "message": "Geen @gebruikersnamen, kanaal-URL’s of kanaal-ID’s met UC gevonden."
+  },
+  "pastedList": {
+    "message": "Geplakte lijst ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "Vergelijking met doelaccount"
+  },
+  "activeAccount": {
+    "message": "Actief YouTube-account"
+  },
+  "compareResult": {
+    "message": "Vergeleken met $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "Nieuw ($ADDED$) · Al geabonneerd ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "Het JSON-bestand moet een ‘channels’-array of een SubCaravan-back-up bevatten."
+  },
+  "errArchive": {
+    "message": "Geen CSV met abonnementen gevonden. Controleer of je Google Takeout-archief je YouTube-abonnementen bevat."
+  },
+  "errCsv": {
+    "message": "Geen geldige kanaalgegevens gevonden in het CSV-bestand."
+  },
+  "errJson": {
+    "message": "Geen kanalen gevonden in het JSON-bestand."
+  },
+  "errOpml": {
+    "message": "Geen YouTube-RSS-feeds gevonden in het OPML-bestand."
+  },
+  "errUnsupported": {
+    "message": "Niet-ondersteunde bestandsindeling. Kies een .zip-, .csv-, .json- of .opml-bestand."
+  },
+  "opmlTitle": {
+    "message": "YouTube-abonnementen van SubCaravan"
+  },
+  "allCount": {
+    "message": "Alle ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "Geselecteerd ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "Nieuw ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "Geabonneerd ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "$SELECTED$ van $TOTAL$ geselecteerd",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "Vergelijken…"
+  },
+  "compareAccount": {
+    "message": "Vergelijken met actief account"
+  },
+  "searchChannels": {
+    "message": "Naam, @gebruikersnaam of ID…"
+  },
+  "selectAll": {
+    "message": "Alle"
+  },
+  "selectNone": {
+    "message": "Geen"
+  },
+  "noMatches": {
+    "message": "Geen kanalen die overeenkomen met je zoekopdracht of filter."
+  },
+  "subscribed": {
+    "message": "Geabonneerd"
+  },
+  "bellTitle": {
+    "message": "Meldingen · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "Doorgaan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "Overdracht instellen"
+  },
+  "queued": {
+    "message": "In de wachtrij · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "In de wachtrij voor $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "Vandaag · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "Actie"
+  },
+  "subscribe": {
+    "message": "Abonneren"
+  },
+  "unsubscribe": {
+    "message": "Abonnement opzeggen"
+  },
+  "bulkUnsubscribe": {
+    "message": "Meerdere opzeggen"
+  },
+  "pacing": {
+    "message": "Tempo om verzoeklimieten te vermijden"
+  },
+  "safe": {
+    "message": "Veilig"
+  },
+  "balanced": {
+    "message": "Evenwichtig"
+  },
+  "custom": {
+    "message": "Aangepast"
+  },
+  "bellPreference": {
+    "message": "Meldingsvoorkeur"
+  },
+  "bellDefault": {
+    "message": "Standaard van YouTube behouden"
+  },
+  "bellSource": {
+    "message": "Overnemen uit de bronback-up"
+  },
+  "bellAll": {
+    "message": "Alle meldingen"
+  },
+  "bellPersonalized": {
+    "message": "Gepersonaliseerd"
+  },
+  "bellNone": {
+    "message": "Geen"
+  },
+  "limitWarning": {
+    "message": "YouTube staat ongeveer $LIMIT$ snel opeenvolgende abonnementen per dag toe. Als YouTube de wachtrij stilzet, bewaart SubCaravan de resterende items en krijg je bericht zodra je verder kunt.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "Abonneren ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "Abonnementen opzeggen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "Abonnementen op $CHANNELS$ opzeggen?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "SubCaravan maakt automatisch een back-up voordat je abonnementen worden opgezegd. Zo kun je ze later herstellen."
+  },
+  "subscribing": {
+    "message": "Abonneren op de achtergrond"
+  },
+  "unsubscribing": {
+    "message": "Abonnementen opzeggen op de achtergrond"
+  },
+  "working": {
+    "message": "Bezig…"
+  },
+  "transferProgress": {
+    "message": "Voortgang van de overdracht"
+  },
+  "succeeded": {
+    "message": "Gelukt"
+  },
+  "remaining": {
+    "message": "Resterend"
+  },
+  "failed": {
+    "message": "Mislukt"
+  },
+  "rateLimitHeading": {
+    "message": "YouTube-limiet bereikt. Wachtrij gepauzeerd."
+  },
+  "cooldown": {
+    "message": "Aanbevolen wachttijd · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "Pauzeren"
+  },
+  "resume": {
+    "message": "Wachtrij hervatten"
+  },
+  "stop": {
+    "message": "Stoppen"
+  },
+  "backgroundHint": {
+    "message": "Je kunt van tabblad wisselen of verder surfen terwijl de overdracht op de achtergrond doorgaat."
+  },
+  "stopped": {
+    "message": "Overdracht gestopt"
+  },
+  "complete": {
+    "message": "Overdracht voltooid"
+  },
+  "resultSummary": {
+    "message": "Gelukt ($SUCCEEDED$) · Overgeslagen ($SKIPPED$) · Mislukt ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "CSV exporteren"
+  },
+  "failedCount": {
+    "message": "Mislukt ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "Gelukt ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "Overgeslagen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "Overgeslagen"
+  },
+  "newTransfer": {
+    "message": "Nieuwe overdracht"
+  },
+  "retryFailed": {
+    "message": "Opnieuw proberen ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "Nog geen overdrachten"
+  },
+  "historyHelp": {
+    "message": "Bekijk hier eerdere overdrachten en probeer mislukte acties opnieuw."
+  },
+  "statusRunning": {
+    "message": "Bezig"
+  },
+  "statusPaused": {
+    "message": "Gepauzeerd"
+  },
+  "statusLimited": {
+    "message": "Limiet bereikt"
+  },
+  "statusCompleted": {
+    "message": "Voltooid"
+  },
+  "statusCancelled": {
+    "message": "Geannuleerd"
+  },
+  "exportReport": {
+    "message": "Verslag exporteren"
+  },
+  "rate": {
+    "message": "SubCaravan beoordelen"
+  },
+  "ratingHelp": {
+    "message": "Heeft SubCaravan je tijd bespaard? Met een korte beoordeling help je anderen SubCaravan te vinden."
+  },
+  "dismissRating": {
+    "message": "Verzoek om beoordeling sluiten"
+  },
+  "searchSnapshots": {
+    "message": "Opgeslagen back-ups zoeken…"
+  },
+  "noSnapshots": {
+    "message": "Nog geen back-ups opgeslagen"
+  },
+  "snapshotsHelp": {
+    "message": "Haal onder ‘$TAB$’ je actieve YouTube-account op of importeer een Takeout-bestand om een lokale back-up te maken.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "$NAME$ verwijderen",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "Laden"
+  },
+  "deleteSnapshotTitle": {
+    "message": "Back-up verwijderen?"
+  },
+  "deleteSnapshotBody": {
+    "message": "‘$NAME$’ wordt definitief uit de lokale opslag van deze browser verwijderd.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "Back-up verwijderen"
+  },
+  "sourceCapture": {
+    "message": "Opgehaald van YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "Handmatige import"
+  },
+  "sourceBackup": {
+    "message": "Back-up vóór opzegging"
+  },
+  "backupName": {
+    "message": "Back-up vóór opzegging ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "Back-up · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "Weergave"
+  },
+  "systemTheme": {
+    "message": "Systeem ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "Licht"
+  },
+  "dark": {
+    "message": "Donker"
+  },
+  "defaults": {
+    "message": "Standaardinstellingen voor overdracht"
+  },
+  "defaultPacing": {
+    "message": "Standaardtempo"
+  },
+  "safeOption": {
+    "message": "Veilig ($RANGE$ met pauzes tussen groepen)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "Evenwichtig ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "Aangepast tijdsinterval"
+  },
+  "minDelay": {
+    "message": "Minimale wachttijd (ms)"
+  },
+  "maxDelay": {
+    "message": "Maximale wachttijd (ms)"
+  },
+  "defaultBell": {
+    "message": "Standaardinstellingen voor meldingen"
+  },
+  "desktopNotifications": {
+    "message": "Bureaubladmeldingen bij voltooiing of pauzeren"
+  },
+  "preferDom": {
+    "message": "Bij voorkeur de alternatieve DOM-methode gebruiken"
+  },
+  "privacyData": {
+    "message": "Privacy en gegevens"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan werkt lokaal in je browser en verzamelt geen kanaallijsten, inloggegevens of gebruiksstatistieken."
+  },
+  "clearData": {
+    "message": "Lokale back-ups en geschiedenis wissen"
+  },
+  "clearTitle": {
+    "message": "Alle lokale gegevens wissen?"
+  },
+  "clearBody": {
+    "message": "Alle opgeslagen back-ups, items in de wachtrij en de overdrachtsgeschiedenis worden definitief uit dit browserprofiel verwijderd."
+  },
+  "clearConfirm": {
+    "message": "Alles wissen"
+  },
+  "readyTitle": {
+    "message": "SubCaravan kan verder"
+  },
+  "readyBody": {
+    "message": "De wachttijd is voorbij. Open SubCaravan om verder te gaan met je YouTube-abonnementen."
+  },
+  "completeTitle": {
+    "message": "Overdracht van SubCaravan voltooid"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan gepauzeerd vanwege de YouTube-limiet"
+  },
+  "pausedBody": {
+    "message": "Je voortgang is opgeslagen. SubCaravan geeft aan wanneer je verder kunt."
+  },
+  "subscribedTo": {
+    "message": "Geabonneerd op $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "Abonnement op $CHANNEL$ opgezegd",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "Gepauzeerd door gebruiker"
+  },
+  "resuming": {
+    "message": "Wachtrij hervatten…"
+  },
+  "cancelledByUser": {
+    "message": "Geannuleerd door gebruiker"
+  },
+  "retrying": {
+    "message": "Mislukte acties opnieuw proberen…"
+  },
+  "errWorker": {
+    "message": "De achtergrondservice reageert niet. Open SubCaravan opnieuw en probeer het nog eens."
+  },
+  "errBackground": {
+    "message": "Er is een fout opgetreden in de achtergrondservice. Probeer het opnieuw."
+  },
+  "errConnect": {
+    "message": "Kan geen verbinding maken met het YouTube-tabblad. Vernieuw YouTube en probeer het opnieuw."
+  },
+  "errNoTab": {
+    "message": "Open YouTube om je actieve kanaal te vinden."
+  },
+  "errTarget": {
+    "message": "Open YouTube en log in met je doelaccount."
+  },
+  "errNoRetry": {
+    "message": "Er zijn geen mislukte acties om opnieuw te proberen."
+  },
+  "errLimit": {
+    "message": "De verzoeklimiet van YouTube is bereikt. Je wachtrij is opgeslagen."
+  },
+  "errOperation": {
+    "message": "Actie mislukt."
+  },
+  "errLoading": {
+    "message": "Open YouTube en wacht tot de pagina helemaal is geladen."
+  },
+  "errSignIn": {
+    "message": "Log eerst in bij YouTube."
+  },
+  "errInvalidHandle": {
+    "message": "Ongeldige gebruikersnaam ‘$HANDLE$’.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "Geen kanaal-ID gevonden voor $HANDLE$.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "Kan YouTube niet bereiken. Controleer je verbinding en probeer het opnieuw."
+  },
+  "errTimeout": {
+    "message": "YouTube reageerde niet op tijd. Vernieuw het YouTube-tabblad en probeer het opnieuw."
+  },
+  "errAuth": {
+    "message": "Je YouTube-sessie is verlopen of je bent uitgelogd. Vernieuw YouTube en controleer je actieve account."
+  },
+  "errDaily": {
+    "message": "De daglimiet voor YouTube-abonnementen is bereikt. Je wachtrij is opgeslagen voor later."
+  },
+  "errTotal": {
+    "message": "Dit YouTube-account heeft het maximale aantal abonnementen bereikt."
+  },
+  "errNotFound": {
+    "message": "Dit kanaal is niet gevonden of is door YouTube gesloten."
+  },
+  "errServer": {
+    "message": "Tijdelijke serverfout van YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube heeft het verzoek geweigerd ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "Onverwacht antwoord van YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "Open youtube.com/feed/channels om de abonnementen van de pagina te lezen."
+  },
+  "errDomEmpty": {
+    "message": "Geen kanalen gevonden op de abonnementenpagina."
+  },
+  "errDomCapture": {
+    "message": "Kan de abonnementen niet van de pagina lezen."
+  },
+  "errDomTarget": {
+    "message": "Open eerst het doelkanaal op YouTube."
+  },
+  "errDomSubscribe": {
+    "message": "De knop ‘Abonneren’ is niet gevonden."
+  },
+  "errDomSubscribed": {
+    "message": "De knop ‘Geabonneerd’ is niet gevonden."
+  },
+  "errDomUnsubscribe": {
+    "message": "De optie om het abonnement op te zeggen is niet gevonden."
+  },
+  "errDomConfirm": {
+    "message": "De knop om de opzegging te bevestigen is niet gevonden."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ kanaal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ kanalen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

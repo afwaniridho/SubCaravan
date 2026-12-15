@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { ErrorKey } from './i18n';
 
 export const BellPreferenceSchema = z.enum(['all', 'personalized', 'none', 'unknown']);
 export type BellPreference = z.infer<typeof BellPreferenceSchema>;
@@ -206,6 +207,14 @@ export type BridgeRequest =
       preferDomFallback: boolean;
     };
 
+// The YouTube MAIN world cannot access chrome.i18n. Format errors in the worker.
+export type BridgeFailure = {
+  ok: false;
+  code: AdapterErrorCode;
+  errorKey: ErrorKey;
+  errorArg?: string;
+};
+
 export type BridgeResponse<T = unknown> =
   | { ok: true; data: T; usedFallback?: boolean }
-  | { ok: false; error: string; code: AdapterErrorCode };
+  | BridgeFailure;

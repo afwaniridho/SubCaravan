@@ -82,16 +82,13 @@ async function innertubePost<T = unknown>(
   endpoint: string,
   payload: Record<string, unknown>,
   options?: { omitUserSessionId?: boolean },
-): Promise<
-  { ok: true; data: T } | { ok: false; status: number; bodyText: string; error?: string }
-> {
+): Promise<BridgeResponse<T>> {
   const yt = getYtConfig();
   if (!yt) {
     return {
       ok: false,
-      status: 0,
-      bodyText: '',
-      error: 'YouTube configuration (ytcfg) is unavailable on this page.',
+      code: 'UNKNOWN',
+      errorKey: 'errLoading',
     };
   }
 
@@ -105,9 +102,8 @@ async function innertubePost<T = unknown>(
   if (!auth) {
     return {
       ok: false,
-      status: 401,
-      bodyText: 'UNAUTHENTICATED',
-      error: 'Not signed in to YouTube.',
+      code: 'AUTH',
+      errorKey: 'errSignIn',
     };
   }
 
@@ -139,7 +135,7 @@ async function innertubePost<T = unknown>(
 
   if (!res.ok) {
     const bodyText = await res.text().catch(() => '');
-    return { ok: false, status: res.status, bodyText };
+    return classifyInnerTubeError(res.status, bodyText);
   }
 
   const data = (await res.json()) as T;
@@ -154,9 +150,7 @@ function detectAccountFromDomFallback(yt: ParsedYtConfig): AccountIdentity | nul
 
   const avatarImg = avatarBtn?.querySelector<HTMLImageElement>('img');
   const titleAttr =
-    avatarImg?.getAttribute('alt')?.trim() ||
-    avatarBtn?.getAttribute('aria-label')?.trim() ||
-    'Signed-in YouTube Account';
+    avatarImg?.getAttribute('alt')?.trim() || avatarBtn?.getAttribute('aria-label')?.trim() || '';
 
   return {
     title: titleAttr,
@@ -173,7 +167,7 @@ async function detectAccount(): Promise<BridgeResponse<AccountIdentity>> {
     return {
       ok: false,
       code: 'SCHEMA_CHANGED',
-      error: 'Open YouTube and wait for it to finish loading.',
+      errorKey: 'errLoading',
     };
   }
 
@@ -215,14 +209,13 @@ async function detectAccount(): Promise<BridgeResponse<AccountIdentity>> {
   }
 
   if (!res.ok) {
-    const classified = classifyInnerTubeError(res.status, res.bodyText);
-    return { ok: false, code: classified.code, error: res.error ?? classified.message };
+    return res;
   }
 
   return {
     ok: false,
     code: 'AUTH',
-    error: 'No signed-in YouTube channel detected. Please sign in on YouTube first.',
+    errorKey: 'errSignIn',
   };
 }
 
@@ -235,8 +228,7 @@ async function captureAllChannels(): Promise<BridgeResponse<ChannelRecord[]>> {
     const body = continuation ? { continuation } : { browseId: 'FEchannels' };
     const res = await innertubePost('browse', body);
     if (!res.ok) {
-      const classified = classifyInnerTubeError(res.status, res.bodyText);
-      return { ok: false, code: classified.code, error: res.error ?? classified.message };
+      return res;
     }
 
     const parsed = extractChannelsFromBrowseResponse(res.data);
@@ -264,7 +256,7 @@ async function captureAllChannels(): Promise<BridgeResponse<ChannelRecord[]>> {
 async function resolveHandle(handle: string): Promise<BridgeResponse<string>> {
   const normalized = normalizeHandle(handle);
   if (!normalized) {
-    return { ok: false, code: 'NOT_FOUND', error: `Invalid handle: ${handle}` };
+    return { ok: false, code: 'NOT_FOUND', errorKey: 'errInvalidHandle', errorArg: handle };
   }
 
   const res = await innertubePost('navigation/resolve_url', {
@@ -272,8 +264,7 @@ async function resolveHandle(handle: string): Promise<BridgeResponse<string>> {
   });
 
   if (!res.ok) {
-    const classified = classifyInnerTubeError(res.status, res.bodyText);
-    return { ok: false, code: classified.code, error: res.error ?? classified.message };
+    return res;
   }
 
   const channelId = extractResolvedChannelId(res.data);
@@ -281,7 +272,8 @@ async function resolveHandle(handle: string): Promise<BridgeResponse<string>> {
     return {
       ok: false,
       code: 'NOT_FOUND',
-      error: `Could not resolve channel ID for ${normalized}`,
+      errorKey: 'errResolve',
+      errorArg: normalized,
     };
   }
 
@@ -320,7 +312,7 @@ async function executeSubscription(
       channel.handle ?? (targetId.startsWith('@') ? targetId : `@${targetId}`);
     const resolved = await resolveHandle(handleToResolve);
     if (!resolved.ok) {
-      return { ok: false, code: resolved.code, error: resolved.error };
+      return resolved;
     }
     targetId = resolved.data;
   }
@@ -331,8 +323,7 @@ async function executeSubscription(
   });
 
   if (!res.ok) {
-    const classified = classifyInnerTubeError(res.status, res.bodyText);
-    return { ok: false, code: classified.code, error: res.error ?? classified.message };
+    return res;
   }
 
   if (action === 'subscribe' && bellSync !== 'keep-default') {
@@ -390,13 +381,13 @@ export default defineContentScript({
             );
             break;
           default:
-            response = { ok: false, code: 'UNKNOWN', error: 'Unknown bridge request.' };
+            response = { ok: false, code: 'UNKNOWN', errorKey: 'errOperation' };
         }
-      } catch (err) {
+      } catch {
         response = {
           ok: false,
           code: 'NETWORK',
-          error: err instanceof Error ? err.message : 'Unexpected YouTube script error.',
+          errorKey: 'errNetwork',
         };
       }
 

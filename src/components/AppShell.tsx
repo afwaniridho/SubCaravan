@@ -9,6 +9,7 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { formatNumber, formatProgress, nameInitial, t } from '../lib/i18n';
 import { getJobCounts } from '../lib/jobEngine';
 import { sendCommand } from '../lib/runtime';
 import {
@@ -127,17 +128,20 @@ export function AppShell({ layout }: AppShellProps) {
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src="/icons/icon-48.png"
-                alt="SubCaravan"
+                alt={t('appShortName')}
                 className="w-7 h-7 rounded-[8px] avatar-ring shrink-0"
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[15px] font-semibold tracking-tight truncate">
-                    SubCaravan
+                  <span className="text-[15px] font-semibold tracking-tight shrink-0">
+                    {t('appShortName')}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--sc-surface-subtle)] text-[var(--sc-muted)]">
+                  <span
+                    title={t('local')}
+                    className="inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--sc-surface-subtle)] text-[var(--sc-muted)]"
+                  >
                     <ShieldCheck className="w-3 h-3 text-[var(--sc-success)]" strokeWidth={1.75} />
-                    Local
+                    <span className="max-[340px]:sr-only">{t('local')}</span>
                   </span>
                 </div>
               </div>
@@ -148,8 +152,8 @@ export function AppShell({ layout }: AppShellProps) {
                 type="button"
                 onClick={() => void detectActiveAccount()}
                 disabled={detectingAccount}
-                title="Refresh active YouTube account"
-                aria-label="Refresh active YouTube account"
+                title={t('refreshAccount')}
+                aria-label={t('refreshAccount')}
                 className="sc-btn sc-btn-hover p-1.5 rounded-[9px] bg-[var(--sc-surface)] border border-[var(--sc-border)] text-[var(--sc-muted)] hover:text-[var(--sc-text)] cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw
@@ -161,17 +165,18 @@ export function AppShell({ layout }: AppShellProps) {
                 <button
                   type="button"
                   onClick={() => void sendCommand({ type: 'OPEN_WORKSPACE' })}
-                  title="Open full workspace tab"
-                  className="sc-btn sc-btn-hover inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[9px] bg-[var(--sc-surface)] border border-[var(--sc-border)] text-[12px] font-medium text-[var(--sc-text)] cursor-pointer"
+                  title={t('openWorkspaceTab')}
+                  aria-label={t('openWorkspaceTab')}
+                  className="sc-btn sc-btn-hover inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[9px] max-w-[42vw] bg-[var(--sc-surface)] border border-[var(--sc-border)] text-[12px] font-medium text-[var(--sc-text)] cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5 text-[var(--sc-muted)]" strokeWidth={1.75} />
-                  <span>Workspace</span>
+                  <span className="hidden min-[460px]:inline">{t('workspace')}</span>
                 </button>
               )}
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[11px] bg-[var(--sc-surface)] border border-[var(--sc-border)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-[11px] bg-[var(--sc-surface)] border border-[var(--sc-border)]">
             {account ? (
               <div className="flex items-center gap-2 min-w-0">
                 {account.avatarUrl ? (
@@ -182,39 +187,41 @@ export function AppShell({ layout }: AppShellProps) {
                   />
                 ) : (
                   <div className="w-6 h-6 rounded-full bg-[var(--sc-accent-soft)] text-[var(--sc-accent)] flex items-center justify-center text-[11px] font-semibold shrink-0">
-                    {account.title.slice(0, 1).toUpperCase()}
+                    {nameInitial(account.title)}
                   </div>
                 )}
                 <div className="min-w-0 leading-tight">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[12.5px] font-medium truncate">{account.title}</span>
+                    <span className="text-[12.5px] font-medium truncate">
+                      <bdi dir={account.title.startsWith('@') ? 'ltr' : 'auto'}>
+                        {account.title}
+                      </bdi>
+                    </span>
                     {account.isBrandAccount && (
                       <span className="text-[10.5px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--sc-accent-soft)] text-[var(--sc-accent)] shrink-0">
-                        Brand
+                        {t('brand')}
                       </span>
                     )}
                   </div>
                   {account.handle && (
                     <div className="text-[11px] text-[var(--sc-muted)] truncate">
-                      {account.handle}
+                      <bdi dir="ltr">{account.handle}</bdi>
                     </div>
                   )}
                 </div>
               </div>
             ) : (
               <div className="flex items-center justify-between gap-2 w-full min-w-0">
-                <span className="text-[12px] text-[var(--sc-muted)] truncate">
-                  {detectingAccount
-                    ? 'Detecting YouTube account…'
-                    : (accountError ?? 'Open YouTube to connect active channel')}
+                <span className="text-[12px] text-[var(--sc-muted)]">
+                  {detectingAccount ? t('detectingAccount') : (accountError ?? t('connectAccount'))}
                 </span>
                 <button
                   type="button"
                   onClick={() => void sendCommand({ type: 'OPEN_YOUTUBE' })}
-                  className="sc-btn sc-btn-hover inline-flex items-center gap-1 px-2 py-1 rounded-[7px] bg-[var(--sc-accent-soft)] text-[var(--sc-accent)] text-[11.5px] font-medium shrink-0 cursor-pointer"
+                  className="sc-btn sc-btn-hover inline-flex items-center gap-1 px-2 py-1 rounded-[7px] max-w-[46%] bg-[var(--sc-accent-soft)] text-[var(--sc-accent)] text-[11.5px] font-medium shrink-0 cursor-pointer"
                 >
                   <Youtube className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  Open YouTube
+                  {t('openYouTube')}
                 </button>
               </div>
             )}
@@ -226,23 +233,25 @@ export function AppShell({ layout }: AppShellProps) {
                 className="sc-btn inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[var(--sc-accent-soft)] text-[var(--sc-accent)] text-[11px] font-semibold tabular-nums shrink-0 cursor-pointer"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-accent)]" />
-                {activeJob.status === 'rate_limited'
-                  ? 'Paused (Limit)'
-                  : `${activeCounts.processed}/${activeCounts.total}`}
+                {activeJob.status === 'rate_limited' ? (
+                  t('pausedLimit')
+                ) : (
+                  <bdi dir="ltr">{formatProgress(activeCounts.processed, activeCounts.total)}</bdi>
+                )}
               </button>
             )}
           </div>
 
           <nav
-            aria-label="Primary sections"
-            className="flex items-center gap-1 p-1 rounded-[11px] bg-[var(--sc-surface-subtle)]"
+            aria-label={t('navigation')}
+            className="flex gap-1 p-1 rounded-[11px] bg-[var(--sc-surface-subtle)]"
           >
             {(
               [
-                { id: 'migrate', label: 'Migrate', icon: ArrowLeftRight },
-                { id: 'snapshots', label: 'Snapshots', icon: Archive, count: snapshots.length },
-                { id: 'history', label: 'History', icon: Clock3, count: history.length },
-                { id: 'settings', label: 'Settings', icon: Settings },
+                { id: 'migrate', label: t('migrate'), icon: ArrowLeftRight },
+                { id: 'snapshots', label: t('snapshots'), icon: Archive, count: snapshots.length },
+                { id: 'history', label: t('history'), icon: Clock3, count: history.length },
+                { id: 'settings', label: t('settings'), icon: Settings },
               ] as const
             ).map((item) => {
               const Icon = item.icon;
@@ -252,17 +261,17 @@ export function AppShell({ layout }: AppShellProps) {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`sc-btn flex-1 flex items-center justify-center gap-1 py-1.5 px-2 rounded-[8px] text-[12px] font-medium cursor-pointer ${
+                  className={`sc-btn flex-auto sm:flex-1 min-w-0 flex flex-wrap items-center justify-center gap-1 py-1.5 px-0.5 sm:px-2 rounded-[8px] text-[12px] font-medium cursor-pointer ${
                     isActive
                       ? 'bg-[var(--sc-surface)] text-[var(--sc-text)] shadow-xs'
                       : 'text-[var(--sc-muted)] hover:text-[var(--sc-text)]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0 hidden sm:block" strokeWidth={1.75} />
-                  <span className="whitespace-nowrap">{item.label}</span>
+                  <span className="hyphens-auto">{item.label}</span>
                   {'count' in item && item.count > 0 && (
                     <span className="text-[10.5px] text-[var(--sc-muted)] tabular-nums shrink-0">
-                      {item.count}
+                      {formatNumber(item.count)}
                     </span>
                   )}
                 </button>

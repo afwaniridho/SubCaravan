@@ -1,3 +1,4 @@
+import { formatUnit, getLocale, t } from './i18n';
 import type { ExtensionMessage, ExtensionResponse } from './types';
 
 export async function sendCommand<T = unknown>(
@@ -6,19 +7,19 @@ export async function sendCommand<T = unknown>(
   try {
     const res = (await chrome.runtime.sendMessage(message)) as ExtensionResponse<T> | undefined;
     if (!res) {
-      return { ok: false, error: 'Background service did not respond.' };
+      return { ok: false, error: t('errWorker') };
     }
     return res;
-  } catch (err) {
+  } catch {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Unable to reach extension worker.',
+      error: t('errWorker'),
     };
   }
 }
 
 export function formatRelativeDate(timestamp: number): string {
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(getLocale(), {
     month: 'short',
     day: 'numeric',
     hour: 'numeric',
@@ -38,8 +39,13 @@ export function getStoreReviewUrl(): string {
 
 export function formatDurationMs(ms: number): string {
   const totalSec = Math.max(0, Math.round(ms / 1000));
-  if (totalSec < 60) return `${totalSec}s`;
-  const mins = Math.floor(totalSec / 60);
-  const secs = totalSec % 60;
-  return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+  if (totalSec < 60) return formatUnit(totalSec, 'second');
+  const minutes = formatUnit(Math.floor(totalSec / 60), 'minute');
+  const seconds = totalSec % 60;
+  return seconds
+    ? new Intl.ListFormat(getLocale(), { type: 'unit', style: 'short' }).format([
+        minutes,
+        formatUnit(seconds, 'second'),
+      ])
+    : minutes;
 }

@@ -1,3 +1,4 @@
+import { channelCount, formatProgress, formatResults, isolate, t } from './i18n';
 import {
   archiveJobToHistory,
   chromeStorageBackend,
@@ -102,7 +103,7 @@ export async function startJob(
   let backupSnapshotId: string | undefined;
   if (payload.action === 'unsubscribe' && payload.channels.length > 0) {
     const backup = createSnapshotObject({
-      name: `Pre-Unsubscribe Backup (${payload.channels.length})`,
+      name: t('backupName', payload.channels.length),
       source: 'pre-unsubscribe-backup',
       channels: payload.channels,
       accountName: payload.targetAccountTitle,
@@ -129,11 +130,11 @@ export async function startJob(
     pacing: payload.pacing,
     cursor: 0,
     items,
-    lastMessage: `Queued ${items.length} channel${items.length === 1 ? '' : 's'}…`,
+    lastMessage: t('queued', channelCount(items.length)),
   };
 
   await setActiveJob(job, storage);
-  await deps.onBadgeUpdate?.(`0/${items.length}`, '#E11D48');
+  await deps.onBadgeUpdate?.(formatProgress(0, items.length), '#E11D48');
   await deps.onScheduleAlarm?.(ALARM_WATCHDOG, { periodInMinutes: 0.5 });
 
   return job;
@@ -166,7 +167,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       ...job,
       status: 'completed',
       completedAt: nowFn(),
-      lastMessage: 'Completed',
+      lastMessage: t('statusCompleted'),
     };
     await setActiveJob(completedJob, storage);
     await archiveJobToHistory(completedJob, storage);
@@ -176,10 +177,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     const settings = await getSettings(storage);
     if (settings.notifyOnComplete) {
       const counts = getJobCounts(completedJob);
-      await deps.onNotify?.(
-        'SubCaravan Transfer Complete',
-        `${counts.succeeded} succeeded, ${counts.skipped} skipped, ${counts.failed} failed.`,
-      );
+      await deps.onNotify?.(t('completeTitle'), formatResults(counts));
     }
 
     return { job: completedJob, shouldContinue: false, nextDelayMs: 0 };
@@ -232,7 +230,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       attempts: prevItem.attempts + 1,
       updatedAt: nowFn(),
       errorCode: result.errorCode,
-      errorMessage: result.errorMessage ?? 'YouTube rate limit reached.',
+      errorMessage: result.errorMessage ?? t('errLimit'),
     };
 
     const pausedJob: TransferJob = {
@@ -241,9 +239,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       resumeAfter,
       cursor: nextIdx,
       items: updatedItems,
-      lastMessage:
-        result.errorMessage ??
-        'Paused automatically because YouTube reached a rate limit. Remaining items are saved.',
+      lastMessage: result.errorMessage ?? t('errLimit'),
     };
 
     await setActiveJob(pausedJob, storage);
@@ -252,13 +248,10 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     await deps.onScheduleAlarm?.(ALARM_COOLDOWN, {
       delayInMinutes: Math.max(1, Math.round(cooldownMs / 60000)),
     });
-    await deps.onBadgeUpdate?.('WAIT', '#F59E0B');
+    await deps.onBadgeUpdate?.('…', '#F59E0B');
 
     if (settings.notifyOnComplete) {
-      await deps.onNotify?.(
-        'SubCaravan Paused (YouTube Limit)',
-        'Your progress is safely saved. SubCaravan will remind you when the cooldown ends.',
-      );
+      await deps.onNotify?.(t('pausedTitle'), t('pausedBody'));
     }
 
     return { job: pausedJob, shouldContinue: false, nextDelayMs: 0 };
@@ -270,7 +263,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       attempts: prevItem.attempts + 1,
       updatedAt: nowFn(),
       errorCode: result.errorCode ?? 'UNKNOWN',
-      errorMessage: result.errorMessage ?? 'Operation failed.',
+      errorMessage: result.errorMessage ?? t('errOperation'),
     };
   }
 
@@ -287,8 +280,11 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     status: remainingPending ? (latestJob.status === 'paused' ? 'paused' : 'running') : 'completed',
     completedAt: remainingPending ? undefined : nowFn(),
     lastMessage: result.ok
-      ? `${latestJob.action === 'subscribe' ? 'Subscribed' : 'Unsubscribed'}: ${updatedChannel.title}`
-      : `Failed (${updatedChannel.title}): ${result.errorMessage ?? 'Error'}`,
+      ? t(
+          latestJob.action === 'subscribe' ? 'subscribedTo' : 'unsubscribedFrom',
+          isolate(updatedChannel.title),
+        )
+      : t('channelFailed', isolate(updatedChannel.title), result.errorMessage ?? t('errOperation')),
   };
 
   await setActiveJob(nextJob, storage);
@@ -300,16 +296,13 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     await deps.onBadgeUpdate?.('', undefined);
 
     if (settings.notifyOnComplete) {
-      await deps.onNotify?.(
-        'SubCaravan Transfer Complete',
-        `${counts.succeeded} succeeded, ${counts.skipped} skipped, ${counts.failed} failed.`,
-      );
+      await deps.onNotify?.(t('completeTitle'), formatResults(counts));
     }
 
     return { job: nextJob, shouldContinue: false, nextDelayMs: 0 };
   }
 
-  await deps.onBadgeUpdate?.(`${counts.processed}/${counts.total}`, '#E11D48');
+  await deps.onBadgeUpdate?.(formatProgress(counts.processed, counts.total), '#E11D48');
 
   if (nextJob.status !== 'running') {
     return { job: nextJob, shouldContinue: false, nextDelayMs: 0 };
@@ -329,11 +322,11 @@ export async function pauseJob(
   const updated: TransferJob = {
     ...job,
     status: 'paused',
-    lastMessage: 'Paused by user',
+    lastMessage: t('pausedByUser'),
   };
   await setActiveJob(updated, storage);
   await deps.onClearAlarm?.(ALARM_WATCHDOG);
-  await deps.onBadgeUpdate?.('PAUSED', '#64748B');
+  await deps.onBadgeUpdate?.('Ⅱ', '#64748B');
   return updated;
 }
 
@@ -358,7 +351,7 @@ export async function resumeJob(
     resumeAfter: undefined,
     cursor: firstPending,
     items,
-    lastMessage: 'Resuming queue…',
+    lastMessage: t('resuming'),
   };
 
   await setActiveJob(updated, storage);
@@ -366,7 +359,7 @@ export async function resumeJob(
   await deps.onScheduleAlarm?.(ALARM_WATCHDOG, { periodInMinutes: 0.5 });
 
   const counts = getJobCounts(updated);
-  await deps.onBadgeUpdate?.(`${counts.processed}/${counts.total}`, '#E11D48');
+  await deps.onBadgeUpdate?.(formatProgress(counts.processed, counts.total), '#E11D48');
   return updated;
 }
 
@@ -382,7 +375,7 @@ export async function cancelJob(
     ...job,
     status: 'cancelled',
     completedAt: nowFn(),
-    lastMessage: 'Cancelled by user',
+    lastMessage: t('cancelledByUser'),
   };
   await setActiveJob(cancelled, storage);
   await archiveJobToHistory(cancelled, storage);
@@ -434,13 +427,13 @@ export async function retryFailedItems(
     resumeAfter: undefined,
     cursor: Math.max(firstPending, 0),
     items: resetItems,
-    lastMessage: 'Retrying failed channels…',
+    lastMessage: t('retrying'),
   };
 
   await setActiveJob(retriedJob, storage);
   await deps.onScheduleAlarm?.(ALARM_WATCHDOG, { periodInMinutes: 0.5 });
 
   const counts = getJobCounts(retriedJob);
-  await deps.onBadgeUpdate?.(`${counts.processed}/${counts.total}`, '#E11D48');
+  await deps.onBadgeUpdate?.(formatProgress(counts.processed, counts.total), '#E11D48');
   return retriedJob;
 }

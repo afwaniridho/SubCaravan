@@ -10,5 +10,978 @@
   },
   "actionTitle": {
     "message": "Buka SubCaravan"
+  },
+  "languageTag": {
+    "message": "id"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "Selamat datang di SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "Ruang kerja SubCaravan"
+  },
+  "local": {
+    "message": "Lokal"
+  },
+  "refreshAccount": {
+    "message": "Muat ulang akun YouTube aktif"
+  },
+  "openWorkspaceTab": {
+    "message": "Buka ruang kerja di tab baru"
+  },
+  "workspace": {
+    "message": "Ruang kerja"
+  },
+  "brand": {
+    "message": "Bisnis"
+  },
+  "detectingAccount": {
+    "message": "Mendeteksi akun YouTube…"
+  },
+  "connectAccount": {
+    "message": "Buka YouTube untuk menghubungkan channel Anda"
+  },
+  "openYouTube": {
+    "message": "Buka YouTube"
+  },
+  "pausedLimit": {
+    "message": "Dijeda (batas)"
+  },
+  "navigation": {
+    "message": "Bagian utama"
+  },
+  "migrate": {
+    "message": "Pindahkan"
+  },
+  "snapshots": {
+    "message": "Cadangan"
+  },
+  "history": {
+    "message": "Riwayat"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "back": {
+    "message": "Kembali"
+  },
+  "tagline": {
+    "message": "Pindahkan, ekspor, dan kelola subscription YouTube™"
+  },
+  "privacyBadge": {
+    "message": "100% lokal · Tanpa pelacakan · Tanpa kunci API"
+  },
+  "welcomeHeading": {
+    "message": "Pindahkan atau cadangkan subscription YouTube Anda"
+  },
+  "welcomeIntro": {
+    "message": "Simpan daftar channel langganan dari akun pribadi atau Akun Bisnis dalam bahasa apa pun, atau impor arsip Google Takeout. Bandingkan daftar, ekspor cadangan CSV, JSON, atau OPML, atau berhenti berlangganan banyak channel sekaligus langsung di browser."
+  },
+  "quickStart": {
+    "message": "Panduan singkat"
+  },
+  "step": {
+    "message": "Langkah $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "Sematkan SubCaravan"
+  },
+  "pinHelp": {
+    "message": "Klik ikon puzzle di toolbar browser dan sematkan SubCaravan agar Anda bisa membuka panel samping di sebelah YouTube kapan saja."
+  },
+  "captureTitle": {
+    "message": "Ambil atau impor"
+  },
+  "captureHelp": {
+    "message": "Login ke YouTube dengan akun asal dan klik “$BUTTON$”, atau tarik dan lepas file .zip, .csv, atau .opml dari Google Takeout.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "Ganti akun, bandingkan, dan mulai"
+  },
+  "compareHelp": {
+    "message": "Beralih ke akun YouTube tujuan dan klik “$BUTTON$” untuk melewati channel duplikat. Lalu mulai transfer di latar belakang.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "Biarkan satu tab YouTube terbuka selama transfer. Jika Anda mencapai batas harian YouTube (sekitar $LIMIT$ subscription baru), SubCaravan akan menjeda transfer, menyimpan antrean, dan memberi tahu Anda saat transfer bisa dilanjutkan.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "Buka subscription YouTube"
+  },
+  "openWorkspace": {
+    "message": "Buka ruang kerja lengkap"
+  },
+  "disclaimer": {
+    "message": "Gratis dan bersumber terbuka · Tidak berafiliasi dengan Google LLC atau YouTube."
+  },
+  "feedback": {
+    "message": "Laporkan masalah atau usulkan fitur"
+  },
+  "capture": {
+    "message": "Ambil"
+  },
+  "curate": {
+    "message": "Pilih"
+  },
+  "run": {
+    "message": "Jalankan"
+  },
+  "report": {
+    "message": "Laporan"
+  },
+  "captureHeading": {
+    "message": "Ambil dari tab YouTube aktif"
+  },
+  "captureDescription": {
+    "message": "Ambil semua subscription dari akun yang sedang login ke YouTube, termasuk Akun Bisnis. Bisa digunakan dalam semua bahasa YouTube tanpa kunci API."
+  },
+  "capturing": {
+    "message": "Mengambil subscription…"
+  },
+  "captureProgress": {
+    "message": "Mengambil… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "Ambil dari $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "Ambil dari akun aktif"
+  },
+  "importHeading": {
+    "message": "Impor dari Google Takeout atau file"
+  },
+  "importDescription": {
+    "message": "Mendukung arsip Google Takeout (.zip) dalam bahasa apa pun serta file .csv, .json, dan .opml."
+  },
+  "readingArchive": {
+    "message": "Membaca arsip…"
+  },
+  "dropFile": {
+    "message": "Lepas file .zip atau .csv dari Takeout di sini atau klik untuk memilih file"
+  },
+  "processedLocally": {
+    "message": "Seluruh proses berlangsung di browser Anda"
+  },
+  "hidePaste": {
+    "message": "Sembunyikan kotak teks"
+  },
+  "showPaste": {
+    "message": "Tempel nama pengguna atau URL"
+  },
+  "savedSnapshots": {
+    "message": "Cadangan tersimpan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "Misalnya, @mkbhd atau https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "Muat channel yang ditempel"
+  },
+  "recentSnapshots": {
+    "message": "Cadangan lokal terbaru"
+  },
+  "fallbackCapture": {
+    "message": "Subscription diambil melalui struktur halaman (DOM)."
+  },
+  "importSuccess": {
+    "message": "Berhasil mengimpor $CHANNELS$ dari $FILE$ dan menyimpan cadangan.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "File tidak bisa dibaca. Periksa formatnya dan coba lagi."
+  },
+  "errPaste": {
+    "message": "Tidak ditemukan @nama pengguna, URL channel, atau ID channel berawalan UC."
+  },
+  "pastedList": {
+    "message": "Daftar yang ditempel ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "Perbandingan dengan akun tujuan"
+  },
+  "activeAccount": {
+    "message": "Akun YouTube aktif"
+  },
+  "compareResult": {
+    "message": "Dibandingkan dengan $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "Baru ($ADDED$) · Sudah berlangganan ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "File JSON harus berisi array “channels” atau cadangan SubCaravan."
+  },
+  "errArchive": {
+    "message": "CSV subscription tidak ditemukan. Pastikan arsip Google Takeout Anda menyertakan subscription YouTube."
+  },
+  "errCsv": {
+    "message": "Tidak ada baris channel yang valid di file CSV."
+  },
+  "errJson": {
+    "message": "Channel tidak ditemukan di file JSON."
+  },
+  "errOpml": {
+    "message": "Feed RSS YouTube tidak ditemukan di file OPML."
+  },
+  "errUnsupported": {
+    "message": "Format file tidak didukung. Pilih file .zip, .csv, .json, atau .opml."
+  },
+  "opmlTitle": {
+    "message": "Subscription YouTube di SubCaravan"
+  },
+  "allCount": {
+    "message": "Semua ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "Dipilih ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "Baru ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "Sudah berlangganan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "$SELECTED$ dari $TOTAL$ dipilih",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "Membandingkan…"
+  },
+  "compareAccount": {
+    "message": "Bandingkan dengan akun aktif"
+  },
+  "searchChannels": {
+    "message": "Cari nama, @pengguna, atau ID…"
+  },
+  "selectAll": {
+    "message": "Semua"
+  },
+  "selectNone": {
+    "message": "Kosongkan"
+  },
+  "noMatches": {
+    "message": "Tidak ada channel yang cocok dengan pencarian atau filter Anda."
+  },
+  "subscribed": {
+    "message": "Sudah berlangganan"
+  },
+  "bellTitle": {
+    "message": "Notifikasi · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "Lanjutkan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "Setelan transfer"
+  },
+  "queued": {
+    "message": "Dalam antrean · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "Antrean untuk $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "Hari ini · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "Tindakan"
+  },
+  "subscribe": {
+    "message": "Berlangganan"
+  },
+  "unsubscribe": {
+    "message": "Berhenti berlangganan"
+  },
+  "bulkUnsubscribe": {
+    "message": "Berhenti berlangganan sekaligus"
+  },
+  "pacing": {
+    "message": "Kecepatan agar tidak melampaui batas permintaan"
+  },
+  "safe": {
+    "message": "Aman"
+  },
+  "balanced": {
+    "message": "Seimbang"
+  },
+  "custom": {
+    "message": "Kustom"
+  },
+  "bellPreference": {
+    "message": "Preferensi notifikasi"
+  },
+  "bellDefault": {
+    "message": "Gunakan setelan default YouTube"
+  },
+  "bellSource": {
+    "message": "Ikuti setelan cadangan asal"
+  },
+  "bellAll": {
+    "message": "Semua notifikasi"
+  },
+  "bellPersonalized": {
+    "message": "Dipersonalisasi"
+  },
+  "bellNone": {
+    "message": "Tidak ada"
+  },
+  "limitWarning": {
+    "message": "YouTube mengizinkan sekitar $LIMIT$ subscription dalam waktu singkat per hari. Jika YouTube menjeda antrean, SubCaravan akan menyimpan sisanya dan memberi tahu Anda saat bisa melanjutkan.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "Mulai berlangganan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "Berhenti berlangganan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "Berhenti berlangganan $CHANNELS$?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "SubCaravan otomatis membuat cadangan sebelum membatalkan subscription agar Anda dapat memulihkannya nanti."
+  },
+  "subscribing": {
+    "message": "Menambahkan subscription di latar belakang"
+  },
+  "unsubscribing": {
+    "message": "Membatalkan subscription di latar belakang"
+  },
+  "working": {
+    "message": "Memproses…"
+  },
+  "transferProgress": {
+    "message": "Progres transfer"
+  },
+  "succeeded": {
+    "message": "Berhasil"
+  },
+  "remaining": {
+    "message": "Tersisa"
+  },
+  "failed": {
+    "message": "Gagal"
+  },
+  "rateLimitHeading": {
+    "message": "Batas YouTube tercapai. Antrean dijeda."
+  },
+  "cooldown": {
+    "message": "Waktu tunggu yang disarankan · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "Jeda"
+  },
+  "resume": {
+    "message": "Lanjutkan antrean"
+  },
+  "stop": {
+    "message": "Hentikan"
+  },
+  "backgroundHint": {
+    "message": "Anda bisa beralih tab atau tetap menjelajah selama transfer berjalan di latar belakang."
+  },
+  "stopped": {
+    "message": "Transfer dihentikan"
+  },
+  "complete": {
+    "message": "Transfer selesai"
+  },
+  "resultSummary": {
+    "message": "Berhasil ($SUCCEEDED$) · Dilewati ($SKIPPED$) · Gagal ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "Ekspor CSV"
+  },
+  "failedCount": {
+    "message": "Gagal ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "Berhasil ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "Dilewati ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "Dilewati"
+  },
+  "newTransfer": {
+    "message": "Transfer baru"
+  },
+  "retryFailed": {
+    "message": "Coba lagi yang gagal ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "Belum ada transfer"
+  },
+  "historyHelp": {
+    "message": "Tinjau transfer sebelumnya dan coba lagi untuk channel yang gagal di sini."
+  },
+  "statusRunning": {
+    "message": "Berjalan"
+  },
+  "statusPaused": {
+    "message": "Dijeda"
+  },
+  "statusLimited": {
+    "message": "Batas tercapai"
+  },
+  "statusCompleted": {
+    "message": "Selesai"
+  },
+  "statusCancelled": {
+    "message": "Dibatalkan"
+  },
+  "exportReport": {
+    "message": "Ekspor laporan"
+  },
+  "rate": {
+    "message": "Beri rating SubCaravan"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan menghemat waktu Anda? Rating Anda membantu orang lain menemukannya."
+  },
+  "dismissRating": {
+    "message": "Tutup permintaan rating"
+  },
+  "searchSnapshots": {
+    "message": "Cari cadangan tersimpan…"
+  },
+  "noSnapshots": {
+    "message": "Belum ada cadangan"
+  },
+  "snapshotsHelp": {
+    "message": "Di “$TAB$”, ambil subscription akun YouTube aktif atau impor file Takeout untuk membuat cadangan lokal.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "Hapus $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "Muat"
+  },
+  "deleteSnapshotTitle": {
+    "message": "Hapus cadangan?"
+  },
+  "deleteSnapshotBody": {
+    "message": "“$NAME$” akan dihapus secara permanen dari penyimpanan lokal browser ini.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "Hapus cadangan"
+  },
+  "sourceCapture": {
+    "message": "Diambil dari YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "Impor manual"
+  },
+  "sourceBackup": {
+    "message": "Cadangan sebelum berhenti berlangganan"
+  },
+  "backupName": {
+    "message": "Cadangan sebelum berhenti berlangganan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "Cadangan · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "Tampilan"
+  },
+  "systemTheme": {
+    "message": "Sistem ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "Terang"
+  },
+  "dark": {
+    "message": "Gelap"
+  },
+  "defaults": {
+    "message": "Setelan default transfer"
+  },
+  "defaultPacing": {
+    "message": "Kecepatan default"
+  },
+  "safeOption": {
+    "message": "Aman ($RANGE$ dengan jeda antarkelompok)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "Seimbang ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "Rentang jeda kustom"
+  },
+  "minDelay": {
+    "message": "Jeda minimum (ms)"
+  },
+  "maxDelay": {
+    "message": "Jeda maksimum (ms)"
+  },
+  "defaultBell": {
+    "message": "Setelan notifikasi default"
+  },
+  "desktopNotifications": {
+    "message": "Notifikasi desktop saat transfer selesai atau dijeda"
+  },
+  "preferDom": {
+    "message": "Utamakan metode alternatif melalui DOM"
+  },
+  "privacyData": {
+    "message": "Privasi dan data"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan berjalan secara lokal di browser Anda. Daftar channel, kredensial, dan data penggunaan Anda tidak dikumpulkan."
+  },
+  "clearData": {
+    "message": "Hapus cadangan lokal dan riwayat"
+  },
+  "clearTitle": {
+    "message": "Hapus semua data lokal?"
+  },
+  "clearBody": {
+    "message": "Semua cadangan tersimpan, item dalam antrean, dan riwayat transfer akan dihapus secara permanen dari profil browser ini."
+  },
+  "clearConfirm": {
+    "message": "Hapus semua"
+  },
+  "readyTitle": {
+    "message": "SubCaravan siap melanjutkan"
+  },
+  "readyBody": {
+    "message": "Waktu tunggu berakhir. Buka SubCaravan untuk melanjutkan subscription YouTube Anda."
+  },
+  "completeTitle": {
+    "message": "Transfer SubCaravan selesai"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan dijeda karena batas YouTube"
+  },
+  "pausedBody": {
+    "message": "Progres Anda sudah disimpan. SubCaravan akan mengingatkan Anda saat bisa melanjutkan."
+  },
+  "subscribedTo": {
+    "message": "Berhasil berlangganan $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "Berhasil berhenti berlangganan $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "Dijeda oleh pengguna"
+  },
+  "resuming": {
+    "message": "Melanjutkan antrean…"
+  },
+  "cancelledByUser": {
+    "message": "Dibatalkan oleh pengguna"
+  },
+  "retrying": {
+    "message": "Mencoba kembali channel yang gagal…"
+  },
+  "errWorker": {
+    "message": "Layanan latar belakang tidak merespons. Buka kembali SubCaravan dan coba lagi."
+  },
+  "errBackground": {
+    "message": "Terjadi error pada layanan latar belakang. Coba lagi."
+  },
+  "errConnect": {
+    "message": "Tidak dapat terhubung ke tab YouTube. Muat ulang YouTube dan coba lagi."
+  },
+  "errNoTab": {
+    "message": "Buka YouTube untuk mendeteksi channel aktif Anda."
+  },
+  "errTarget": {
+    "message": "Buka YouTube dan login ke akun tujuan."
+  },
+  "errNoRetry": {
+    "message": "Tidak ada channel yang gagal untuk dicoba lagi."
+  },
+  "errLimit": {
+    "message": "Batas frekuensi permintaan YouTube tercapai. Antrean Anda sudah disimpan."
+  },
+  "errOperation": {
+    "message": "Tindakan gagal."
+  },
+  "errLoading": {
+    "message": "Buka YouTube dan tunggu hingga halaman selesai dimuat."
+  },
+  "errSignIn": {
+    "message": "Login ke YouTube terlebih dahulu."
+  },
+  "errInvalidHandle": {
+    "message": "Nama pengguna “$HANDLE$” tidak valid.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "ID channel untuk $HANDLE$ tidak ditemukan.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "Tidak dapat mengakses YouTube. Periksa koneksi Anda dan coba lagi."
+  },
+  "errTimeout": {
+    "message": "YouTube tidak merespons tepat waktu. Muat ulang tab YouTube dan coba lagi."
+  },
+  "errAuth": {
+    "message": "Sesi YouTube telah berakhir atau Anda sudah logout. Muat ulang YouTube dan periksa akun aktif Anda."
+  },
+  "errDaily": {
+    "message": "Batas subscription harian YouTube tercapai. Antrean disimpan untuk dilanjutkan nanti."
+  },
+  "errTotal": {
+    "message": "Akun YouTube ini telah mencapai jumlah maksimum subscription."
+  },
+  "errNotFound": {
+    "message": "Channel tidak ditemukan atau telah ditutup oleh YouTube."
+  },
+  "errServer": {
+    "message": "Terjadi gangguan sementara pada server YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube menolak permintaan ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "Respons tak terduga dari YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "Buka youtube.com/feed/channels untuk membaca subscription dari halaman."
+  },
+  "errDomEmpty": {
+    "message": "Channel tidak ditemukan di halaman subscription."
+  },
+  "errDomCapture": {
+    "message": "Subscription tidak dapat dibaca dari halaman."
+  },
+  "errDomTarget": {
+    "message": "Buka channel tujuan di YouTube terlebih dahulu."
+  },
+  "errDomSubscribe": {
+    "message": "Tombol untuk berlangganan tidak ditemukan."
+  },
+  "errDomSubscribed": {
+    "message": "Tombol untuk channel yang sudah diikuti tidak ditemukan."
+  },
+  "errDomUnsubscribe": {
+    "message": "Opsi berhenti berlangganan tidak ditemukan."
+  },
+  "errDomConfirm": {
+    "message": "Tombol konfirmasi berhenti berlangganan tidak ditemukan."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ channel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

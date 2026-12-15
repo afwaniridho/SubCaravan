@@ -1,7 +1,8 @@
 import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { channelKey, computeChannelDiff, type DiffResult } from '../lib/diff';
-import { importFromFile, importFromText } from '../lib/importExport';
+import { channelCount, formatNumber, getLocale, isolate, t } from '../lib/i18n';
+import { ImportError, importFromFile, importFromText } from '../lib/importExport';
 import { sendCommand } from '../lib/runtime';
 import {
   buildPacingConfig,
@@ -150,7 +151,7 @@ export function MigrateView({
     await onRefreshState();
     loadChannelSet(res.data.snapshot.channels, res.data.snapshot.name);
     if (res.data.usedFallback) {
-      setBannerInfo('Captured via structural DOM fallback.');
+      setBannerInfo(t('fallbackCapture'));
     }
   }
 
@@ -170,11 +171,9 @@ export function MigrateView({
       await saveSnapshot(snap);
       await onRefreshState();
       loadChannelSet(imported.channels, snap.name);
-      setBannerInfo(
-        `Imported ${imported.channels.length} channels from ${file.name} and saved snapshot.`,
-      );
+      setBannerInfo(t('importSuccess', channelCount(imported.channels.length), isolate(file.name)));
     } catch (err) {
-      setBannerError(err instanceof Error ? err.message : 'Unable to parse file.');
+      setBannerError(err instanceof ImportError ? err.message : t('errParseFile'));
     } finally {
       setImportingFile(false);
     }
@@ -184,11 +183,11 @@ export function MigrateView({
     setBannerError(null);
     const parsed = importFromText(rawText);
     if (parsed.length === 0) {
-      setBannerError('No @handles, channel URLs, or UC channel IDs detected.');
+      setBannerError(t('errPaste'));
       return false;
     }
     const snap = createSnapshotObject({
-      name: `Pasted List (${parsed.length})`,
+      name: t('pastedList', parsed.length),
       source: 'manual',
       channels: parsed,
     });
@@ -208,7 +207,7 @@ export function MigrateView({
       account: AccountIdentity | null;
     }>({
       type: 'CAPTURE_SUBSCRIPTIONS',
-      saveSnapshotName: account ? `Target Compare · ${account.title}` : 'Target Compare',
+      saveSnapshotName: account ? `${t('targetCompare')} · ${account.title}` : t('targetCompare'),
     });
 
     setComparingDiff(false);
@@ -230,7 +229,11 @@ export function MigrateView({
 
     await onRefreshState();
     setBannerInfo(
-      `Compared against ${res.data.account?.title ?? 'active YouTube account'}: ${diff.toAdd.length} new · ${diff.alreadySubscribed.length} already subscribed.`,
+      t(
+        'compareResult',
+        isolate(res.data.account?.title ?? t('activeAccount')),
+        t('diffSummary', diff.toAdd.length, diff.alreadySubscribed.length),
+      ),
     );
   }
 
@@ -240,7 +243,7 @@ export function MigrateView({
   }, [diffResult]);
 
   const filteredChannels = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = searchQuery.trim().toLocaleLowerCase(getLocale());
     return channels.filter((ch) => {
       const k = channelKey(ch);
       if (filterMode === 'selected' && !selectedKeys.has(k)) return false;
@@ -249,9 +252,9 @@ export function MigrateView({
 
       if (!q) return true;
       return (
-        ch.title.toLowerCase().includes(q) ||
-        (ch.handle?.toLowerCase().includes(q) ?? false) ||
-        ch.channelId.toLowerCase().includes(q)
+        ch.title.toLocaleLowerCase(getLocale()).includes(q) ||
+        (ch.handle?.toLocaleLowerCase(getLocale()).includes(q) ?? false) ||
+        ch.channelId.toLocaleLowerCase(getLocale()).includes(q)
       );
     });
   }, [channels, diffResult, existingKeySet, filterMode, searchQuery, selectedKeys]);
@@ -324,10 +327,10 @@ export function MigrateView({
       <div className="grid grid-cols-4 gap-1.5">
         {(
           [
-            { id: 1, label: 'Capture' },
-            { id: 2, label: 'Curate' },
-            { id: 3, label: 'Run' },
-            { id: 4, label: 'Report' },
+            { id: 1, label: t('capture') },
+            { id: 2, label: t('curate') },
+            { id: 3, label: t('run') },
+            { id: 4, label: t('report') },
           ] as const
         ).map((s) => {
           const isCurrent = step === s.id;
@@ -342,20 +345,20 @@ export function MigrateView({
               type="button"
               disabled={!canJump}
               onClick={() => canJump && setStep(s.id)}
-              className={`sc-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-[10px] text-[12px] font-medium border cursor-pointer disabled:opacity-45 disabled:cursor-default ${
+              className={`sc-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-0.5 sm:px-2 hyphens-auto rounded-[10px] text-[12px] font-medium border cursor-pointer disabled:opacity-45 disabled:cursor-default ${
                 isCurrent
                   ? 'bg-[var(--sc-surface)] border-[var(--sc-accent)]/40 text-[var(--sc-text)] shadow-xs'
                   : 'bg-transparent border-transparent text-[var(--sc-muted)]'
               }`}
             >
               <span
-                className={`w-4 h-4 rounded-full text-[11px] font-semibold flex items-center justify-center tabular-nums ${
+                className={`w-4 h-4 shrink-0 rounded-full text-[11px] font-semibold flex items-center justify-center tabular-nums ${
                   isCurrent
                     ? 'bg-[var(--sc-accent)] text-white'
                     : 'bg-[var(--sc-surface-subtle)] text-[var(--sc-muted)]'
                 }`}
               >
-                {s.id}
+                {formatNumber(s.id)}
               </span>
               <span>{s.label}</span>
             </button>
@@ -472,9 +475,9 @@ export function MigrateView({
       <ConfirmDialog
         open={confirmUnsubOpen}
         destructive
-        title={`Unsubscribe from ${selectedChannels.length} channels?`}
-        description="SubCaravan will automatically save a Pre-Unsubscribe Backup snapshot before removing any subscriptions so you can restore them anytime."
-        confirmLabel={`Unsubscribe (${selectedChannels.length})`}
+        title={t('confirmUnsubscribe', channelCount(selectedChannels.length))}
+        description={t('backupNotice')}
+        confirmLabel={t('startUnsubscribe', selectedChannels.length)}
         onCancel={() => setConfirmUnsubOpen(false)}
         onConfirm={() => {
           setConfirmUnsubOpen(false);

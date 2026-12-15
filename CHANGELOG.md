@@ -2,6 +2,12 @@
 
 All notable changes to SubCaravan are documented in this file.
 
+## [Unreleased]
+
+### Added
+- The welcome guide, side panel, workspace, notifications, and error messages now follow the browser language in 19 locales, including Spanish and right-to-left Arabic. English remains the default and fallback.
+- Added Arabic, Dutch, Hindi, Italian, Polish, Russian, Thai, Traditional Chinese, and Vietnamese store metadata.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

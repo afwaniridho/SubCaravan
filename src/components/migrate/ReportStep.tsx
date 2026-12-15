@@ -1,6 +1,7 @@
 import { Check, CheckCircle2, Download, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { channelKey } from '../../lib/diff';
+import { formatResults, t } from '../../lib/i18n';
 import { exportJobReportCsv, triggerDownload } from '../../lib/importExport';
 import { getJobCounts } from '../../lib/jobEngine';
 import {
@@ -46,16 +47,15 @@ export function ReportStep({ activeJob, onNewTransfer, onRetryFailed }: ReportSt
     <div className="space-y-3">
       <section className="sc-card overflow-hidden">
         <div className="p-4 border-b border-[var(--sc-border)] space-y-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[var(--sc-success)]" strokeWidth={1.75} />
               <div>
                 <h2 className="text-[14px] font-semibold">
-                  {activeJob.status === 'cancelled' ? 'Run Stopped' : 'Transfer Complete'}
+                  {activeJob.status === 'cancelled' ? t('stopped') : t('complete')}
                 </h2>
                 <p className="text-[11.5px] text-[var(--sc-muted)] tabular-nums">
-                  {jobCounts.succeeded} succeeded · {jobCounts.skipped} skipped · {jobCounts.failed}{' '}
-                  failed
+                  {formatResults(jobCounts)}
                 </p>
               </div>
             </div>
@@ -72,17 +72,17 @@ export function ReportStep({ activeJob, onNewTransfer, onRetryFailed }: ReportSt
               className="sc-btn sc-btn-hover px-2.5 py-1.5 sc-inner bg-[var(--sc-surface-subtle)] text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
-              Export CSV
+              {t('exportCsv')}
             </button>
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
             {(
               [
-                { id: 'all', label: `All (${jobCounts.total})` },
-                { id: 'failed', label: `Failed (${jobCounts.failed + jobCounts.rateLimited})` },
-                { id: 'success', label: `Succeeded (${jobCounts.succeeded})` },
-                { id: 'skipped', label: `Skipped (${jobCounts.skipped})` },
+                { id: 'all', label: t('allCount', jobCounts.total) },
+                { id: 'failed', label: t('failedCount', jobCounts.failed + jobCounts.rateLimited) },
+                { id: 'success', label: t('succeededCount', jobCounts.succeeded) },
+                { id: 'skipped', label: t('skippedCount', jobCounts.skipped) },
               ] as const
             ).map((f) => (
               <button
@@ -108,29 +108,43 @@ export function ReportStep({ activeJob, onNewTransfer, onRetryFailed }: ReportSt
               className="px-4 py-2.5 flex items-center justify-between gap-2.5"
             >
               <div className="min-w-0">
-                <div className="text-[12.5px] font-medium truncate">{item.channel.title}</div>
-                <div className="text-[11px] text-[var(--sc-muted)] truncate">
-                  {item.errorMessage ?? (item.channel.handle || item.channel.channelId)}
+                <div className="text-[12.5px] font-medium truncate">
+                  <bdi dir={item.channel.title.startsWith('@') ? 'ltr' : 'auto'}>
+                    {item.channel.title}
+                  </bdi>
+                </div>
+                <div className="text-[11px] text-[var(--sc-muted)]">
+                  {item.errorMessage ?? (
+                    <bdi dir="ltr">{item.channel.handle || item.channel.channelId}</bdi>
+                  )}
                 </div>
               </div>
               {item.status === 'success' ? (
-                <Check className="w-4 h-4 text-[var(--sc-success)] shrink-0" strokeWidth={2} />
+                <Check
+                  aria-label={t('succeeded')}
+                  className="w-4 h-4 text-[var(--sc-success)] shrink-0"
+                  strokeWidth={2}
+                />
               ) : item.status === 'skipped' ? (
-                <span className="text-[11px] text-[var(--sc-muted)] shrink-0">Skipped</span>
+                <span className="text-[11px] text-[var(--sc-muted)] shrink-0">{t('skipped')}</span>
               ) : (
-                <XCircle className="w-4 h-4 text-[#D91B42] shrink-0" strokeWidth={1.75} />
+                <XCircle
+                  aria-label={t('failed')}
+                  className="w-4 h-4 text-[#D91B42] shrink-0"
+                  strokeWidth={1.75}
+                />
               )}
             </div>
           ))}
         </div>
 
-        <div className="p-3 border-t border-[var(--sc-border)] flex items-center justify-between gap-2">
+        <div className="p-3 border-t border-[var(--sc-border)] flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={onNewTransfer}
             className="sc-btn sc-btn-hover px-3 py-2 sc-inner bg-[var(--sc-surface-subtle)] text-[12.5px] font-medium cursor-pointer"
           >
-            New Transfer
+            {t('newTransfer')}
           </button>
 
           {jobCounts.failed + jobCounts.rateLimited > 0 && (
@@ -140,7 +154,7 @@ export function ReportStep({ activeJob, onNewTransfer, onRetryFailed }: ReportSt
               className="sc-btn sc-btn-hover px-4 py-2 sc-inner bg-[var(--sc-accent)] text-white text-[12.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
-              Retry Failed ({jobCounts.failed + jobCounts.rateLimited})
+              {t('retryFailed', jobCounts.failed + jobCounts.rateLimited)}
             </button>
           )}
         </div>

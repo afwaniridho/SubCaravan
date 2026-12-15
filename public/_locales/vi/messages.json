@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - Chuyển, xuất và quản lý kênh đăng ký trên YouTube™"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "Chuyển, sao lưu hoặc hủy đăng ký hàng loạt kênh YouTube. So sánh danh sách, nhập Takeout và OPML ngay trong trình duyệt."
+  },
+  "actionTitle": {
+    "message": "Mở SubCaravan"
+  },
+  "languageTag": {
+    "message": "vi"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "Chào mừng bạn đến với SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "Không gian làm việc SubCaravan"
+  },
+  "local": {
+    "message": "Cục bộ"
+  },
+  "refreshAccount": {
+    "message": "Làm mới tài khoản YouTube đang dùng"
+  },
+  "openWorkspaceTab": {
+    "message": "Mở không gian làm việc trong thẻ mới"
+  },
+  "workspace": {
+    "message": "Không gian làm việc"
+  },
+  "brand": {
+    "message": "Thương hiệu"
+  },
+  "detectingAccount": {
+    "message": "Đang tìm tài khoản YouTube…"
+  },
+  "connectAccount": {
+    "message": "Mở YouTube để kết nối kênh của bạn"
+  },
+  "openYouTube": {
+    "message": "Mở YouTube"
+  },
+  "pausedLimit": {
+    "message": "Tạm dừng (giới hạn)"
+  },
+  "navigation": {
+    "message": "Các mục chính"
+  },
+  "migrate": {
+    "message": "Chuyển"
+  },
+  "snapshots": {
+    "message": "Bản lưu"
+  },
+  "history": {
+    "message": "Lịch sử"
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "cancel": {
+    "message": "Hủy"
+  },
+  "back": {
+    "message": "Quay lại"
+  },
+  "tagline": {
+    "message": "Chuyển, xuất và quản lý kênh đăng ký trên YouTube™"
+  },
+  "privacyBadge": {
+    "message": "Xử lý tại máy · Không theo dõi · Không cần khóa API"
+  },
+  "welcomeHeading": {
+    "message": "Chuyển hoặc sao lưu các kênh bạn đăng ký trên YouTube"
+  },
+  "welcomeIntro": {
+    "message": "Lưu danh sách kênh đăng ký từ tài khoản cá nhân hoặc Tài khoản thương hiệu ở bất kỳ ngôn ngữ nào, hoặc nhập tệp lưu trữ Google Takeout. So sánh danh sách, xuất bản sao lưu CSV, JSON hoặc OPML hay hủy đăng ký hàng loạt ngay trong trình duyệt."
+  },
+  "quickStart": {
+    "message": "Hướng dẫn nhanh"
+  },
+  "step": {
+    "message": "Bước $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "Ghim SubCaravan"
+  },
+  "pinHelp": {
+    "message": "Nhấp vào biểu tượng mảnh ghép trên thanh công cụ của trình duyệt và ghim SubCaravan để mở bảng điều khiển bên cạnh YouTube bất cứ lúc nào."
+  },
+  "captureTitle": {
+    "message": "Lấy hoặc nhập danh sách"
+  },
+  "captureHelp": {
+    "message": "Đăng nhập YouTube bằng tài khoản nguồn và nhấp vào “$BUTTON$” hoặc thả tệp .zip, .csv hay .opml từ Google Takeout vào đây.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "Đổi tài khoản, so sánh và chạy"
+  },
+  "compareHelp": {
+    "message": "Chuyển sang tài khoản YouTube đích rồi nhấp vào “$BUTTON$” để bỏ qua các kênh trùng lặp. Sau đó, bắt đầu chuyển trong nền.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "Hãy mở sẵn một thẻ YouTube trong khi chuyển. Khi bạn đạt giới hạn hằng ngày của YouTube (khoảng $LIMIT$ lượt đăng ký mới), SubCaravan sẽ tạm dừng, lưu hàng đợi và thông báo khi bạn có thể tiếp tục.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "Mở danh sách kênh đăng ký trên YouTube"
+  },
+  "openWorkspace": {
+    "message": "Mở toàn bộ không gian làm việc"
+  },
+  "disclaimer": {
+    "message": "Miễn phí và mã nguồn mở · Độc lập với Google LLC và YouTube."
+  },
+  "feedback": {
+    "message": "Báo lỗi hoặc đề xuất tính năng"
+  },
+  "capture": {
+    "message": "Lấy kênh"
+  },
+  "curate": {
+    "message": "Chọn"
+  },
+  "run": {
+    "message": "Chạy"
+  },
+  "report": {
+    "message": "Báo cáo"
+  },
+  "captureHeading": {
+    "message": "Lấy từ thẻ YouTube đang dùng"
+  },
+  "captureDescription": {
+    "message": "Đọc tất cả kênh đăng ký của tài khoản đã đăng nhập vào YouTube, kể cả Tài khoản thương hiệu. Hỗ trợ mọi ngôn ngữ của YouTube mà không cần khóa API."
+  },
+  "capturing": {
+    "message": "Đang lấy danh sách kênh đăng ký…"
+  },
+  "captureProgress": {
+    "message": "Đang lấy… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "Lấy kênh từ $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "Lấy kênh từ tài khoản đang dùng"
+  },
+  "importHeading": {
+    "message": "Nhập từ Google Takeout hoặc tệp"
+  },
+  "importDescription": {
+    "message": "Hỗ trợ kho lưu trữ Google Takeout (.zip) ở mọi ngôn ngữ cùng các tệp .csv, .json và .opml."
+  },
+  "readingArchive": {
+    "message": "Đang đọc tệp lưu trữ…"
+  },
+  "dropFile": {
+    "message": "Thả tệp .zip hoặc .csv của Takeout vào đây hoặc nhấp để chọn tệp"
+  },
+  "processedLocally": {
+    "message": "Mọi thao tác đều được xử lý trong trình duyệt"
+  },
+  "hidePaste": {
+    "message": "Ẩn ô dán"
+  },
+  "showPaste": {
+    "message": "Dán tên người dùng hoặc URL"
+  },
+  "savedSnapshots": {
+    "message": "Bản đã lưu ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "Ví dụ, @mkbhd hoặc https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "Tải các kênh đã dán"
+  },
+  "recentSnapshots": {
+    "message": "Bản lưu cục bộ gần đây"
+  },
+  "fallbackCapture": {
+    "message": "Đã lấy danh sách kênh qua cấu trúc trang (DOM)."
+  },
+  "importSuccess": {
+    "message": "Đã nhập $CHANNELS$ từ $FILE$ và lưu bản sao.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "Không đọc được tệp. Hãy kiểm tra định dạng rồi thử lại."
+  },
+  "errPaste": {
+    "message": "Không tìm thấy @tên người dùng, URL kênh hay mã kênh bắt đầu bằng UC."
+  },
+  "pastedList": {
+    "message": "Danh sách đã dán ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "So sánh với tài khoản đích"
+  },
+  "activeAccount": {
+    "message": "Tài khoản YouTube đang dùng"
+  },
+  "compareResult": {
+    "message": "So sánh với $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "Mới ($ADDED$) · Đã đăng ký ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "Tệp JSON cần có mảng “channels” hoặc bản lưu SubCaravan."
+  },
+  "errArchive": {
+    "message": "Không tìm thấy tệp CSV chứa kênh đăng ký. Hãy kiểm tra xem tệp Google Takeout có chứa danh sách kênh đăng ký trên YouTube hay không."
+  },
+  "errCsv": {
+    "message": "Không tìm thấy dòng dữ liệu kênh hợp lệ trong tệp CSV."
+  },
+  "errJson": {
+    "message": "Không tìm thấy kênh trong tệp JSON."
+  },
+  "errOpml": {
+    "message": "Không tìm thấy nguồn cấp RSS của YouTube trong tệp OPML."
+  },
+  "errUnsupported": {
+    "message": "Định dạng không được hỗ trợ. Hãy chọn tệp .zip, .csv, .json hoặc .opml."
+  },
+  "opmlTitle": {
+    "message": "Kênh đăng ký YouTube của SubCaravan"
+  },
+  "allCount": {
+    "message": "Tất cả ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "Đã chọn ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "Mới ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "Đã đăng ký ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "Đã chọn $SELECTED$ trong số $TOTAL$",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "Đang so sánh…"
+  },
+  "compareAccount": {
+    "message": "So sánh với tài khoản đang dùng"
+  },
+  "searchChannels": {
+    "message": "Tên kênh, @tên người dùng hoặc ID…"
+  },
+  "selectAll": {
+    "message": "Tất cả"
+  },
+  "selectNone": {
+    "message": "Bỏ chọn"
+  },
+  "noMatches": {
+    "message": "Không có kênh nào khớp với nội dung tìm kiếm hoặc bộ lọc."
+  },
+  "subscribed": {
+    "message": "Đã đăng ký"
+  },
+  "bellTitle": {
+    "message": "Thông báo · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "Tiếp tục ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "Cài đặt chuyển kênh"
+  },
+  "queued": {
+    "message": "Đang chờ · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "Hàng đợi của $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "Hôm nay · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "Thao tác"
+  },
+  "subscribe": {
+    "message": "Đăng ký"
+  },
+  "unsubscribe": {
+    "message": "Hủy đăng ký"
+  },
+  "bulkUnsubscribe": {
+    "message": "Hủy đăng ký hàng loạt"
+  },
+  "pacing": {
+    "message": "Tốc độ để tránh vượt giới hạn yêu cầu"
+  },
+  "safe": {
+    "message": "An toàn"
+  },
+  "balanced": {
+    "message": "Cân bằng"
+  },
+  "custom": {
+    "message": "Tùy chỉnh"
+  },
+  "bellPreference": {
+    "message": "Tùy chọn thông báo"
+  },
+  "bellDefault": {
+    "message": "Giữ mặc định của YouTube"
+  },
+  "bellSource": {
+    "message": "Dùng cài đặt của bản lưu nguồn"
+  },
+  "bellAll": {
+    "message": "Tất cả thông báo"
+  },
+  "bellPersonalized": {
+    "message": "Dành riêng cho bạn"
+  },
+  "bellNone": {
+    "message": "Không có"
+  },
+  "limitWarning": {
+    "message": "YouTube cho phép đăng ký nhanh khoảng $LIMIT$ kênh mỗi ngày. Nếu YouTube tạm dừng hàng đợi, SubCaravan sẽ lưu các mục còn lại và thông báo khi bạn có thể tiếp tục.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "Bắt đầu đăng ký ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "Hủy đăng ký ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "Hủy đăng ký $CHANNELS$?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "SubCaravan sẽ tự động tạo bản sao lưu trước khi hủy đăng ký để bạn có thể khôi phục sau này."
+  },
+  "subscribing": {
+    "message": "Đang đăng ký trong nền"
+  },
+  "unsubscribing": {
+    "message": "Đang hủy đăng ký trong nền"
+  },
+  "working": {
+    "message": "Đang xử lý…"
+  },
+  "transferProgress": {
+    "message": "Tiến trình chuyển kênh"
+  },
+  "succeeded": {
+    "message": "Thành công"
+  },
+  "remaining": {
+    "message": "Còn lại"
+  },
+  "failed": {
+    "message": "Thất bại"
+  },
+  "rateLimitHeading": {
+    "message": "Đã đạt giới hạn của YouTube. Hàng đợi đang tạm dừng."
+  },
+  "cooldown": {
+    "message": "Thời gian chờ đề xuất · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "Tạm dừng"
+  },
+  "resume": {
+    "message": "Tiếp tục hàng đợi"
+  },
+  "stop": {
+    "message": "Dừng"
+  },
+  "backgroundHint": {
+    "message": "Bạn có thể chuyển thẻ hoặc tiếp tục duyệt web trong khi quá trình chuyển diễn ra trong nền."
+  },
+  "stopped": {
+    "message": "Đã dừng chuyển"
+  },
+  "complete": {
+    "message": "Chuyển xong"
+  },
+  "resultSummary": {
+    "message": "Thành công ($SUCCEEDED$) · Bỏ qua ($SKIPPED$) · Thất bại ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "Xuất CSV"
+  },
+  "failedCount": {
+    "message": "Thất bại ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "Thành công ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "Bỏ qua ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "Đã bỏ qua"
+  },
+  "newTransfer": {
+    "message": "Lần chuyển mới"
+  },
+  "retryFailed": {
+    "message": "Thử lại mục lỗi ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "Chưa có lần chuyển nào"
+  },
+  "historyHelp": {
+    "message": "Xem lại các lần chuyển trước và thử lại các kênh gặp lỗi tại đây."
+  },
+  "statusRunning": {
+    "message": "Đang chạy"
+  },
+  "statusPaused": {
+    "message": "Đã tạm dừng"
+  },
+  "statusLimited": {
+    "message": "Đã đạt giới hạn"
+  },
+  "statusCompleted": {
+    "message": "Đã hoàn tất"
+  },
+  "statusCancelled": {
+    "message": "Đã hủy"
+  },
+  "exportReport": {
+    "message": "Xuất báo cáo"
+  },
+  "rate": {
+    "message": "Đánh giá SubCaravan"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan đã giúp bạn tiết kiệm thời gian? Đánh giá của bạn giúp nhiều người biết đến tiện ích này hơn."
+  },
+  "dismissRating": {
+    "message": "Đóng lời mời đánh giá"
+  },
+  "searchSnapshots": {
+    "message": "Tìm bản đã lưu…"
+  },
+  "noSnapshots": {
+    "message": "Chưa có bản lưu nào"
+  },
+  "snapshotsHelp": {
+    "message": "Trong mục “$TAB$”, hãy lấy danh sách từ tài khoản YouTube đang dùng hoặc nhập tệp Takeout để tạo bản sao lưu cục bộ.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "Xóa $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "Tải"
+  },
+  "deleteSnapshotTitle": {
+    "message": "Xóa bản lưu?"
+  },
+  "deleteSnapshotBody": {
+    "message": "“$NAME$” sẽ bị xóa vĩnh viễn khỏi bộ nhớ cục bộ của trình duyệt này.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "Xóa bản lưu"
+  },
+  "sourceCapture": {
+    "message": "Lấy từ YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "Nhập thủ công"
+  },
+  "sourceBackup": {
+    "message": "Bản sao lưu trước khi hủy đăng ký"
+  },
+  "backupName": {
+    "message": "Bản sao lưu trước khi hủy đăng ký ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "Bản lưu · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "Giao diện"
+  },
+  "systemTheme": {
+    "message": "Hệ thống ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "Sáng"
+  },
+  "dark": {
+    "message": "Tối"
+  },
+  "defaults": {
+    "message": "Cài đặt chuyển mặc định"
+  },
+  "defaultPacing": {
+    "message": "Tốc độ mặc định"
+  },
+  "safeOption": {
+    "message": "An toàn ($RANGE$, có nghỉ giữa các nhóm)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "Cân bằng ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "Khoảng chờ tùy chỉnh"
+  },
+  "minDelay": {
+    "message": "Thời gian chờ tối thiểu (ms)"
+  },
+  "maxDelay": {
+    "message": "Thời gian chờ tối đa (ms)"
+  },
+  "defaultBell": {
+    "message": "Cài đặt thông báo mặc định"
+  },
+  "desktopNotifications": {
+    "message": "Thông báo trên màn hình khi chuyển xong hoặc tạm dừng"
+  },
+  "preferDom": {
+    "message": "Ưu tiên phương thức dự phòng qua DOM"
+  },
+  "privacyData": {
+    "message": "Quyền riêng tư và dữ liệu"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan chạy cục bộ trong trình duyệt và không thu thập danh sách kênh, thông tin đăng nhập hay dữ liệu sử dụng."
+  },
+  "clearData": {
+    "message": "Xóa bản lưu cục bộ và lịch sử"
+  },
+  "clearTitle": {
+    "message": "Xóa tất cả dữ liệu cục bộ?"
+  },
+  "clearBody": {
+    "message": "Mọi bản lưu, mục trong hàng đợi và lịch sử chuyển sẽ bị xóa vĩnh viễn khỏi hồ sơ trình duyệt này."
+  },
+  "clearConfirm": {
+    "message": "Xóa tất cả"
+  },
+  "readyTitle": {
+    "message": "SubCaravan đã sẵn sàng tiếp tục"
+  },
+  "readyBody": {
+    "message": "Đã hết thời gian chờ. Mở SubCaravan để tiếp tục đăng ký kênh YouTube."
+  },
+  "completeTitle": {
+    "message": "SubCaravan đã chuyển xong"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan tạm dừng do giới hạn của YouTube"
+  },
+  "pausedBody": {
+    "message": "Tiến trình của bạn đã được lưu. SubCaravan sẽ nhắc bạn khi có thể tiếp tục."
+  },
+  "subscribedTo": {
+    "message": "Đã đăng ký $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "Đã hủy đăng ký $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "Người dùng đã tạm dừng"
+  },
+  "resuming": {
+    "message": "Đang tiếp tục hàng đợi…"
+  },
+  "cancelledByUser": {
+    "message": "Người dùng đã hủy"
+  },
+  "retrying": {
+    "message": "Đang thử lại các kênh gặp lỗi…"
+  },
+  "errWorker": {
+    "message": "Dịch vụ nền không phản hồi. Hãy mở lại SubCaravan rồi thử lại."
+  },
+  "errBackground": {
+    "message": "Dịch vụ nền gặp lỗi. Vui lòng thử lại."
+  },
+  "errConnect": {
+    "message": "Không thể kết nối với thẻ YouTube. Hãy tải lại YouTube rồi thử lại."
+  },
+  "errNoTab": {
+    "message": "Mở YouTube để xác định kênh đang dùng."
+  },
+  "errTarget": {
+    "message": "Mở YouTube và đăng nhập vào tài khoản đích."
+  },
+  "errNoRetry": {
+    "message": "Không có kênh nào gặp lỗi cần thử lại."
+  },
+  "errLimit": {
+    "message": "Đã đạt giới hạn tần suất yêu cầu của YouTube. Hàng đợi đã được lưu."
+  },
+  "errOperation": {
+    "message": "Thao tác không thành công."
+  },
+  "errLoading": {
+    "message": "Mở YouTube và chờ trang tải xong."
+  },
+  "errSignIn": {
+    "message": "Trước tiên, hãy đăng nhập vào YouTube."
+  },
+  "errInvalidHandle": {
+    "message": "Tên người dùng “$HANDLE$” không hợp lệ.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "Không tìm thấy mã kênh cho $HANDLE$.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "Không thể truy cập YouTube. Hãy kiểm tra kết nối rồi thử lại."
+  },
+  "errTimeout": {
+    "message": "YouTube không phản hồi kịp thời. Hãy tải lại thẻ YouTube rồi thử lại."
+  },
+  "errAuth": {
+    "message": "Phiên YouTube đã hết hạn hoặc bạn đã đăng xuất. Hãy tải lại YouTube và kiểm tra tài khoản đang dùng."
+  },
+  "errDaily": {
+    "message": "Đã đạt giới hạn đăng ký hằng ngày của YouTube. Hàng đợi đã được lưu để tiếp tục sau."
+  },
+  "errTotal": {
+    "message": "Tài khoản YouTube này đã đạt số kênh đăng ký tối đa."
+  },
+  "errNotFound": {
+    "message": "Không tìm thấy kênh hoặc YouTube đã đóng kênh này."
+  },
+  "errServer": {
+    "message": "Lỗi máy chủ YouTube tạm thời ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube đã từ chối yêu cầu ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "Phản hồi bất ngờ từ YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "Mở youtube.com/feed/channels để đọc danh sách kênh đăng ký từ trang."
+  },
+  "errDomEmpty": {
+    "message": "Không tìm thấy kênh trên trang đăng ký."
+  },
+  "errDomCapture": {
+    "message": "Không đọc được danh sách kênh đăng ký từ trang."
+  },
+  "errDomTarget": {
+    "message": "Trước tiên, hãy mở kênh đích trên YouTube."
+  },
+  "errDomSubscribe": {
+    "message": "Không tìm thấy nút Đăng ký."
+  },
+  "errDomSubscribed": {
+    "message": "Không tìm thấy nút Đã đăng ký."
+  },
+  "errDomUnsubscribe": {
+    "message": "Không tìm thấy tùy chọn Hủy đăng ký."
+  },
+  "errDomConfirm": {
+    "message": "Không tìm thấy nút xác nhận hủy đăng ký."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ kênh",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

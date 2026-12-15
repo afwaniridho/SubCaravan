@@ -10,5 +10,978 @@
   },
   "actionTitle": {
     "message": "SubCaravan を開く"
+  },
+  "languageTag": {
+    "message": "ja"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "SubCaravan へようこそ"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan ワークスペース"
+  },
+  "local": {
+    "message": "ローカル"
+  },
+  "refreshAccount": {
+    "message": "使用中の YouTube アカウントを更新"
+  },
+  "openWorkspaceTab": {
+    "message": "新しいタブでワークスペースを開く"
+  },
+  "workspace": {
+    "message": "ワークスペース"
+  },
+  "brand": {
+    "message": "ブランド"
+  },
+  "detectingAccount": {
+    "message": "YouTube アカウントを確認中…"
+  },
+  "connectAccount": {
+    "message": "YouTube を開いてチャンネルを接続してください"
+  },
+  "openYouTube": {
+    "message": "YouTube を開く"
+  },
+  "pausedLimit": {
+    "message": "一時停止中（上限）"
+  },
+  "navigation": {
+    "message": "メインメニュー"
+  },
+  "migrate": {
+    "message": "移行"
+  },
+  "snapshots": {
+    "message": "保存済み"
+  },
+  "history": {
+    "message": "履歴"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "tagline": {
+    "message": "YouTube™ の登録チャンネルを移行、エクスポート、管理"
+  },
+  "privacyBadge": {
+    "message": "すべてローカルで処理 · 追跡なし · API キー不要"
+  },
+  "welcomeHeading": {
+    "message": "YouTube の登録チャンネルを移行・バックアップ"
+  },
+  "welcomeIntro": {
+    "message": "個人アカウントやブランド アカウントの登録チャンネルを言語に関係なく保存できます。Google Takeout の読み込み、リストの比較、CSV・JSON・OPML 形式のバックアップ、登録の一括解除もすべてブラウザ内で行えます。"
+  },
+  "quickStart": {
+    "message": "クイックスタート"
+  },
+  "step": {
+    "message": "ステップ $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "SubCaravan を固定"
+  },
+  "pinHelp": {
+    "message": "ブラウザのツールバーにあるパズルのアイコンをクリックし、SubCaravan を固定します。いつでも YouTube の横にサイドパネルを開けます。"
+  },
+  "captureTitle": {
+    "message": "取得またはインポート"
+  },
+  "captureHelp": {
+    "message": "移行元のアカウントで YouTube にログインし、「$BUTTON$」をクリックするか、Google Takeout の .zip、.csv、.opml ファイルをドロップします。",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "アカウントを切り替えて比較・実行"
+  },
+  "compareHelp": {
+    "message": "移行先の YouTube アカウントに切り替え、「$BUTTON$」をクリックして重複を除外します。その後、バックグラウンドで移行を開始します。",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "移行中は YouTube のタブを開いたままにしてください。YouTube の 1 日の上限（新規登録約 $LIMIT$ 件）に達すると、SubCaravan が自動的に一時停止し、残りのキューを保存して、再開できるときにお知らせします。",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "YouTube の登録チャンネルを開く"
+  },
+  "openWorkspace": {
+    "message": "ワークスペースをタブで開く"
+  },
+  "disclaimer": {
+    "message": "無料のオープンソースツールです。Google LLC および YouTube との提携関係はありません。"
+  },
+  "feedback": {
+    "message": "不具合の報告・機能のリクエスト"
+  },
+  "capture": {
+    "message": "取得"
+  },
+  "curate": {
+    "message": "選択"
+  },
+  "run": {
+    "message": "実行"
+  },
+  "report": {
+    "message": "結果"
+  },
+  "captureHeading": {
+    "message": "使用中の YouTube タブから取得"
+  },
+  "captureDescription": {
+    "message": "ログイン中の YouTube アカウントからすべての登録チャンネルを取得します。ブランド アカウントにも対応し、YouTube の表示言語を問わず API キーなしで使えます。"
+  },
+  "capturing": {
+    "message": "登録チャンネルを取得中…"
+  },
+  "captureProgress": {
+    "message": "取得中… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "$ACCOUNT$ から取得",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "使用中のアカウントから取得"
+  },
+  "importHeading": {
+    "message": "Google Takeout またはファイルを読み込む"
+  },
+  "importDescription": {
+    "message": "各言語の Google Takeout アーカイブ（.zip）と .csv、.json、.opml ファイルに対応しています。"
+  },
+  "readingArchive": {
+    "message": "アーカイブを読み込み中…"
+  },
+  "dropFile": {
+    "message": "Takeout の .zip または .csv をドロップするか、クリックしてファイルを選択"
+  },
+  "processedLocally": {
+    "message": "すべての処理はブラウザ内で行われます"
+  },
+  "hidePaste": {
+    "message": "入力欄を隠す"
+  },
+  "showPaste": {
+    "message": "ハンドルまたは URL を貼り付ける"
+  },
+  "savedSnapshots": {
+    "message": "保存済みバックアップ（$COUNT$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "例：@mkbhd または https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "貼り付けたチャンネルを読み込む"
+  },
+  "recentSnapshots": {
+    "message": "最近のローカルバックアップ"
+  },
+  "fallbackCapture": {
+    "message": "ページの構造（DOM）から登録チャンネルを取得しました。"
+  },
+  "importSuccess": {
+    "message": "$FILE$ から $CHANNELS$を読み込み、バックアップを保存しました。",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "ファイルを読み込めません。形式を確認してもう一度お試しください。"
+  },
+  "errPaste": {
+    "message": "@ハンドル、チャンネル URL、UC で始まるチャンネル ID が見つかりません。"
+  },
+  "pastedList": {
+    "message": "貼り付けたリスト（$COUNT$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "移行先との比較"
+  },
+  "activeAccount": {
+    "message": "使用中の YouTube アカウント"
+  },
+  "compareResult": {
+    "message": "$ACCOUNT$ との比較 · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "新規（$ADDED$ 件）· 登録済み（$EXISTING$ 件）",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "JSON ファイルには channels 配列または SubCaravan のバックアップが必要です。"
+  },
+  "errArchive": {
+    "message": "登録チャンネルの CSV が見つかりません。Google Takeout に YouTube の登録チャンネルが含まれていることを確認してください。"
+  },
+  "errCsv": {
+    "message": "CSV ファイルに有効なチャンネルの行が見つかりません。"
+  },
+  "errJson": {
+    "message": "JSON ファイルにチャンネルが見つかりません。"
+  },
+  "errOpml": {
+    "message": "OPML ファイルに YouTube の RSS フィードが見つかりません。"
+  },
+  "errUnsupported": {
+    "message": "対応していない形式です。.zip、.csv、.json、.opml のいずれかを選んでください。"
+  },
+  "opmlTitle": {
+    "message": "SubCaravan の YouTube 登録チャンネル"
+  },
+  "allCount": {
+    "message": "すべて（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "選択中（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "新規（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "登録済み（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "$TOTAL$ 件中 $SELECTED$ 件を選択",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "比較中…"
+  },
+  "compareAccount": {
+    "message": "使用中のアカウントと比較"
+  },
+  "searchChannels": {
+    "message": "名前、@ハンドル、ID で検索…"
+  },
+  "selectAll": {
+    "message": "すべて"
+  },
+  "selectNone": {
+    "message": "全解除"
+  },
+  "noMatches": {
+    "message": "検索条件やフィルタに一致するチャンネルはありません。"
+  },
+  "subscribed": {
+    "message": "登録済み"
+  },
+  "bellTitle": {
+    "message": "通知 · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "次へ（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "移行の設定"
+  },
+  "queued": {
+    "message": "待機中 · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "$ACCOUNT$ で待機中 · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "本日 · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "操作"
+  },
+  "subscribe": {
+    "message": "チャンネル登録"
+  },
+  "unsubscribe": {
+    "message": "登録解除"
+  },
+  "bulkUnsubscribe": {
+    "message": "登録を一括解除"
+  },
+  "pacing": {
+    "message": "リクエスト制限を避けるための実行間隔"
+  },
+  "safe": {
+    "message": "安全"
+  },
+  "balanced": {
+    "message": "バランス"
+  },
+  "custom": {
+    "message": "カスタム"
+  },
+  "bellPreference": {
+    "message": "通知設定"
+  },
+  "bellDefault": {
+    "message": "YouTube のデフォルトを維持"
+  },
+  "bellSource": {
+    "message": "移行元のバックアップと同じ設定"
+  },
+  "bellAll": {
+    "message": "すべての通知"
+  },
+  "bellPersonalized": {
+    "message": "カスタマイズされた通知"
+  },
+  "bellNone": {
+    "message": "なし"
+  },
+  "limitWarning": {
+    "message": "YouTube で連続して登録できるのは 1 日約 $LIMIT$ 件です。制限がかかると、SubCaravan が残りの項目を保存し、再開できるときにお知らせします。",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "登録を開始（$COUNT$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "登録解除（$COUNT$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "$CHANNELS$の登録を解除しますか？",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "登録を解除する前に SubCaravan が自動でバックアップを作成するので、後から復元できます。"
+  },
+  "subscribing": {
+    "message": "バックグラウンドで登録中"
+  },
+  "unsubscribing": {
+    "message": "バックグラウンドで登録解除中"
+  },
+  "working": {
+    "message": "処理中…"
+  },
+  "transferProgress": {
+    "message": "移行の進捗"
+  },
+  "succeeded": {
+    "message": "成功"
+  },
+  "remaining": {
+    "message": "残り"
+  },
+  "failed": {
+    "message": "失敗"
+  },
+  "rateLimitHeading": {
+    "message": "YouTube の上限に達したため、キューを一時停止しました。"
+  },
+  "cooldown": {
+    "message": "推奨待ち時間 · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "一時停止"
+  },
+  "resume": {
+    "message": "キューを再開"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "backgroundHint": {
+    "message": "タブを切り替えたり他のページを見たりしても、移行はバックグラウンドで続きます。"
+  },
+  "stopped": {
+    "message": "移行を停止しました"
+  },
+  "complete": {
+    "message": "移行が完了しました"
+  },
+  "resultSummary": {
+    "message": "成功（$SUCCEEDED$）· スキップ（$SKIPPED$）· 失敗（$FAILED$）",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "CSV を出力"
+  },
+  "failedCount": {
+    "message": "失敗（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "成功（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "スキップ（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "スキップ"
+  },
+  "newTransfer": {
+    "message": "新しい移行"
+  },
+  "retryFailed": {
+    "message": "失敗分を再試行（$COUNT$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "移行履歴はありません"
+  },
+  "historyHelp": {
+    "message": "ここで過去の移行を確認し、失敗したチャンネルの処理を再試行できます。"
+  },
+  "statusRunning": {
+    "message": "実行中"
+  },
+  "statusPaused": {
+    "message": "一時停止中"
+  },
+  "statusLimited": {
+    "message": "上限に到達"
+  },
+  "statusCompleted": {
+    "message": "完了"
+  },
+  "statusCancelled": {
+    "message": "キャンセル済み"
+  },
+  "exportReport": {
+    "message": "レポートを出力"
+  },
+  "rate": {
+    "message": "SubCaravan を評価"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan で時間を節約できましたか？評価をお寄せいただくと、他の方がこの拡張機能を見つけやすくなります。"
+  },
+  "dismissRating": {
+    "message": "評価のお願いを閉じる"
+  },
+  "searchSnapshots": {
+    "message": "保存済みバックアップを検索…"
+  },
+  "noSnapshots": {
+    "message": "バックアップはまだありません"
+  },
+  "snapshotsHelp": {
+    "message": "「$TAB$」で使用中の YouTube アカウントから取得するか、Takeout ファイルを読み込んでローカルバックアップを作成してください。",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "$NAME$ を削除",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "読み込む"
+  },
+  "deleteSnapshotTitle": {
+    "message": "バックアップを削除しますか？"
+  },
+  "deleteSnapshotBody": {
+    "message": "「$NAME$」はこのブラウザのローカルストレージから完全に削除されます。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "バックアップを削除"
+  },
+  "sourceCapture": {
+    "message": "YouTube から取得"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "手動インポート"
+  },
+  "sourceBackup": {
+    "message": "登録解除前のバックアップ"
+  },
+  "backupName": {
+    "message": "登録解除前のバックアップ（$COUNT$ 件）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "バックアップ · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "systemTheme": {
+    "message": "システム（$THEME$）",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "ライト"
+  },
+  "dark": {
+    "message": "ダーク"
+  },
+  "defaults": {
+    "message": "移行のデフォルト設定"
+  },
+  "defaultPacing": {
+    "message": "標準の実行間隔"
+  },
+  "safeOption": {
+    "message": "安全（$RANGE$、一定件数ごとに休止）",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "バランス（$RANGE$）",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "間隔を指定"
+  },
+  "minDelay": {
+    "message": "最短間隔（ミリ秒）"
+  },
+  "maxDelay": {
+    "message": "最長間隔（ミリ秒）"
+  },
+  "defaultBell": {
+    "message": "標準の通知設定"
+  },
+  "desktopNotifications": {
+    "message": "完了時と一時停止時にデスクトップ通知を表示"
+  },
+  "preferDom": {
+    "message": "DOM を使った代替方式を優先"
+  },
+  "privacyData": {
+    "message": "プライバシーとデータ"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan はブラウザ内で動作します。チャンネルリスト、認証情報、利用状況のデータを収集しません。"
+  },
+  "clearData": {
+    "message": "ローカルバックアップと履歴を消去"
+  },
+  "clearTitle": {
+    "message": "すべてのローカルデータを消去しますか？"
+  },
+  "clearBody": {
+    "message": "保存したバックアップ、キュー内の項目、移行履歴がこのブラウザプロファイルからすべて完全に削除されます。"
+  },
+  "clearConfirm": {
+    "message": "すべて消去"
+  },
+  "readyTitle": {
+    "message": "SubCaravan で再開できます"
+  },
+  "readyBody": {
+    "message": "待ち時間が終了しました。SubCaravan を開いて YouTube のチャンネル登録を続けてください。"
+  },
+  "completeTitle": {
+    "message": "SubCaravan の移行が完了しました"
+  },
+  "pausedTitle": {
+    "message": "YouTube の上限により SubCaravan を一時停止しました"
+  },
+  "pausedBody": {
+    "message": "進捗を保存しました。再開できるときに SubCaravan がお知らせします。"
+  },
+  "subscribedTo": {
+    "message": "$CHANNEL$ に登録しました",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "$CHANNEL$ の登録を解除しました",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "ユーザーが一時停止しました"
+  },
+  "resuming": {
+    "message": "キューを再開中…"
+  },
+  "cancelledByUser": {
+    "message": "ユーザーがキャンセルしました"
+  },
+  "retrying": {
+    "message": "失敗したチャンネルを再試行中…"
+  },
+  "errWorker": {
+    "message": "バックグラウンドサービスが応答しません。SubCaravan を開き直してもう一度お試しください。"
+  },
+  "errBackground": {
+    "message": "バックグラウンドサービスでエラーが発生しました。もう一度お試しください。"
+  },
+  "errConnect": {
+    "message": "YouTube タブに接続できません。YouTube を再読み込みしてもう一度お試しください。"
+  },
+  "errNoTab": {
+    "message": "使用中のチャンネルを確認するには YouTube を開いてください。"
+  },
+  "errTarget": {
+    "message": "YouTube を開いて移行先のアカウントにログインしてください。"
+  },
+  "errNoRetry": {
+    "message": "再試行が必要なチャンネルはありません。"
+  },
+  "errLimit": {
+    "message": "YouTube のリクエスト上限に達しました。キューは保存されています。"
+  },
+  "errOperation": {
+    "message": "操作に失敗しました。"
+  },
+  "errLoading": {
+    "message": "YouTube を開いて読み込みが終わるまでお待ちください。"
+  },
+  "errSignIn": {
+    "message": "先に YouTube にログインしてください。"
+  },
+  "errInvalidHandle": {
+    "message": "「$HANDLE$」は無効なハンドルです。",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "$HANDLE$ のチャンネル ID が見つかりません。",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "YouTube に接続できません。接続を確認してもう一度お試しください。"
+  },
+  "errTimeout": {
+    "message": "YouTube が時間内に応答しませんでした。YouTube タブを再読み込みしてもう一度お試しください。"
+  },
+  "errAuth": {
+    "message": "YouTube のセッションが切れたか、ログアウトしています。YouTube を再読み込みして使用中のアカウントを確認してください。"
+  },
+  "errDaily": {
+    "message": "YouTube の 1 日の登録上限に達しました。後で再開できるようにキューを保存しました。"
+  },
+  "errTotal": {
+    "message": "この YouTube アカウントは登録チャンネル数の上限に達しています。"
+  },
+  "errNotFound": {
+    "message": "チャンネルが見つからないか、YouTube によって閉鎖されました。"
+  },
+  "errServer": {
+    "message": "YouTube の一時的なサーバーエラー（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube がリクエストを拒否しました（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "YouTube から予期しない応答がありました（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "ページから登録チャンネルを取得するには youtube.com/feed/channels を開いてください。"
+  },
+  "errDomEmpty": {
+    "message": "登録チャンネルのページでチャンネルが見つかりません。"
+  },
+  "errDomCapture": {
+    "message": "ページから登録チャンネルを取得できませんでした。"
+  },
+  "errDomTarget": {
+    "message": "先に YouTube で対象のチャンネルを開いてください。"
+  },
+  "errDomSubscribe": {
+    "message": "「チャンネル登録」ボタンが見つかりません。"
+  },
+  "errDomSubscribed": {
+    "message": "「登録済み」ボタンが見つかりません。"
+  },
+  "errDomUnsubscribe": {
+    "message": "登録解除のメニュー項目が見つかりません。"
+  },
+  "errDomConfirm": {
+    "message": "登録解除の確認ボタンが見つかりません。"
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

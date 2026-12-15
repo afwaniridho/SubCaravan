@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - Перенос, экспорт и управление подписками YouTube™"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "Переносите подписки YouTube между аккаунтами, сохраняйте копии и отписывайтесь сразу от многих каналов. Импорт Takeout и OPML."
+  },
+  "actionTitle": {
+    "message": "Открыть SubCaravan"
+  },
+  "languageTag": {
+    "message": "ru"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "Добро пожаловать в SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "Рабочая область SubCaravan"
+  },
+  "local": {
+    "message": "Локально"
+  },
+  "refreshAccount": {
+    "message": "Обновить активный аккаунт YouTube"
+  },
+  "openWorkspaceTab": {
+    "message": "Открыть рабочую область в новой вкладке"
+  },
+  "workspace": {
+    "message": "Рабочая область"
+  },
+  "brand": {
+    "message": "Бренд"
+  },
+  "detectingAccount": {
+    "message": "Поиск аккаунта YouTube…"
+  },
+  "connectAccount": {
+    "message": "Откройте YouTube, чтобы подключить канал"
+  },
+  "openYouTube": {
+    "message": "Открыть YouTube"
+  },
+  "pausedLimit": {
+    "message": "Пауза (лимит)"
+  },
+  "navigation": {
+    "message": "Основные разделы"
+  },
+  "migrate": {
+    "message": "Перенос"
+  },
+  "snapshots": {
+    "message": "Копии"
+  },
+  "history": {
+    "message": "История"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "tagline": {
+    "message": "Перенос, экспорт и управление подписками YouTube™"
+  },
+  "privacyBadge": {
+    "message": "Всё локально · Без отслеживания · Без ключей API"
+  },
+  "welcomeHeading": {
+    "message": "Перенесите подписки YouTube или создайте резервную копию"
+  },
+  "welcomeIntro": {
+    "message": "Сохраните подписки личного аккаунта или аккаунта бренда на любом языке либо импортируйте архив Google Takeout. Сравнивайте списки, экспортируйте копии в CSV, JSON или OPML и отписывайтесь сразу от нескольких каналов прямо в браузере."
+  },
+  "quickStart": {
+    "message": "Быстрый старт"
+  },
+  "step": {
+    "message": "Шаг $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "Закрепите SubCaravan"
+  },
+  "pinHelp": {
+    "message": "Нажмите на значок пазла на панели инструментов браузера и закрепите SubCaravan. Теперь вы можете в любой момент открыть боковую панель рядом с YouTube."
+  },
+  "captureTitle": {
+    "message": "Загрузите или импортируйте подписки"
+  },
+  "captureHelp": {
+    "message": "Войдите в исходный аккаунт YouTube и нажмите «$BUTTON$» или перетащите файл .zip, .csv или .opml из Google Takeout.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "Смените аккаунт, сравните и запустите"
+  },
+  "compareHelp": {
+    "message": "Переключитесь на целевой аккаунт YouTube и нажмите «$BUTTON$», чтобы пропустить дубликаты. Затем запустите перенос в фоновом режиме.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "Во время переноса оставьте открытой вкладку YouTube. При достижении дневного лимита YouTube (около $LIMIT$ новых подписок) SubCaravan приостановит перенос, сохранит очередь и сообщит, когда можно продолжить.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "Открыть подписки YouTube"
+  },
+  "openWorkspace": {
+    "message": "Открыть рабочую область полностью"
+  },
+  "disclaimer": {
+    "message": "Бесплатный проект с открытым исходным кодом · Не связан с Google LLC или YouTube."
+  },
+  "feedback": {
+    "message": "Сообщить об ошибке или предложить функцию"
+  },
+  "capture": {
+    "message": "Загрузка"
+  },
+  "curate": {
+    "message": "Выбор"
+  },
+  "run": {
+    "message": "Запуск"
+  },
+  "report": {
+    "message": "Отчёт"
+  },
+  "captureHeading": {
+    "message": "Загрузить из активной вкладки YouTube"
+  },
+  "captureDescription": {
+    "message": "Получите все подписки текущего аккаунта YouTube, в том числе аккаунта бренда. Работает на любом языке YouTube без ключа API."
+  },
+  "capturing": {
+    "message": "Загрузка подписок…"
+  },
+  "captureProgress": {
+    "message": "Загрузка… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "Загрузить подписки аккаунта $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "Загрузить из активного аккаунта"
+  },
+  "importHeading": {
+    "message": "Импорт из Google Takeout или файла"
+  },
+  "importDescription": {
+    "message": "Поддерживаются архивы Google Takeout (.zip) на любом языке и файлы .csv, .json и .opml."
+  },
+  "readingArchive": {
+    "message": "Чтение архива…"
+  },
+  "dropFile": {
+    "message": "Перетащите сюда файл Takeout в формате .zip или .csv либо нажмите, чтобы выбрать его"
+  },
+  "processedLocally": {
+    "message": "Обработка выполняется полностью в браузере"
+  },
+  "hidePaste": {
+    "message": "Скрыть поле ввода"
+  },
+  "showPaste": {
+    "message": "Вставить псевдонимы или ссылки"
+  },
+  "savedSnapshots": {
+    "message": "Сохранённые копии ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "Например, @mkbhd или https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "Загрузить вставленные каналы"
+  },
+  "recentSnapshots": {
+    "message": "Недавние локальные копии"
+  },
+  "fallbackCapture": {
+    "message": "Подписки получены по структуре страницы (DOM)."
+  },
+  "importSuccess": {
+    "message": "Импорт из файла $FILE$ завершён. Копия сохранена ($CHANNELS$).",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "Не удалось прочитать файл. Проверьте формат и повторите попытку."
+  },
+  "errPaste": {
+    "message": "Не найдено ни @псевдонимов, ни ссылок на каналы, ни идентификаторов с префиксом UC."
+  },
+  "pastedList": {
+    "message": "Вставленный список ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "Сравнение с целевым аккаунтом"
+  },
+  "activeAccount": {
+    "message": "Активный аккаунт YouTube"
+  },
+  "compareResult": {
+    "message": "Сравнение с аккаунтом $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "Новые ($ADDED$) · Уже есть в подписках ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "Файл JSON должен содержать массив «channels» или копию SubCaravan."
+  },
+  "errArchive": {
+    "message": "CSV-файл с подписками не найден. Убедитесь, что архив Google Takeout включает подписки YouTube."
+  },
+  "errCsv": {
+    "message": "В файле CSV не найдено корректных строк с каналами."
+  },
+  "errJson": {
+    "message": "В файле JSON не найдены каналы."
+  },
+  "errOpml": {
+    "message": "В файле OPML не найдены RSS-ленты YouTube."
+  },
+  "errUnsupported": {
+    "message": "Формат не поддерживается. Выберите файл .zip, .csv, .json или .opml."
+  },
+  "opmlTitle": {
+    "message": "Подписки YouTube в SubCaravan"
+  },
+  "allCount": {
+    "message": "Все ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "Выбрано ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "Новые ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "В подписках ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "Выбрано $SELECTED$ из $TOTAL$",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "Сравнение…"
+  },
+  "compareAccount": {
+    "message": "Сравнить с активным аккаунтом"
+  },
+  "searchChannels": {
+    "message": "Название, @псевдоним или ID…"
+  },
+  "selectAll": {
+    "message": "Все"
+  },
+  "selectNone": {
+    "message": "Снять все"
+  },
+  "noMatches": {
+    "message": "Нет каналов, соответствующих запросу или фильтру."
+  },
+  "subscribed": {
+    "message": "В подписках"
+  },
+  "bellTitle": {
+    "message": "Уведомления · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "Далее ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "Настройки переноса"
+  },
+  "queued": {
+    "message": "В очереди · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "В очереди для $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "Сегодня · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "Действие"
+  },
+  "subscribe": {
+    "message": "Подписаться"
+  },
+  "unsubscribe": {
+    "message": "Отписаться"
+  },
+  "bulkUnsubscribe": {
+    "message": "Массовая отписка"
+  },
+  "pacing": {
+    "message": "Темп с учётом лимитов запросов"
+  },
+  "safe": {
+    "message": "Безопасный"
+  },
+  "balanced": {
+    "message": "Умеренный"
+  },
+  "custom": {
+    "message": "Свой"
+  },
+  "bellPreference": {
+    "message": "Настройки уведомлений"
+  },
+  "bellDefault": {
+    "message": "Оставить настройки YouTube по умолчанию"
+  },
+  "bellSource": {
+    "message": "Как в исходной копии"
+  },
+  "bellAll": {
+    "message": "Все уведомления"
+  },
+  "bellPersonalized": {
+    "message": "На основе предпочтений"
+  },
+  "bellNone": {
+    "message": "Никаких"
+  },
+  "limitWarning": {
+    "message": "YouTube разрешает около $LIMIT$ быстрых подписок в день. Если YouTube приостановит очередь, SubCaravan сохранит оставшиеся каналы и сообщит, когда можно продолжить.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "Подписаться ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "Отписаться ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "Отменить выбранные подписки ($CHANNELS$)?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "Перед отменой подписок SubCaravan автоматически создаст резервную копию, чтобы вы могли восстановить их позже."
+  },
+  "subscribing": {
+    "message": "Подписка в фоновом режиме"
+  },
+  "unsubscribing": {
+    "message": "Отмена подписок в фоновом режиме"
+  },
+  "working": {
+    "message": "Обработка…"
+  },
+  "transferProgress": {
+    "message": "Ход переноса"
+  },
+  "succeeded": {
+    "message": "Успешно"
+  },
+  "remaining": {
+    "message": "Осталось"
+  },
+  "failed": {
+    "message": "Ошибки"
+  },
+  "rateLimitHeading": {
+    "message": "Достигнут лимит YouTube. Очередь приостановлена."
+  },
+  "cooldown": {
+    "message": "Рекомендуемое время ожидания · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "Пауза"
+  },
+  "resume": {
+    "message": "Продолжить"
+  },
+  "stop": {
+    "message": "Стоп"
+  },
+  "backgroundHint": {
+    "message": "Можно переключаться между вкладками и просматривать другие страницы. Перенос продолжится в фоновом режиме."
+  },
+  "stopped": {
+    "message": "Перенос остановлен"
+  },
+  "complete": {
+    "message": "Перенос завершён"
+  },
+  "resultSummary": {
+    "message": "Успешно ($SUCCEEDED$) · Пропущено ($SKIPPED$) · Ошибки ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "Экспорт CSV"
+  },
+  "failedCount": {
+    "message": "Ошибки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "Успешно ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "Пропущено ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "Пропущено"
+  },
+  "newTransfer": {
+    "message": "Новый перенос"
+  },
+  "retryFailed": {
+    "message": "Повторить попытку ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "Переносов пока нет"
+  },
+  "historyHelp": {
+    "message": "Здесь можно посмотреть прошлые переносы и повторить неудачные операции."
+  },
+  "statusRunning": {
+    "message": "Выполняется"
+  },
+  "statusPaused": {
+    "message": "Пауза"
+  },
+  "statusLimited": {
+    "message": "Достигнут лимит"
+  },
+  "statusCompleted": {
+    "message": "Завершено"
+  },
+  "statusCancelled": {
+    "message": "Отменено"
+  },
+  "exportReport": {
+    "message": "Экспорт отчёта"
+  },
+  "rate": {
+    "message": "Оценить SubCaravan"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan сэкономил вам время? Ваша оценка поможет другим найти расширение."
+  },
+  "dismissRating": {
+    "message": "Закрыть просьбу об оценке"
+  },
+  "searchSnapshots": {
+    "message": "Поиск сохранённых копий…"
+  },
+  "noSnapshots": {
+    "message": "Сохранённых копий пока нет"
+  },
+  "snapshotsHelp": {
+    "message": "В разделе «$TAB$» загрузите подписки активного аккаунта YouTube или импортируйте файл Takeout, чтобы создать локальную копию.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "Удалить $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "Загрузить"
+  },
+  "deleteSnapshotTitle": {
+    "message": "Удалить копию?"
+  },
+  "deleteSnapshotBody": {
+    "message": "Копия «$NAME$» будет безвозвратно удалена из локального хранилища этого браузера.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "Удалить копию"
+  },
+  "sourceCapture": {
+    "message": "Загрузка из YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "Ручной импорт"
+  },
+  "sourceBackup": {
+    "message": "Копия перед отпиской"
+  },
+  "backupName": {
+    "message": "Копия перед отпиской ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "Копия · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "Оформление"
+  },
+  "systemTheme": {
+    "message": "Системная ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "Светлая"
+  },
+  "dark": {
+    "message": "Тёмная"
+  },
+  "defaults": {
+    "message": "Настройки переноса по умолчанию"
+  },
+  "defaultPacing": {
+    "message": "Темп по умолчанию"
+  },
+  "safeOption": {
+    "message": "Безопасный ($RANGE$ с паузами между группами)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "Умеренный ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "Свой диапазон задержек"
+  },
+  "minDelay": {
+    "message": "Минимальная задержка (мс)"
+  },
+  "maxDelay": {
+    "message": "Максимальная задержка (мс)"
+  },
+  "defaultBell": {
+    "message": "Уведомления по умолчанию"
+  },
+  "desktopNotifications": {
+    "message": "Уведомлять на рабочем столе при завершении или приостановке переноса"
+  },
+  "preferDom": {
+    "message": "Предпочитать запасной способ через DOM"
+  },
+  "privacyData": {
+    "message": "Конфиденциальность и данные"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan работает локально в браузере. Он не собирает списки каналов, данные для входа и статистику использования."
+  },
+  "clearData": {
+    "message": "Удалить локальные копии и историю"
+  },
+  "clearTitle": {
+    "message": "Удалить все локальные данные?"
+  },
+  "clearBody": {
+    "message": "Все сохранённые копии, элементы очереди и история переносов будут безвозвратно удалены из этого профиля браузера."
+  },
+  "clearConfirm": {
+    "message": "Удалить всё"
+  },
+  "readyTitle": {
+    "message": "SubCaravan готов продолжить"
+  },
+  "readyBody": {
+    "message": "Ожидание завершено. Откройте SubCaravan, чтобы продолжить подписку на каналы YouTube."
+  },
+  "completeTitle": {
+    "message": "Перенос в SubCaravan завершён"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan приостановлен из-за лимита YouTube"
+  },
+  "pausedBody": {
+    "message": "Прогресс сохранён. SubCaravan напомнит, когда можно будет продолжить."
+  },
+  "subscribedTo": {
+    "message": "Подписка на канал $CHANNEL$ оформлена",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "Подписка на канал $CHANNEL$ отменена",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "Приостановлено пользователем"
+  },
+  "resuming": {
+    "message": "Возобновление обработки очереди…"
+  },
+  "cancelledByUser": {
+    "message": "Отменено пользователем"
+  },
+  "retrying": {
+    "message": "Повтор неудачных операций…"
+  },
+  "errWorker": {
+    "message": "Фоновая служба не отвечает. Откройте SubCaravan заново и повторите попытку."
+  },
+  "errBackground": {
+    "message": "Ошибка фоновой службы. Повторите попытку."
+  },
+  "errConnect": {
+    "message": "Не удалось подключиться к вкладке YouTube. Обновите страницу YouTube и повторите попытку."
+  },
+  "errNoTab": {
+    "message": "Откройте YouTube, чтобы определить активный канал."
+  },
+  "errTarget": {
+    "message": "Откройте YouTube и войдите в целевой аккаунт."
+  },
+  "errNoRetry": {
+    "message": "Нет неудачных операций для повтора."
+  },
+  "errLimit": {
+    "message": "Достигнут лимит запросов YouTube. Очередь сохранена."
+  },
+  "errOperation": {
+    "message": "Не удалось выполнить операцию."
+  },
+  "errLoading": {
+    "message": "Откройте YouTube и дождитесь загрузки страницы."
+  },
+  "errSignIn": {
+    "message": "Сначала войдите в аккаунт YouTube."
+  },
+  "errInvalidHandle": {
+    "message": "Недопустимый псевдоним «$HANDLE$».",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "Не удалось найти идентификатор канала для $HANDLE$.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "Не удалось связаться с YouTube. Проверьте соединение и повторите попытку."
+  },
+  "errTimeout": {
+    "message": "YouTube не ответил вовремя. Обновите вкладку YouTube и повторите попытку."
+  },
+  "errAuth": {
+    "message": "Срок действия сеанса YouTube истёк или вы вышли из аккаунта. Обновите YouTube и проверьте активный аккаунт."
+  },
+  "errDaily": {
+    "message": "Достигнут дневной лимит подписок YouTube. Очередь сохранена, чтобы вы могли продолжить позже."
+  },
+  "errTotal": {
+    "message": "В этом аккаунте YouTube достигнуто максимальное число подписок."
+  },
+  "errNotFound": {
+    "message": "Канал не найден или закрыт администрацией YouTube."
+  },
+  "errServer": {
+    "message": "Временная ошибка сервера YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube отклонил запрос ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "Неожиданный ответ YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "Откройте youtube.com/feed/channels, чтобы прочитать подписки со страницы."
+  },
+  "errDomEmpty": {
+    "message": "На странице подписок не найдены каналы."
+  },
+  "errDomCapture": {
+    "message": "Не удалось прочитать подписки со страницы."
+  },
+  "errDomTarget": {
+    "message": "Сначала откройте целевой канал на YouTube."
+  },
+  "errDomSubscribe": {
+    "message": "Кнопка «Подписаться» не найдена."
+  },
+  "errDomSubscribed": {
+    "message": "Кнопка «Вы подписаны» не найдена."
+  },
+  "errDomUnsubscribe": {
+    "message": "Не найден пункт отмены подписки."
+  },
+  "errDomConfirm": {
+    "message": "Кнопка подтверждения отписки не найдена."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ канал",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ канала",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ канала",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ каналов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ канала",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ канала",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

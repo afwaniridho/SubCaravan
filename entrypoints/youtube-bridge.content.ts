@@ -18,7 +18,7 @@ function sendToMainWorld<T = unknown>(
       resolve({
         ok: false,
         code: 'NETWORK',
-        error: 'YouTube page did not respond in time. Try refreshing the YouTube tab.',
+        errorKey: 'errTimeout',
       });
     }, timeoutMs);
 

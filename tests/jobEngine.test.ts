@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import spanish from '../public/_locales/es/messages.json';
 import {
   ALARM_COOLDOWN,
   ALARM_WATCHDOG,
@@ -40,6 +41,49 @@ const CHANNELS: ChannelRecord[] = [
 ];
 
 describe('jobEngine', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('localizes worker-created backups, progress and completion notifications', async () => {
+    const storage = createMemoryStorage();
+    const onNotify = vi.fn();
+    vi.stubGlobal('chrome', {
+      i18n: {
+        getMessage(key: keyof typeof spanish, args: string[] = []) {
+          const entry = spanish[key];
+          if (!('placeholders' in entry)) return entry.message;
+          const placeholders: Record<string, { content: string }> = entry.placeholders;
+          return entry.message.replace(
+            /\$(\w+)\$/g,
+            (_, name: string) =>
+              args[Number(placeholders[name.toLowerCase()]!.content.slice(1)) - 1] ?? '',
+          );
+        },
+      },
+    });
+    const job = await startJob(
+      {
+        action: 'unsubscribe',
+        channels: CHANNELS.slice(0, 1),
+        bellSync: 'keep-default',
+        pacing: {
+          preset: 'safe',
+          minDelayMs: 500,
+          maxDelayMs: 500,
+          batchPauseEvery: 0,
+          batchPauseMs: 0,
+        },
+      },
+      { storage },
+    );
+    expect(job.lastMessage).toBe('En cola · 1 canal');
+    expect((await getSnapshots(storage))[0]?.name).toBe('Copia previa a la cancelación (1)');
+    await processNextJobItem({ storage, executeItem: async () => ({ ok: true }), onNotify });
+    expect(onNotify).toHaveBeenCalledWith(
+      spanish.completeTitle.message,
+      'Correctas (1) · Omitidas (0) · Fallidas (0)',
+    );
+  });
+
   it('updates items by exact index so an earlier failure is never overwritten by a later success', async () => {
     const storage = createMemoryStorage();
     await startJob(

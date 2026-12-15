@@ -1,4 +1,5 @@
 import { Clock3, Download, RotateCcw } from 'lucide-react';
+import { formatResults, jobStatuses, t } from '../lib/i18n';
 import { exportJobReportCsv, triggerDownload } from '../lib/importExport';
 import { getJobCounts } from '../lib/jobEngine';
 import { formatRelativeDate, sendCommand } from '../lib/runtime';
@@ -15,11 +16,8 @@ export function HistoryView({ history, onSwitchToMigrate, onRefreshState }: Hist
     return (
       <div className="sc-card p-6 text-center space-y-2">
         <Clock3 className="w-6 h-6 text-[var(--sc-muted)] mx-auto" strokeWidth={1.5} />
-        <div className="text-[13.5px] font-semibold">No transfer runs yet</div>
-        <p className="text-[12px] text-[var(--sc-muted)] leading-relaxed">
-          Completed, paused, and failed channel logs will stay saved here so you can audit or retry
-          any run later.
-        </p>
+        <div className="text-[13.5px] font-semibold">{t('noHistory')}</div>
+        <p className="text-[12px] text-[var(--sc-muted)] leading-relaxed">{t('historyHelp')}</p>
       </div>
     );
   }
@@ -35,19 +33,18 @@ export function HistoryView({ history, onSwitchToMigrate, onRefreshState }: Hist
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[13px] font-semibold capitalize">{job.action}</span>
+                  <span className="text-[13px] font-semibold">{t(job.action)}</span>
                   <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--sc-surface-subtle)] text-[var(--sc-muted)]">
-                    {job.status}
+                    {t(jobStatuses[job.status])}
                   </span>
                 </div>
                 <p className="text-[11.5px] text-[var(--sc-muted)] tabular-nums mt-0.5">
-                  {formatRelativeDate(job.createdAt)} · {counts.succeeded} ok · {counts.skipped}{' '}
-                  skipped · {counts.failed} failed
+                  {formatRelativeDate(job.createdAt)} · {formatResults(counts)}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() =>
@@ -60,7 +57,7 @@ export function HistoryView({ history, onSwitchToMigrate, onRefreshState }: Hist
                 className="sc-btn sc-btn-hover px-2.5 py-1 sc-inner bg-[var(--sc-surface-subtle)] text-[11.5px] font-medium inline-flex items-center gap-1 cursor-pointer"
               >
                 <Download className="w-3 h-3" strokeWidth={1.75} />
-                Export Report
+                {t('exportReport')}
               </button>
 
               {retryable > 0 && (
@@ -74,7 +71,7 @@ export function HistoryView({ history, onSwitchToMigrate, onRefreshState }: Hist
                   className="sc-btn sc-btn-hover px-2.5 py-1 sc-inner bg-[var(--sc-accent-soft)] text-[var(--sc-accent)] text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" strokeWidth={1.75} />
-                  Retry Failed ({retryable})
+                  {t('retryFailed', retryable)}
                 </button>
               )}
             </div>
