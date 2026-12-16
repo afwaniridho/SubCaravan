@@ -5,7 +5,11 @@ All notable changes to SubCaravan are documented in this file.
 ## [Unreleased]
 
 ### Added
-- Choose any of the 19 supported languages in Settings → Appearance → Language. Automatic follows the browser language and falls back to English.
+- Choose any of the 19 supported languages in Settings → Appearance → Language. The toolbar tooltip and active transfer progress update with your choice. Automatic follows the browser language and falls back to English.
+
+### Fixed
+- Editing custom delays keeps the language, theme, and other preferences intact. Delays are rounded to whole milliseconds within the 250–60,000 ms range.
+- Rapid settings changes from the side panel and workspace preserve each other.
 
 ## [1.1.1] - 2026-12-16
 

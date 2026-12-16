@@ -9,7 +9,14 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { bridgeError, formatNumber, formatProgress, nameInitial, t } from '../lib/i18n';
+import {
+  accountTitle,
+  formatError,
+  formatNumber,
+  formatProgress,
+  nameInitial,
+  t,
+} from '../lib/i18n';
 import { getJobCounts } from '../lib/jobEngine';
 import { sendCommand } from '../lib/runtime';
 import {
@@ -107,9 +114,9 @@ export function AppShell({ layout, settings }: AppShellProps) {
     };
   }, [detectActiveAccount, refreshState]);
 
-  const account = detectedAccount?.titleIsFallback
-    ? { ...detectedAccount, title: t('activeAccount') }
-    : detectedAccount;
+  const account = detectedAccount
+    ? { ...detectedAccount, title: accountTitle(detectedAccount.title) }
+    : null;
   const activeCounts = activeJob ? getJobCounts(activeJob) : null;
   const isJobLive = activeJob?.status === 'running' || activeJob?.status === 'rate_limited';
 
@@ -213,7 +220,7 @@ export function AppShell({ layout, settings }: AppShellProps) {
                   {detectingAccount
                     ? t('detectingAccount')
                     : accountError
-                      ? bridgeError(accountError)
+                      ? formatError(accountError)
                       : t('connectAccount')}
                 </span>
                 <button

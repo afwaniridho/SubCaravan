@@ -2,8 +2,9 @@ import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { channelKey, computeChannelDiff, type DiffResult } from '../lib/diff';
 import {
-  bridgeError,
+  accountTitle,
   channelCount,
+  formatError,
   formatNumber,
   formatSnapshotName,
   getLocale,
@@ -66,7 +67,7 @@ function formatBanner(info: BannerInfo): string {
     case 'compareResult':
       return t(
         'compareResult',
-        isolate(info.account ?? t('activeAccount')),
+        isolate(accountTitle(info.account)),
         t('diffSummary', info.added, info.existing),
       );
   }
@@ -259,7 +260,7 @@ export function MigrateView({
     await onRefreshState();
     setBannerInfo({
       key: 'compareResult',
-      account: res.data.account?.titleIsFallback ? undefined : res.data.account?.title,
+      account: res.data.account?.title,
       added: diff.toAdd.length,
       existing: diff.alreadySubscribed.length,
     });
@@ -401,7 +402,7 @@ export function MigrateView({
           className="flex items-start gap-2 p-3 sc-inner bg-[#D91B42]/10 border border-[#D91B42]/25 text-[12.5px] text-[var(--sc-text)]"
         >
           <AlertTriangle className="w-4 h-4 text-[#D91B42] shrink-0 mt-0.5" strokeWidth={1.75} />
-          <span className="leading-snug">{bridgeError(bannerError)}</span>
+          <span className="leading-snug">{formatError(bannerError)}</span>
         </div>
       )}
 

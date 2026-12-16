@@ -40,7 +40,7 @@ The English catalog in `public/_locales/en/messages.json` defines the message ke
 - Add a complete message to every catalog and call `t('key', ...values)` from `src/lib/i18n.ts`. Include titles, accessible labels, errors, and notifications.
 - Give substitutions meaningful names such as `$ACCOUNT$`. Translators can move them anywhere in the sentence while keeping the same mapping to `$1`, `$2`, and so on. Use `channelCount(count)` for channel counts and `isolate(name)` for names embedded in a message.
 - YouTube’s main-world script returns an error key and optional argument. Translate the error in the extension context. Keep storage keys, API values, and machine-readable file fields stable across languages.
-- Run `pnpm test` to check all catalogs and substitutions. Load the built extension in a browser with Spanish or Arabic as its display language. Check the welcome page, a narrow side panel, and the workspace. Switch languages in Settings and verify that open pages and notifications update. Confirm that Arabic reads right to left and Automatic restores the browser language or English fallback.
+- Run `pnpm test` to check all catalogs and substitutions. Load the built extension in a browser with Spanish or Arabic as its display language. Check the welcome page, a narrow side panel, and the workspace. Switch languages in Settings and verify that open pages, the toolbar tooltip, transfer progress, and notifications update. Confirm that Arabic reads right to left and Automatic restores the browser language or English fallback.
 
 ## Quality Checks
 

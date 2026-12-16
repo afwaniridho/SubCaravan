@@ -7,6 +7,7 @@ import { UserSettingsSchema } from '../src/lib/types';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   vi.resetModules();
 });
 
@@ -97,14 +98,17 @@ it('falls back to English if the selected catalog is unavailable', async () => {
 
 it('applies saved settings at startup and orders later changes even during a slow load', async () => {
   const { get, fetch, addListener } = stubBrowser();
-  const { STORAGE_KEYS, DEFAULT_SETTINGS, watchSettings } = await import('../src/lib/storage');
+  const { STORAGE_KEYS, DEFAULT_SETTINGS } = await import('../src/lib/storage');
   const { getLocale, t } = await import('../src/lib/i18n');
   const key = STORAGE_KEYS.settings;
   get.mockResolvedValueOnce({ [key]: { ...DEFAULT_SETTINGS, language: 'ar' } });
   const first = Promise.withResolvers<Response>();
   fetch.mockReturnValueOnce(first.promise);
   const applied: string[] = [];
-  const ready = watchSettings(() => applied.push(getLocale()));
+  const { startSettingsSync } = await import('../src/lib/settingsSync');
+  const { ready } = startSettingsSync(() => {
+    applied.push(getLocale());
+  });
   const changed = addListener.mock.calls[0]![0];
   changed({ [key]: {} }, 'sync');
   changed({ [STORAGE_KEYS.snapshots]: {} }, 'local');
@@ -119,4 +123,74 @@ it('applies saved settings at startup and orders later changes even during a slo
   await ready();
   expect(getLocale()).toBe('es');
   expect(get).toHaveBeenCalledTimes(3);
+});
+
+it('repairs invalid delay values without resetting unrelated preferences', async () => {
+  const { DEFAULT_SETTINGS } = await import('../src/lib/storage');
+  const saved = { ...DEFAULT_SETTINGS, language: 'fr', theme: 'dark', defaultPacing: 'balanced' };
+  for (const [input, expected] of [
+    [70000, 60000],
+    [1800.5, 1801],
+    [-1, 250],
+    [250, 250],
+    [60000, 60000],
+  ]) {
+    expect(
+      UserSettingsSchema.parse({ ...saved, customMinDelayMs: input, customMaxDelayMs: input }),
+    ).toEqual({ ...saved, customMinDelayMs: expected, customMaxDelayMs: expected });
+  }
+  expect(
+    UserSettingsSchema.parse({ ...saved, customMinDelayMs: null, customMaxDelayMs: 'bad' }),
+  ).toEqual(saved);
+});
+
+it('merges rapid edits into the latest stored settings and saves valid delays', async () => {
+  const { DEFAULT_SETTINGS, STORAGE_KEYS, updateSettings } = await import('../src/lib/storage');
+  const key = STORAGE_KEYS.settings;
+  const data = { [key]: { ...DEFAULT_SETTINGS, theme: 'dark' } };
+  const backend = {
+    get: async () => ({ ...data }),
+    set: async (items: Record<string, unknown>) => {
+      Object.assign(data, items);
+    },
+    remove: vi.fn(),
+  };
+  let pending = Promise.resolve();
+  const request = vi.fn((name: string, write: () => Promise<void>) => {
+    expect(name).toBe(key);
+    pending = pending.then(write);
+    return pending;
+  });
+  vi.stubGlobal('navigator', { locks: { request } });
+  await Promise.all([
+    updateSettings({ language: 'ja' }, backend),
+    updateSettings({ notifyOnComplete: false }, backend),
+    updateSettings({ customMinDelayMs: 70000, customMaxDelayMs: 1800.5 }, backend),
+  ]);
+  expect(data[key]).toMatchObject({
+    language: 'ja',
+    theme: 'dark',
+    notifyOnComplete: false,
+    customMinDelayMs: 60000,
+    customMaxDelayMs: 1801,
+  });
+});
+
+it('continues applying language changes after a settings callback fails', async () => {
+  const { get, addListener } = stubBrowser();
+  const { STORAGE_KEYS } = await import('../src/lib/storage');
+  const { startSettingsSync } = await import('../src/lib/settingsSync');
+  const { getLocale } = await import('../src/lib/i18n');
+  const key = STORAGE_KEYS.settings;
+  get.mockResolvedValueOnce({}).mockResolvedValueOnce({ [key]: { language: 'ar' } });
+  const error = new Error('failed to render');
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const apply = vi.fn().mockRejectedValueOnce(error);
+  const { ready } = startSettingsSync(apply);
+  await ready();
+  expect(log).toHaveBeenCalledWith(expect.any(String), error);
+  addListener.mock.calls[0]![0]({ [key]: {} }, 'local');
+  await ready();
+  expect(getLocale()).toBe('ar');
+  expect(apply).toHaveBeenCalledTimes(2);
 });

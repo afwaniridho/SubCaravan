@@ -1,13 +1,6 @@
 import english from '../../public/_locales/en/messages.json';
 import type { LanguagePreference } from './languages';
-import type {
-  BellPreference,
-  ErrorDetail,
-  JobStatus,
-  PacingConfig,
-  Snapshot,
-  SnapshotSource,
-} from './types';
+import type { BellPreference, JobStatus, PacingConfig, Snapshot, SnapshotSource } from './types';
 
 export type MessageKey = keyof typeof english;
 export type ErrorKey = Extract<MessageKey, `err${string}`>;
@@ -80,15 +73,23 @@ export function t(key: MessageKey, ...values: (string | number)[]): string {
   });
 }
 
-export function bridgeError({ errorKey, errorArg }: ErrorDetail): string {
-  // The page may return an unknown key or a response from a previous extension version.
-  if (
-    typeof errorKey !== 'string' ||
-    !errorKey.startsWith('err') ||
-    !Object.hasOwn(english, errorKey)
-  ) {
-    return t('errOperation');
-  }
+export function accountTitle(title?: string): string {
+  return title || t('activeAccount');
+}
+
+function isErrorKey(key: unknown): key is ErrorKey {
+  return typeof key === 'string' && key.startsWith('err') && Object.hasOwn(english, key);
+}
+
+export function formatError({
+  errorKey,
+  errorArg,
+}: {
+  errorKey: string;
+  errorArg?: string;
+}): string {
+  // Stored jobs and page responses can come from a previous extension version.
+  if (!isErrorKey(errorKey)) return t('errOperation');
   return typeof errorArg === 'string' ? t(errorKey, isolate(errorArg)) : t(errorKey);
 }
 
