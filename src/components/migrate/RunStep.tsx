@@ -1,7 +1,16 @@
 import { Pause, Play, Square } from 'lucide-react';
+import {
+  channelCount,
+  formatNumber,
+  formatPacingRange,
+  formatProgress,
+  formatUnit,
+  isolate,
+  t,
+} from '../../lib/i18n';
 import { getJobCounts } from '../../lib/jobEngine';
 import { formatDurationMs } from '../../lib/runtime';
-import { YOUTUBE_DAILY_SAFE_CAP } from '../../lib/storage';
+import { PACING_PRESETS, YOUTUBE_DAILY_SAFE_CAP } from '../../lib/storage';
 import type {
   AccountIdentity,
   BellSyncMode,
@@ -11,6 +20,7 @@ import type {
   TransferJob,
   UserSettings,
 } from '../../lib/types';
+import { BellSelect } from '../SelectField';
 
 interface RunStepProps {
   account: AccountIdentity | null;
@@ -58,21 +68,24 @@ export function RunStep({
   if (!activeJobIsRunning) {
     return (
       <section className="sc-card p-4 space-y-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-[14px] font-semibold tracking-tight">Transfer Configuration</h2>
+            <h2 className="text-[14px] font-semibold tracking-tight">{t('transferConfig')}</h2>
             <p className="text-[12px] text-[var(--sc-muted)] tabular-nums">
-              {selectedCount} channel{selectedCount === 1 ? '' : 's'} queued
-              {account ? ` for ${account.title}` : ''}
+              {account
+                ? t('queuedFor', isolate(account.title), channelCount(selectedCount))
+                : t('queued', channelCount(selectedCount))}
             </p>
           </div>
           <span className="text-[11.5px] font-medium px-2.5 py-1 rounded-full bg-[var(--sc-surface-subtle)] text-[var(--sc-muted)] tabular-nums">
-            {dailyStats.subscribeCount}/{YOUTUBE_DAILY_SAFE_CAP} today
+            {t('today', formatProgress(dailyStats.subscribeCount, YOUTUBE_DAILY_SAFE_CAP))}
           </span>
         </div>
 
         <div className="space-y-1.5">
-          <span className="text-[12px] font-medium text-[var(--sc-muted)] block">Action</span>
+          <span className="text-[12px] font-medium text-[var(--sc-muted)] block">
+            {t('action')}
+          </span>
           <div className="grid grid-cols-2 gap-1.5 p-1 sc-inner bg-[var(--sc-surface-subtle)]">
             <button
               type="button"
@@ -83,7 +96,7 @@ export function RunStep({
                   : 'text-[var(--sc-muted)]'
               }`}
             >
-              Subscribe
+              {t('subscribe')}
             </button>
             <button
               type="button"
@@ -94,28 +107,40 @@ export function RunStep({
                   : 'text-[var(--sc-muted)]'
               }`}
             >
-              Bulk Unsubscribe
+              {t('bulkUnsubscribe')}
             </button>
           </div>
         </div>
 
         <div className="space-y-1.5">
           <span className="text-[12px] font-medium text-[var(--sc-muted)] block">
-            Anti-Rate-Limit Pacing
+            {t('pacing')}
           </span>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid min-[440px]:grid-cols-3 gap-1.5">
             {(
               [
-                { id: 'safe', title: 'Safe', sub: '1.8–3.5s' },
-                { id: 'balanced', title: 'Balanced', sub: '0.9–1.6s' },
-                { id: 'custom', title: 'Custom', sub: `${settings.customMinDelayMs}ms+` },
+                {
+                  id: 'safe',
+                  title: t('safe'),
+                  sub: formatPacingRange(PACING_PRESETS.safe),
+                },
+                {
+                  id: 'balanced',
+                  title: t('balanced'),
+                  sub: formatPacingRange(PACING_PRESETS.balanced),
+                },
+                {
+                  id: 'custom',
+                  title: t('custom'),
+                  sub: `${formatUnit(settings.customMinDelayMs, 'millisecond')}+`,
+                },
               ] as const
             ).map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => onPacingChange(p.id)}
-                className={`sc-btn p-2.5 sc-inner border text-left cursor-pointer ${
+                className={`sc-btn flex min-[440px]:block items-center justify-between gap-2 p-2.5 sc-inner border text-start cursor-pointer ${
                   pacingPreset === p.id
                     ? 'border-[var(--sc-accent)] bg-[var(--sc-accent-soft)]/50'
                     : 'border-[var(--sc-border)] bg-[var(--sc-surface-subtle)]/50'
@@ -129,43 +154,27 @@ export function RunStep({
         </div>
 
         {action === 'subscribe' && (
-          <div className="space-y-1.5">
-            <label
-              htmlFor="sc-bell-sync"
-              className="text-[12px] font-medium text-[var(--sc-muted)] block"
-            >
-              Notification Bell Preference
-            </label>
-            <select
-              id="sc-bell-sync"
-              value={bellSync}
-              onChange={(e) => onBellSyncChange(e.target.value as BellSyncMode)}
-              className="w-full px-3 py-2 sc-inner bg-[var(--sc-surface-subtle)] border border-[var(--sc-border)] text-[12.5px] focus:outline-none focus:border-[var(--sc-accent)]"
-            >
-              <option value="keep-default">Keep YouTube default</option>
-              <option value="preserve-source">Mirror source snapshot bell</option>
-              <option value="all">Set all to All notifications</option>
-              <option value="personalized">Set all to Personalized</option>
-              <option value="none">Set all to None</option>
-            </select>
-          </div>
+          <BellSelect
+            id="sc-bell-sync"
+            label={t('bellPreference')}
+            value={bellSync}
+            onChange={onBellSyncChange}
+          />
         )}
 
         {selectedCount > YOUTUBE_DAILY_SAFE_CAP && action === 'subscribe' && (
           <div className="p-2.5 sc-inner bg-[var(--sc-warn)]/10 border border-[var(--sc-warn)]/25 text-[12px] text-[var(--sc-text)] leading-relaxed">
-            YouTube allows roughly <strong className="tabular-nums">75</strong> rapid subscriptions
-            per 24h. If YouTube pauses the queue, SubCaravan will save all remaining items and
-            notify you when the cooldown ends.
+            {t('limitWarning', YOUTUBE_DAILY_SAFE_CAP)}
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-2 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           <button
             type="button"
             onClick={onBack}
             className="sc-btn sc-btn-hover px-3 py-2 sc-inner bg-[var(--sc-surface-subtle)] text-[12.5px] font-medium cursor-pointer"
           >
-            Back
+            {t('back')}
           </button>
           <button
             type="button"
@@ -177,8 +186,8 @@ export function RunStep({
           >
             <Play className="w-3.5 h-3.5" strokeWidth={2} />
             {action === 'unsubscribe'
-              ? `Unsubscribe ${selectedCount}`
-              : `Start Subscribe (${selectedCount})`}
+              ? t('startUnsubscribe', selectedCount)
+              : t('startSubscribe', selectedCount)}
           </button>
         </div>
       </section>
@@ -189,17 +198,17 @@ export function RunStep({
 
   return (
     <section className="sc-card p-4 space-y-3.5">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-[14px] font-semibold capitalize">
-            {activeJob.action === 'subscribe' ? 'Subscribing' : 'Unsubscribing'} in Background
+          <h2 className="text-[14px] font-semibold">
+            {activeJob.action === 'subscribe' ? t('subscribing') : t('unsubscribing')}
           </h2>
           <p role="status" aria-live="polite" className="text-[12px] text-[var(--sc-muted)] mt-0.5">
-            {activeJob.lastMessage ?? 'Working…'}
+            {activeJob.lastMessage ?? t('working')}
           </p>
         </div>
-        <span className="text-[12.5px] font-semibold tabular-nums">
-          {jobCounts.processed}/{jobCounts.total}
+        <span className="text-[12.5px] font-semibold tabular-nums shrink-0">
+          <bdi dir="ltr">{formatProgress(jobCounts.processed, jobCounts.total)}</bdi>
         </span>
       </div>
 
@@ -207,41 +216,42 @@ export function RunStep({
         className="sc-progress"
         value={jobCounts.processed}
         max={Math.max(1, jobCounts.total)}
-        aria-label="Transfer progress"
+        aria-label={t('transferProgress')}
       />
 
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="p-2 sc-inner bg-[var(--sc-surface-subtle)]/70">
           <div className="text-[15px] font-semibold text-[var(--sc-success)] tabular-nums">
-            {jobCounts.succeeded}
+            {formatNumber(jobCounts.succeeded)}
           </div>
-          <div className="text-[11px] text-[var(--sc-muted)]">Succeeded</div>
+          <div className="text-[11px] text-[var(--sc-muted)]">{t('succeeded')}</div>
         </div>
         <div className="p-2 sc-inner bg-[var(--sc-surface-subtle)]/70">
           <div className="text-[15px] font-semibold tabular-nums">
-            {jobCounts.pending + jobCounts.rateLimited}
+            {formatNumber(jobCounts.pending + jobCounts.rateLimited)}
           </div>
-          <div className="text-[11px] text-[var(--sc-muted)]">Remaining</div>
+          <div className="text-[11px] text-[var(--sc-muted)]">{t('remaining')}</div>
         </div>
         <div className="p-2 sc-inner bg-[var(--sc-surface-subtle)]/70">
           <div className="text-[15px] font-semibold text-[#D91B42] tabular-nums">
-            {jobCounts.failed}
+            {formatNumber(jobCounts.failed)}
           </div>
-          <div className="text-[11px] text-[var(--sc-muted)]">Failed</div>
+          <div className="text-[11px] text-[var(--sc-muted)]">{t('failed')}</div>
         </div>
       </div>
 
       {activeJob.status === 'rate_limited' && (
         <div className="p-3 sc-inner bg-[var(--sc-warn)]/12 border border-[var(--sc-warn)]/30 space-y-1.5">
           <div className="text-[12.5px] font-semibold text-[var(--sc-warn)]">
-            YouTube Rate Limit Reached — Queue Safely Paused
+            {t('rateLimitHeading')}
           </div>
           <p className="text-[12px] text-[var(--sc-text)] leading-relaxed">
-            {jobCounts.rateLimited + jobCounts.pending} channels remain queued.
-            {activeJob.resumeAfter &&
-              ` Suggested cooldown: ${formatDurationMs(
-                Math.max(0, activeJob.resumeAfter - Date.now()),
-              )}.`}
+            {t('queued', channelCount(jobCounts.rateLimited + jobCounts.pending))}
+            {activeJob.resumeAfter && (
+              <span className="block">
+                {t('cooldown', formatDurationMs(activeJob.resumeAfter - Date.now()))}
+              </span>
+            )}
           </p>
         </div>
       )}
@@ -254,7 +264,7 @@ export function RunStep({
             className="sc-btn sc-btn-hover flex-1 py-2 px-3 sc-inner bg-[var(--sc-surface-subtle)] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Pause className="w-3.5 h-3.5" strokeWidth={1.75} />
-            Pause
+            {t('pause')}
           </button>
         ) : (
           <button
@@ -263,7 +273,7 @@ export function RunStep({
             className="sc-btn sc-btn-hover flex-1 py-2 px-3 sc-inner bg-[var(--sc-accent)] text-white text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5" strokeWidth={1.75} />
-            Resume Queue
+            {t('resume')}
           </button>
         )}
         <button
@@ -272,13 +282,11 @@ export function RunStep({
           className="sc-btn sc-btn-hover py-2 px-3 sc-inner bg-[#D91B42]/12 text-[#D91B42] text-[12.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Square className="w-3.5 h-3.5" strokeWidth={1.75} />
-          Stop
+          {t('stop')}
         </button>
       </div>
 
-      <p className="text-[11.5px] text-[var(--sc-muted)] text-center">
-        You can switch tabs or browse freely—progress runs in the background.
-      </p>
+      <p className="text-[11.5px] text-[var(--sc-muted)] text-center">{t('backgroundHint')}</p>
     </section>
   );
 }

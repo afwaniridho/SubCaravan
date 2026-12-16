@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - 轉移、匯出及管理 YouTube™ 頻道訂閱"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "跨帳戶轉移 YouTube 訂閱、備份清單或批次取消訂閱。支援智慧比對、Google Takeout 和 OPML 匯入，所有作業都在瀏覽器中完成。"
+  },
+  "actionTitle": {
+    "message": "開啟 SubCaravan"
+  },
+  "languageTag": {
+    "message": "zh-TW"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "歡迎使用 SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan 工作區"
+  },
+  "local": {
+    "message": "本機"
+  },
+  "refreshAccount": {
+    "message": "重新整理目前的 YouTube 帳戶"
+  },
+  "openWorkspaceTab": {
+    "message": "在新分頁開啟工作區"
+  },
+  "workspace": {
+    "message": "工作區"
+  },
+  "brand": {
+    "message": "品牌帳戶"
+  },
+  "detectingAccount": {
+    "message": "正在偵測 YouTube 帳戶…"
+  },
+  "connectAccount": {
+    "message": "開啟 YouTube 以連結你的頻道"
+  },
+  "openYouTube": {
+    "message": "開啟 YouTube"
+  },
+  "pausedLimit": {
+    "message": "已暫停（達到上限）"
+  },
+  "navigation": {
+    "message": "主要區段"
+  },
+  "migrate": {
+    "message": "轉移"
+  },
+  "snapshots": {
+    "message": "快照"
+  },
+  "history": {
+    "message": "歷程記錄"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "tagline": {
+    "message": "轉移、匯出及管理 YouTube™ 頻道訂閱"
+  },
+  "privacyBadge": {
+    "message": "全程在本機處理 · 無追蹤 · 不需 API 金鑰"
+  },
+  "welcomeHeading": {
+    "message": "轉移或備份你訂閱的 YouTube 頻道"
+  },
+  "welcomeIntro": {
+    "message": "不論介面語言為何，都能儲存個人帳戶或品牌帳戶的訂閱清單，或匯入 Google Takeout 封存檔。直接在瀏覽器中比對清單、匯出 CSV、JSON 或 OPML 備份，或一次取消訂閱多個頻道。"
+  },
+  "quickStart": {
+    "message": "快速入門"
+  },
+  "step": {
+    "message": "步驟 $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "釘選 SubCaravan"
+  },
+  "pinHelp": {
+    "message": "按一下瀏覽器工具列的拼圖圖示，釘選 SubCaravan，就能隨時在 YouTube 旁開啟側邊面板。"
+  },
+  "captureTitle": {
+    "message": "擷取或匯入訂閱清單"
+  },
+  "captureHelp": {
+    "message": "使用來源帳戶登入 YouTube，按一下「$BUTTON$」，或拖曳 Google Takeout 的 .zip、.csv 或 .opml 檔案到匯入區。",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "切換帳戶、比對並執行"
+  },
+  "compareHelp": {
+    "message": "切換到目標 YouTube 帳戶，按一下「$BUTTON$」略過重複項目，然後開始在背景轉移。",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "轉移期間請保持至少一個 YouTube 分頁開啟。達到 YouTube 每日上限（約 $LIMIT$ 筆新訂閱）時，SubCaravan 會暫停並儲存佇列，等到可以繼續時再通知你。",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "開啟 YouTube 訂閱清單"
+  },
+  "openWorkspace": {
+    "message": "開啟完整工作區"
+  },
+  "disclaimer": {
+    "message": "免費開放原始碼工具 · 與 Google LLC 或 YouTube 無從屬關係。"
+  },
+  "feedback": {
+    "message": "回報問題或提出功能建議"
+  },
+  "capture": {
+    "message": "擷取"
+  },
+  "curate": {
+    "message": "挑選"
+  },
+  "run": {
+    "message": "執行"
+  },
+  "report": {
+    "message": "報告"
+  },
+  "captureHeading": {
+    "message": "從目前的 YouTube 分頁擷取"
+  },
+  "captureDescription": {
+    "message": "讀取已登入 YouTube 帳戶的所有訂閱項目，也支援品牌帳戶。適用於所有 YouTube 介面語言，不需 API 金鑰。"
+  },
+  "capturing": {
+    "message": "正在擷取訂閱清單…"
+  },
+  "captureProgress": {
+    "message": "正在擷取… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "擷取 $ACCOUNT$ 的訂閱清單",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "擷取目前帳戶的訂閱清單"
+  },
+  "importHeading": {
+    "message": "匯入 Google Takeout 或其他檔案"
+  },
+  "importDescription": {
+    "message": "支援所有語言的 Google Takeout 封存檔（.zip）以及 .csv、.json 和 .opml 檔案。"
+  },
+  "readingArchive": {
+    "message": "正在讀取封存檔…"
+  },
+  "dropFile": {
+    "message": "將 Takeout 的 .zip 或 .csv 檔案拖曳到這裡，或按一下來選取檔案"
+  },
+  "processedLocally": {
+    "message": "所有作業都在你的瀏覽器中完成"
+  },
+  "hidePaste": {
+    "message": "隱藏貼上欄位"
+  },
+  "showPaste": {
+    "message": "貼上帳號代碼或網址"
+  },
+  "savedSnapshots": {
+    "message": "已儲存的快照（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "例如 @mkbhd 或 https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "載入貼上的頻道"
+  },
+  "recentSnapshots": {
+    "message": "最近的本機快照"
+  },
+  "fallbackCapture": {
+    "message": "已透過網頁結構（DOM）擷取訂閱清單。"
+  },
+  "importSuccess": {
+    "message": "已從 $FILE$ 匯入 $CHANNELS$並儲存快照。",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "無法讀取檔案。請檢查格式後再試一次。"
+  },
+  "errPaste": {
+    "message": "找不到 @帳號代碼、頻道網址或以 UC 開頭的頻道 ID。"
+  },
+  "pastedList": {
+    "message": "貼上的清單（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "目標帳戶比對"
+  },
+  "activeAccount": {
+    "message": "目前的 YouTube 帳戶"
+  },
+  "compareResult": {
+    "message": "與 $ACCOUNT$ 比對 · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "新增（$ADDED$）· 已訂閱（$EXISTING$）",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "JSON 檔案必須包含 channels 陣列或 SubCaravan 快照。"
+  },
+  "errArchive": {
+    "message": "找不到訂閱清單的 CSV 檔案。請確認 Google Takeout 封存檔中包含 YouTube 訂閱項目。"
+  },
+  "errCsv": {
+    "message": "CSV 檔案中沒有有效的頻道資料列。"
+  },
+  "errJson": {
+    "message": "JSON 檔案中找不到頻道。"
+  },
+  "errOpml": {
+    "message": "OPML 檔案中找不到 YouTube RSS 訂閱來源。"
+  },
+  "errUnsupported": {
+    "message": "不支援這個檔案格式。請選擇 .zip、.csv、.json 或 .opml 檔案。"
+  },
+  "opmlTitle": {
+    "message": "SubCaravan 的 YouTube 訂閱清單"
+  },
+  "allCount": {
+    "message": "全部（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "已選取（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "新增（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "已訂閱（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "已選取 $SELECTED$ 個，共 $TOTAL$ 個",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "正在比對…"
+  },
+  "compareAccount": {
+    "message": "與目前帳戶比對"
+  },
+  "searchChannels": {
+    "message": "搜尋名稱、@帳號代碼或 ID…"
+  },
+  "selectAll": {
+    "message": "全選"
+  },
+  "selectNone": {
+    "message": "全部取消選取"
+  },
+  "noMatches": {
+    "message": "沒有符合搜尋或篩選條件的頻道。"
+  },
+  "subscribed": {
+    "message": "已訂閱"
+  },
+  "bellTitle": {
+    "message": "通知 · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "繼續（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "轉移設定"
+  },
+  "queued": {
+    "message": "已加入佇列 · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "$ACCOUNT$ 的佇列 · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "今天 · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "動作"
+  },
+  "subscribe": {
+    "message": "訂閱"
+  },
+  "unsubscribe": {
+    "message": "取消訂閱"
+  },
+  "bulkUnsubscribe": {
+    "message": "批次取消訂閱"
+  },
+  "pacing": {
+    "message": "調整速度以免超過要求頻率限制"
+  },
+  "safe": {
+    "message": "安全"
+  },
+  "balanced": {
+    "message": "平衡"
+  },
+  "custom": {
+    "message": "自訂"
+  },
+  "bellPreference": {
+    "message": "通知偏好設定"
+  },
+  "bellDefault": {
+    "message": "保留 YouTube 預設值"
+  },
+  "bellSource": {
+    "message": "沿用來源快照的設定"
+  },
+  "bellAll": {
+    "message": "所有通知"
+  },
+  "bellPersonalized": {
+    "message": "個人化通知"
+  },
+  "bellNone": {
+    "message": "不接收通知"
+  },
+  "limitWarning": {
+    "message": "YouTube 每天允許快速訂閱約 $LIMIT$ 個頻道。如果 YouTube 暫停處理，SubCaravan 會儲存剩餘項目，並在可以繼續時通知你。",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "開始訂閱（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "取消訂閱（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "確定要取消訂閱這 $CHANNELS$嗎？",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "取消任何訂閱前，SubCaravan 會自動儲存備份，方便你日後還原。"
+  },
+  "subscribing": {
+    "message": "正在背景訂閱"
+  },
+  "unsubscribing": {
+    "message": "正在背景取消訂閱"
+  },
+  "working": {
+    "message": "處理中…"
+  },
+  "transferProgress": {
+    "message": "轉移進度"
+  },
+  "succeeded": {
+    "message": "成功"
+  },
+  "remaining": {
+    "message": "剩餘"
+  },
+  "failed": {
+    "message": "失敗"
+  },
+  "rateLimitHeading": {
+    "message": "已達 YouTube 上限，佇列已暫停。"
+  },
+  "cooldown": {
+    "message": "建議等候時間 · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "暫停"
+  },
+  "resume": {
+    "message": "繼續處理"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "backgroundHint": {
+    "message": "你可以切換分頁或繼續瀏覽，轉移作業會在背景執行。"
+  },
+  "stopped": {
+    "message": "轉移已停止"
+  },
+  "complete": {
+    "message": "轉移完成"
+  },
+  "resultSummary": {
+    "message": "成功（$SUCCEEDED$）· 已略過（$SKIPPED$）· 失敗（$FAILED$）",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "匯出 CSV"
+  },
+  "failedCount": {
+    "message": "失敗（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "成功（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "已略過（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "已略過"
+  },
+  "newTransfer": {
+    "message": "新增轉移作業"
+  },
+  "retryFailed": {
+    "message": "重試失敗的項目（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "尚無轉移記錄"
+  },
+  "historyHelp": {
+    "message": "在這裡查看過去的轉移記錄，並重試處理失敗的頻道。"
+  },
+  "statusRunning": {
+    "message": "執行中"
+  },
+  "statusPaused": {
+    "message": "已暫停"
+  },
+  "statusLimited": {
+    "message": "已達上限"
+  },
+  "statusCompleted": {
+    "message": "已完成"
+  },
+  "statusCancelled": {
+    "message": "已取消"
+  },
+  "exportReport": {
+    "message": "匯出報告"
+  },
+  "rate": {
+    "message": "為 SubCaravan 評分"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan 幫你省下時間了嗎？你的評分能讓更多人發現這項工具。"
+  },
+  "dismissRating": {
+    "message": "關閉評分提示"
+  },
+  "searchSnapshots": {
+    "message": "搜尋已儲存的快照…"
+  },
+  "noSnapshots": {
+    "message": "尚未儲存任何快照"
+  },
+  "snapshotsHelp": {
+    "message": "在「$TAB$」中擷取目前 YouTube 帳戶的訂閱清單或匯入 Takeout 檔案，即可建立本機備份。",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "刪除 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "載入"
+  },
+  "deleteSnapshotTitle": {
+    "message": "要刪除快照嗎？"
+  },
+  "deleteSnapshotBody": {
+    "message": "系統會從這個瀏覽器的本機儲存空間永久刪除「$NAME$」。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "刪除快照"
+  },
+  "sourceCapture": {
+    "message": "從 YouTube 擷取"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "手動匯入"
+  },
+  "sourceBackup": {
+    "message": "取消訂閱前的備份"
+  },
+  "backupName": {
+    "message": "取消訂閱前的備份（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "快照 · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "外觀"
+  },
+  "systemTheme": {
+    "message": "依系統設定（$THEME$）",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "淺色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "defaults": {
+    "message": "轉移預設值"
+  },
+  "defaultPacing": {
+    "message": "預設速度"
+  },
+  "safeOption": {
+    "message": "安全（$RANGE$，每批之間暫停）",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "平衡（$RANGE$）",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "自訂延遲範圍"
+  },
+  "minDelay": {
+    "message": "最短延遲（毫秒）"
+  },
+  "maxDelay": {
+    "message": "最長延遲（毫秒）"
+  },
+  "defaultBell": {
+    "message": "預設通知設定"
+  },
+  "desktopNotifications": {
+    "message": "轉移完成或暫停時顯示桌面通知"
+  },
+  "preferDom": {
+    "message": "優先使用以 DOM 為基礎的備用方式"
+  },
+  "privacyData": {
+    "message": "隱私權與資料"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan 在瀏覽器本機執行，不會收集你的頻道清單、登入憑證或使用統計資料。"
+  },
+  "clearData": {
+    "message": "清除本機快照和歷程記錄"
+  },
+  "clearTitle": {
+    "message": "要清除所有本機資料嗎？"
+  },
+  "clearBody": {
+    "message": "這個瀏覽器設定檔中儲存的所有快照、佇列項目和轉移歷程記錄都會永久刪除。"
+  },
+  "clearConfirm": {
+    "message": "全部清除"
+  },
+  "readyTitle": {
+    "message": "SubCaravan 可以繼續執行了"
+  },
+  "readyBody": {
+    "message": "等候時間已結束。請開啟 SubCaravan 繼續訂閱 YouTube 頻道。"
+  },
+  "completeTitle": {
+    "message": "SubCaravan 已完成轉移"
+  },
+  "pausedTitle": {
+    "message": "已達 YouTube 上限，SubCaravan 已暫停"
+  },
+  "pausedBody": {
+    "message": "進度已儲存。可以繼續時，SubCaravan 會提醒你。"
+  },
+  "subscribedTo": {
+    "message": "已訂閱 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "已取消訂閱 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "使用者已暫停"
+  },
+  "resuming": {
+    "message": "正在繼續處理佇列…"
+  },
+  "cancelledByUser": {
+    "message": "使用者已取消"
+  },
+  "retrying": {
+    "message": "正在重試失敗的頻道…"
+  },
+  "errWorker": {
+    "message": "背景服務沒有回應。請重新開啟 SubCaravan 再試一次。"
+  },
+  "errBackground": {
+    "message": "背景服務發生錯誤。請再試一次。"
+  },
+  "errConnect": {
+    "message": "無法連線至 YouTube 分頁。請重新整理 YouTube 後再試一次。"
+  },
+  "errNoTab": {
+    "message": "請開啟 YouTube 以偵測目前的頻道。"
+  },
+  "errTarget": {
+    "message": "請開啟 YouTube 並登入目標帳戶。"
+  },
+  "errNoRetry": {
+    "message": "沒有可重試的失敗項目。"
+  },
+  "errLimit": {
+    "message": "已達 YouTube 要求頻率上限。佇列已儲存。"
+  },
+  "errOperation": {
+    "message": "作業失敗。"
+  },
+  "errLoading": {
+    "message": "請開啟 YouTube 並等候網頁載入完成。"
+  },
+  "errSignIn": {
+    "message": "請先登入 YouTube。"
+  },
+  "errInvalidHandle": {
+    "message": "帳號代碼「$HANDLE$」無效。",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "找不到 $HANDLE$ 的頻道 ID。",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "無法連上 YouTube。請檢查網路連線後再試一次。"
+  },
+  "errTimeout": {
+    "message": "YouTube 未在時限內回應。請重新整理 YouTube 分頁後再試一次。"
+  },
+  "errAuth": {
+    "message": "YouTube 工作階段已逾期，或你已登出。請重新整理 YouTube 並確認目前的帳戶。"
+  },
+  "errDaily": {
+    "message": "已達 YouTube 每日訂閱上限。佇列已儲存，稍後可繼續執行。"
+  },
+  "errTotal": {
+    "message": "這個 YouTube 帳戶已達訂閱總數上限。"
+  },
+  "errNotFound": {
+    "message": "找不到這個頻道，或 YouTube 已將其關閉。"
+  },
+  "errServer": {
+    "message": "YouTube 伺服器暫時發生錯誤（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube 拒絕了要求（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "YouTube 傳回非預期的回應（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "請開啟 youtube.com/feed/channels 以讀取網頁上的訂閱清單。"
+  },
+  "errDomEmpty": {
+    "message": "在訂閱頁面上找不到頻道。"
+  },
+  "errDomCapture": {
+    "message": "無法讀取網頁上的訂閱清單。"
+  },
+  "errDomTarget": {
+    "message": "請先在 YouTube 開啟目標頻道。"
+  },
+  "errDomSubscribe": {
+    "message": "找不到「訂閱」按鈕。"
+  },
+  "errDomSubscribed": {
+    "message": "找不到「已訂閱」按鈕。"
+  },
+  "errDomUnsubscribe": {
+    "message": "找不到「取消訂閱」選項。"
+  },
+  "errDomConfirm": {
+    "message": "找不到確認取消訂閱的按鈕。"
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ 個頻道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

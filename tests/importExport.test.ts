@@ -10,6 +10,7 @@ import {
   parseJsonChannels,
   parseOpmlChannels,
   parseTakeoutZipBytes,
+  snapshotSlug,
 } from '../src/lib/importExport';
 import type { ChannelRecord, Snapshot, TransferJob } from '../src/lib/types';
 
@@ -29,6 +30,15 @@ const SAMPLE_CHANNELS: ChannelRecord[] = [
 ];
 
 describe('importExport', () => {
+  it('keeps Unicode snapshot filenames and trims separators even at the length limit', () => {
+    expect(snapshotSlug('Backup before unsubscribing (1)')).toBe('backup-before-unsubscribing-1');
+    expect(snapshotSlug('!! العربية  हिन्दी / 日本語 !!')).toBe('العربية-हिन्दी-日本語');
+    expect(snapshotSlug('...?!')).toBe('snapshot');
+    expect(snapshotSlug('')).toBe('snapshot');
+    expect(snapshotSlug(`${'a'.repeat(31)} b`)).toBe('a'.repeat(31));
+    expect(snapshotSlug('𠀀'.repeat(33))).toBe('𠀀'.repeat(32));
+  });
+
   it('parses RFC-4180 CSV with BOM, quotes, and embedded commas', () => {
     const csv = `\uFEFFChannel Id,Channel Url,Channel Title\r\nUCBJycsmduvYEL83R_U4JriQ,http://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ,Marques Brownlee\r\nUCXuqSBlHAE6Xw-yeJA0Tunw,http://www.youtube.com/channel/UCXuqSBlHAE6Xw-yeJA0Tunw,"Linus, Tech & ""Tips"""\r\n`;
     const parsed = parseCsvChannels(csv);

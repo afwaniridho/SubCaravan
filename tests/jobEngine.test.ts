@@ -1,12 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import {
-  ALARM_COOLDOWN,
-  ALARM_WATCHDOG,
-  getJobCounts,
-  processNextJobItem,
-  retryFailedItems,
-  startJob,
-} from '../src/lib/jobEngine';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import spanish from '../public/_locales/es/messages.json';
 import { getActiveJob, getSnapshots, type StorageBackend } from '../src/lib/storage';
 import type { ChannelRecord } from '../src/lib/types';
 
@@ -40,7 +33,58 @@ const CHANNELS: ChannelRecord[] = [
 ];
 
 describe('jobEngine', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    // Import the engine afresh so its cached Intl formatters follow each test's Chrome stub.
+    vi.resetModules();
+  });
+
+  it('localizes worker-created backups, progress and completion notifications', async () => {
+    const storage = createMemoryStorage();
+    const onNotify = vi.fn();
+    vi.stubGlobal('chrome', {
+      i18n: {
+        getMessage(key: keyof typeof spanish, args: string[] = []) {
+          const entry = spanish[key];
+          if (!('placeholders' in entry)) return entry.message;
+          const placeholders: Record<string, { content: string }> = entry.placeholders;
+          return entry.message.replace(
+            /\$(\w+)\$/g,
+            (_, name: string) =>
+              args[Number(placeholders[name.toLowerCase()]!.content.slice(1)) - 1] ?? '',
+          );
+        },
+      },
+    });
+    const { startJob, processNextJobItem } = await import('../src/lib/jobEngine');
+    const job = await startJob(
+      {
+        action: 'unsubscribe',
+        channels: CHANNELS.slice(0, 1),
+        bellSync: 'keep-default',
+        pacing: {
+          preset: 'safe',
+          minDelayMs: 500,
+          maxDelayMs: 500,
+          batchPauseEvery: 0,
+          batchPauseMs: 0,
+        },
+      },
+      { storage },
+    );
+    expect(job.lastMessage).toBe('En cola · 1 canal');
+    expect((await getSnapshots(storage))[0]?.name).toBe('Copia previa a la cancelación (1)');
+    await processNextJobItem({ storage, executeItem: async () => ({ ok: true }), onNotify });
+    expect(onNotify).toHaveBeenCalledWith(
+      spanish.completeTitle.message,
+      'Correctas (1) · Omitidas (0) · Fallidas (0)',
+    );
+  });
+
   it('updates items by exact index so an earlier failure is never overwritten by a later success', async () => {
+    const { startJob, processNextJobItem, getJobCounts, retryFailedItems } = await import(
+      '../src/lib/jobEngine'
+    );
     const storage = createMemoryStorage();
     await startJob(
       {
@@ -84,6 +128,9 @@ describe('jobEngine', () => {
   });
 
   it('auto-pauses on DAILY_CAP, schedules cooldown alarm, and preserves remaining items', async () => {
+    const { startJob, processNextJobItem, ALARM_COOLDOWN, ALARM_WATCHDOG } = await import(
+      '../src/lib/jobEngine'
+    );
     const storage = createMemoryStorage();
     const onScheduleAlarm = vi.fn();
     const onClearAlarm = vi.fn();
@@ -122,6 +169,7 @@ describe('jobEngine', () => {
 
     expect(paused.shouldContinue).toBe(false);
     expect(paused.job?.status).toBe('rate_limited');
+    expect(paused.job?.resumeAfter).toBe(1000000 + 24 * 60 * 60 * 1000);
     expect(paused.job?.items[0]?.status).toBe('success');
     expect(paused.job?.items[1]?.status).toBe('rate_limited');
     expect(paused.job?.items[2]?.status).toBe('pending');
@@ -131,6 +179,7 @@ describe('jobEngine', () => {
   });
 
   it('automatically saves a pre-unsubscribe backup snapshot before unsubscribing', async () => {
+    const { startJob } = await import('../src/lib/jobEngine');
     const storage = createMemoryStorage();
     const job = await startJob(
       {

@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - YouTube™ की सदस्यताएँ ट्रांसफ़र, एक्सपोर्ट और मैनेज करें"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "YouTube की सदस्यताएँ दूसरे खाते में ले जाएँ, बैकअप लें या कई चैनल एक साथ छोड़ें। Takeout और OPML से स्थानीय तौर पर इंपोर्ट करें।"
+  },
+  "actionTitle": {
+    "message": "SubCaravan खोलें"
+  },
+  "languageTag": {
+    "message": "hi"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "SubCaravan में आपका स्वागत है"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan का वर्कस्पेस"
+  },
+  "local": {
+    "message": "लोकल"
+  },
+  "refreshAccount": {
+    "message": "चालू YouTube खाता रीफ़्रेश करें"
+  },
+  "openWorkspaceTab": {
+    "message": "वर्कस्पेस नए टैब में खोलें"
+  },
+  "workspace": {
+    "message": "वर्कस्पेस"
+  },
+  "brand": {
+    "message": "ब्रैंड"
+  },
+  "detectingAccount": {
+    "message": "YouTube खाता खोजा जा रहा है…"
+  },
+  "connectAccount": {
+    "message": "अपना चैनल जोड़ने के लिए YouTube खोलें"
+  },
+  "openYouTube": {
+    "message": "YouTube खोलें"
+  },
+  "pausedLimit": {
+    "message": "सीमा पर रुका"
+  },
+  "navigation": {
+    "message": "मुख्य सेक्शन"
+  },
+  "migrate": {
+    "message": "ट्रांसफ़र"
+  },
+  "snapshots": {
+    "message": "बैकअप"
+  },
+  "history": {
+    "message": "इतिहास"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "back": {
+    "message": "पीछे"
+  },
+  "tagline": {
+    "message": "YouTube™ की सदस्यताएँ ट्रांसफ़र, एक्सपोर्ट और मैनेज करें"
+  },
+  "privacyBadge": {
+    "message": "पूरी तरह लोकल · कोई ट्रैकिंग नहीं · API कुंजी की ज़रूरत नहीं"
+  },
+  "welcomeHeading": {
+    "message": "YouTube की सदस्यताएँ ट्रांसफ़र करें या बैकअप लें"
+  },
+  "welcomeIntro": {
+    "message": "किसी भी भाषा में निजी या ब्रैंड खाते की सदस्यताएँ सेव करें या Google Takeout का आर्काइव इंपोर्ट करें। सूचियों की तुलना करें, CSV, JSON या OPML में बैकअप एक्सपोर्ट करें या एक साथ कई चैनल की सदस्यता छोड़ें। सब कुछ अपने ब्राउज़र में करें।"
+  },
+  "quickStart": {
+    "message": "शुरू करने का आसान तरीका"
+  },
+  "step": {
+    "message": "चरण $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "SubCaravan को पिन करें"
+  },
+  "pinHelp": {
+    "message": "ब्राउज़र के टूलबार में पहेली के टुकड़े वाले आइकॉन पर क्लिक करें और SubCaravan को पिन करें। अब आप कभी भी YouTube के साथ साइड पैनल खोल सकते हैं।"
+  },
+  "captureTitle": {
+    "message": "सदस्यताएँ पाएँ या इंपोर्ट करें"
+  },
+  "captureHelp": {
+    "message": "जिस खाते से सदस्यताएँ लेनी हैं उससे YouTube में साइन इन करें और “$BUTTON$” पर क्लिक करें। आप Google Takeout की .zip, .csv या .opml फ़ाइल भी यहाँ छोड़ सकते हैं।",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "खाता बदलें, तुलना करें और शुरू करें"
+  },
+  "compareHelp": {
+    "message": "जिस खाते में सदस्यताएँ जोड़नी हैं उस पर जाएँ और डुप्लिकेट छोड़ने के लिए “$BUTTON$” पर क्लिक करें। फिर बैकग्राउंड में ट्रांसफ़र शुरू करें।",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "ट्रांसफ़र के दौरान YouTube का एक टैब खुला रखें। YouTube की रोज़ की सीमा (करीब $LIMIT$ नई सदस्यताएँ) पूरी होने पर SubCaravan रुक जाता है, कतार सेव करता है और दोबारा शुरू करने का समय आने पर आपको बताता है।",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "YouTube की सदस्यताएँ खोलें"
+  },
+  "openWorkspace": {
+    "message": "पूरा वर्कस्पेस खोलें"
+  },
+  "disclaimer": {
+    "message": "मुफ़्त और ओपन सोर्स · Google LLC या YouTube से संबद्ध नहीं है।"
+  },
+  "feedback": {
+    "message": "गड़बड़ी की रिपोर्ट करें या कोई सुविधा सुझाएँ"
+  },
+  "capture": {
+    "message": "पाएँ"
+  },
+  "curate": {
+    "message": "चुनें"
+  },
+  "run": {
+    "message": "चलाएँ"
+  },
+  "report": {
+    "message": "रिपोर्ट"
+  },
+  "captureHeading": {
+    "message": "YouTube के चालू टैब से सदस्यताएँ पाएँ"
+  },
+  "captureDescription": {
+    "message": "साइन इन किए हुए YouTube खाते की सभी सदस्यताएँ पाएँ। यह ब्रैंड खातों और YouTube की सभी भाषाओं के साथ बिना API कुंजी के काम करता है।"
+  },
+  "capturing": {
+    "message": "सदस्यताएँ ली जा रही हैं…"
+  },
+  "captureProgress": {
+    "message": "सदस्यताएँ ली जा रही हैं… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "$ACCOUNT$ से सदस्यताएँ पाएँ",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "चालू खाते से सदस्यताएँ पाएँ"
+  },
+  "importHeading": {
+    "message": "Google Takeout या फ़ाइल से इंपोर्ट करें"
+  },
+  "importDescription": {
+    "message": "किसी भी भाषा के Google Takeout आर्काइव (.zip) के साथ .csv, .json और .opml फ़ाइलें इस्तेमाल कर सकते हैं।"
+  },
+  "readingArchive": {
+    "message": "आर्काइव पढ़ा जा रहा है…"
+  },
+  "dropFile": {
+    "message": "Takeout की .zip या .csv फ़ाइल यहाँ छोड़ें या फ़ाइल चुनने के लिए क्लिक करें"
+  },
+  "processedLocally": {
+    "message": "सारा काम आपके ब्राउज़र में ही होता है"
+  },
+  "hidePaste": {
+    "message": "पेस्ट बॉक्स छिपाएँ"
+  },
+  "showPaste": {
+    "message": "हैंडल या यूआरएल पेस्ट करें"
+  },
+  "savedSnapshots": {
+    "message": "सेव किए गए बैकअप ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "जैसे, @mkbhd या https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "पेस्ट किए गए चैनल लोड करें"
+  },
+  "recentSnapshots": {
+    "message": "हाल के लोकल बैकअप"
+  },
+  "fallbackCapture": {
+    "message": "पेज की संरचना (DOM) से सदस्यताएँ ली गईं।"
+  },
+  "importSuccess": {
+    "message": "$FILE$ से $CHANNELS$ इंपोर्ट किए और बैकअप सेव किया।",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "फ़ाइल पढ़ी नहीं जा सकी। फ़ॉर्मैट जाँचें और फिर कोशिश करें।"
+  },
+  "errPaste": {
+    "message": "कोई @हैंडल, चैनल यूआरएल या UC से शुरू होने वाला चैनल आईडी नहीं मिला।"
+  },
+  "pastedList": {
+    "message": "पेस्ट की गई सूची ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "दूसरे खाते से तुलना"
+  },
+  "activeAccount": {
+    "message": "चालू YouTube खाता"
+  },
+  "compareResult": {
+    "message": "$ACCOUNT$ से तुलना · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "नए ($ADDED$) · पहले से सदस्यता ली हुई है ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "JSON फ़ाइल में “channels” ऐरे या SubCaravan का बैकअप होना चाहिए।"
+  },
+  "errArchive": {
+    "message": "सदस्यताओं की CSV फ़ाइल नहीं मिली। जाँचें कि Google Takeout आर्काइव में YouTube की सदस्यताएँ शामिल हैं।"
+  },
+  "errCsv": {
+    "message": "CSV फ़ाइल में चैनल की कोई मान्य पंक्ति नहीं मिली।"
+  },
+  "errJson": {
+    "message": "JSON फ़ाइल में कोई चैनल नहीं मिला।"
+  },
+  "errOpml": {
+    "message": "OPML फ़ाइल में YouTube की कोई RSS फ़ीड नहीं मिली।"
+  },
+  "errUnsupported": {
+    "message": "यह फ़ॉर्मैट काम नहीं करता। .zip, .csv, .json या .opml फ़ाइल चुनें।"
+  },
+  "opmlTitle": {
+    "message": "SubCaravan की YouTube सदस्यताएँ"
+  },
+  "allCount": {
+    "message": "सभी ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "चुने गए ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "नए ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "सदस्यता ली हुई ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "$TOTAL$ में से $SELECTED$ चुने गए",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "तुलना हो रही है…"
+  },
+  "compareAccount": {
+    "message": "चालू खाते से तुलना करें"
+  },
+  "searchChannels": {
+    "message": "नाम, @हैंडल या आईडी खोजें…"
+  },
+  "selectAll": {
+    "message": "सभी"
+  },
+  "selectNone": {
+    "message": "कोई नहीं"
+  },
+  "noMatches": {
+    "message": "खोज या फ़िल्टर से मेल खाने वाला कोई चैनल नहीं मिला।"
+  },
+  "subscribed": {
+    "message": "सदस्यता ली है"
+  },
+  "bellTitle": {
+    "message": "सूचनाएँ · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "आगे बढ़ें ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "ट्रांसफ़र सेटिंग"
+  },
+  "queued": {
+    "message": "कतार में · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "$ACCOUNT$ की कतार में · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "आज · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "कार्रवाई"
+  },
+  "subscribe": {
+    "message": "सदस्यता लें"
+  },
+  "unsubscribe": {
+    "message": "सदस्यता छोड़ें"
+  },
+  "bulkUnsubscribe": {
+    "message": "एक साथ कई सदस्यताएँ छोड़ें"
+  },
+  "pacing": {
+    "message": "अनुरोध की सीमा से बचने के लिए गति"
+  },
+  "safe": {
+    "message": "सुरक्षित"
+  },
+  "balanced": {
+    "message": "संतुलित"
+  },
+  "custom": {
+    "message": "कस्टम"
+  },
+  "bellPreference": {
+    "message": "सूचना की प्राथमिकताएँ"
+  },
+  "bellDefault": {
+    "message": "YouTube की डिफ़ॉल्ट सेटिंग रखें"
+  },
+  "bellSource": {
+    "message": "मूल बैकअप की सेटिंग अपनाएँ"
+  },
+  "bellAll": {
+    "message": "सभी सूचनाएँ"
+  },
+  "bellPersonalized": {
+    "message": "मनमुताबिक"
+  },
+  "bellNone": {
+    "message": "कोई नहीं"
+  },
+  "limitWarning": {
+    "message": "YouTube रोज़ करीब $LIMIT$ सदस्यताएँ तेज़ी से लेने देता है। अगर YouTube कतार रोकता है, तो SubCaravan बाकी आइटम सेव कर लेता है और फिर से शुरू करने का समय आने पर आपको बताता है।",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "सदस्यता लेना शुरू करें ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "सदस्यता छोड़ें ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "क्या आप $CHANNELS$ की सदस्यता छोड़ना चाहते हैं?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "सदस्यता छोड़ने से पहले SubCaravan अपने-आप बैकअप सेव करेगा ताकि बाद में आप सदस्यताएँ वापस पा सकें।"
+  },
+  "subscribing": {
+    "message": "बैकग्राउंड में सदस्यता ली जा रही है"
+  },
+  "unsubscribing": {
+    "message": "बैकग्राउंड में सदस्यता छोड़ी जा रही है"
+  },
+  "working": {
+    "message": "काम जारी है…"
+  },
+  "transferProgress": {
+    "message": "ट्रांसफ़र की प्रगति"
+  },
+  "succeeded": {
+    "message": "सफल"
+  },
+  "remaining": {
+    "message": "बाकी"
+  },
+  "failed": {
+    "message": "असफल"
+  },
+  "rateLimitHeading": {
+    "message": "YouTube की सीमा पूरी हो गई। कतार रोक दी गई है।"
+  },
+  "cooldown": {
+    "message": "सुझाया गया इंतज़ार · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "रोकें"
+  },
+  "resume": {
+    "message": "कतार फिर चलाएँ"
+  },
+  "stop": {
+    "message": "बंद करें"
+  },
+  "backgroundHint": {
+    "message": "आप टैब बदल सकते हैं या ब्राउज़ करते रह सकते हैं। ट्रांसफ़र बैकग्राउंड में चलता रहेगा।"
+  },
+  "stopped": {
+    "message": "ट्रांसफ़र रोका गया"
+  },
+  "complete": {
+    "message": "ट्रांसफ़र पूरा हुआ"
+  },
+  "resultSummary": {
+    "message": "सफल ($SUCCEEDED$) · छोड़े गए ($SKIPPED$) · असफल ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "CSV एक्सपोर्ट करें"
+  },
+  "failedCount": {
+    "message": "असफल ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "सफल ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "छोड़े गए ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "छोड़ा गया"
+  },
+  "newTransfer": {
+    "message": "नया ट्रांसफ़र"
+  },
+  "retryFailed": {
+    "message": "असफल पर फिर कोशिश करें ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "अभी कोई ट्रांसफ़र नहीं हुआ"
+  },
+  "historyHelp": {
+    "message": "यहाँ पुराने ट्रांसफ़र देखें और असफल चैनल के लिए फिर से कोशिश करें।"
+  },
+  "statusRunning": {
+    "message": "जारी है"
+  },
+  "statusPaused": {
+    "message": "रुका हुआ"
+  },
+  "statusLimited": {
+    "message": "सीमा पूरी हुई"
+  },
+  "statusCompleted": {
+    "message": "पूरा हुआ"
+  },
+  "statusCancelled": {
+    "message": "रद्द हुआ"
+  },
+  "exportReport": {
+    "message": "रिपोर्ट एक्सपोर्ट करें"
+  },
+  "rate": {
+    "message": "SubCaravan को रेटिंग दें"
+  },
+  "ratingHelp": {
+    "message": "क्या SubCaravan ने आपका समय बचाया? आपकी रेटिंग से दूसरों को इसे खोजने में मदद मिलती है।"
+  },
+  "dismissRating": {
+    "message": "रेटिंग का अनुरोध बंद करें"
+  },
+  "searchSnapshots": {
+    "message": "सेव किए गए बैकअप खोजें…"
+  },
+  "noSnapshots": {
+    "message": "अभी कोई बैकअप सेव नहीं है"
+  },
+  "snapshotsHelp": {
+    "message": "लोकल बैकअप बनाने के लिए “$TAB$” में चालू YouTube खाते से सदस्यताएँ पाएँ या Takeout फ़ाइल इंपोर्ट करें।",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "$NAME$ मिटाएँ",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "लोड करें"
+  },
+  "deleteSnapshotTitle": {
+    "message": "बैकअप मिटाएँ?"
+  },
+  "deleteSnapshotBody": {
+    "message": "“$NAME$” को इस ब्राउज़र की लोकल स्टोरेज से हमेशा के लिए मिटा दिया जाएगा।",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "बैकअप मिटाएँ"
+  },
+  "sourceCapture": {
+    "message": "YouTube से प्राप्त"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "मैन्युअल इंपोर्ट"
+  },
+  "sourceBackup": {
+    "message": "सदस्यता छोड़ने से पहले का बैकअप"
+  },
+  "backupName": {
+    "message": "सदस्यता छोड़ने से पहले का बैकअप ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "बैकअप · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "दिखावट"
+  },
+  "systemTheme": {
+    "message": "सिस्टम ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "लाइट"
+  },
+  "dark": {
+    "message": "डार्क"
+  },
+  "defaults": {
+    "message": "ट्रांसफ़र की डिफ़ॉल्ट सेटिंग"
+  },
+  "defaultPacing": {
+    "message": "डिफ़ॉल्ट गति"
+  },
+  "safeOption": {
+    "message": "सुरक्षित ($RANGE$, बैच के बीच विराम)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "संतुलित ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "इंतज़ार की अवधि खुद तय करें"
+  },
+  "minDelay": {
+    "message": "कम से कम इंतज़ार (मि॰से॰)"
+  },
+  "maxDelay": {
+    "message": "ज़्यादा से ज़्यादा इंतज़ार (मि॰से॰)"
+  },
+  "defaultBell": {
+    "message": "सूचनाओं की डिफ़ॉल्ट सेटिंग"
+  },
+  "desktopNotifications": {
+    "message": "ट्रांसफ़र पूरा होने या रुकने पर डेस्कटॉप सूचना दें"
+  },
+  "preferDom": {
+    "message": "DOM वाले वैकल्पिक तरीके को प्राथमिकता दें"
+  },
+  "privacyData": {
+    "message": "निजता और डेटा"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan आपके ब्राउज़र में ही चलता है। यह चैनल की सूचियाँ, साइन इन की जानकारी या इस्तेमाल के आँकड़े इकट्ठा नहीं करता।"
+  },
+  "clearData": {
+    "message": "लोकल बैकअप और इतिहास मिटाएँ"
+  },
+  "clearTitle": {
+    "message": "सारा लोकल डेटा मिटाएँ?"
+  },
+  "clearBody": {
+    "message": "इस ब्राउज़र प्रोफ़ाइल से सभी सेव किए गए बैकअप, कतार के आइटम और ट्रांसफ़र का इतिहास हमेशा के लिए मिट जाएँगे।"
+  },
+  "clearConfirm": {
+    "message": "सब मिटाएँ"
+  },
+  "readyTitle": {
+    "message": "SubCaravan फिर से शुरू करने के लिए तैयार है"
+  },
+  "readyBody": {
+    "message": "इंतज़ार खत्म हुआ। YouTube की बाकी सदस्यताएँ लेने के लिए SubCaravan खोलें।"
+  },
+  "completeTitle": {
+    "message": "SubCaravan का ट्रांसफ़र पूरा हुआ"
+  },
+  "pausedTitle": {
+    "message": "YouTube की सीमा के कारण SubCaravan रुका"
+  },
+  "pausedBody": {
+    "message": "आपकी प्रगति सेव है। फिर से शुरू करने का समय आने पर SubCaravan आपको याद दिलाएगा।"
+  },
+  "subscribedTo": {
+    "message": "$CHANNEL$ की सदस्यता ली गई",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "$CHANNEL$ की सदस्यता छोड़ी गई",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "उपयोगकर्ता ने रोका"
+  },
+  "resuming": {
+    "message": "कतार फिर से शुरू हो रही है…"
+  },
+  "cancelledByUser": {
+    "message": "उपयोगकर्ता ने रद्द किया"
+  },
+  "retrying": {
+    "message": "असफल चैनल के लिए दोबारा कोशिश हो रही है…"
+  },
+  "errWorker": {
+    "message": "बैकग्राउंड सेवा ने जवाब नहीं दिया। SubCaravan फिर से खोलकर दोबारा कोशिश करें।"
+  },
+  "errBackground": {
+    "message": "बैकग्राउंड सेवा में गड़बड़ी हुई। फिर कोशिश करें।"
+  },
+  "errConnect": {
+    "message": "YouTube टैब से कनेक्ट नहीं हो सका। YouTube रीफ़्रेश करके फिर कोशिश करें।"
+  },
+  "errNoTab": {
+    "message": "चालू चैनल का पता लगाने के लिए YouTube खोलें।"
+  },
+  "errTarget": {
+    "message": "YouTube खोलें और जिस खाते में सदस्यताएँ जोड़नी हैं उसमें साइन इन करें।"
+  },
+  "errNoRetry": {
+    "message": "फिर से कोशिश करने के लिए कोई असफल चैनल नहीं है।"
+  },
+  "errLimit": {
+    "message": "YouTube के अनुरोधों की सीमा पूरी हुई। आपकी कतार सेव है।"
+  },
+  "errOperation": {
+    "message": "कार्रवाई पूरी नहीं हो सकी।"
+  },
+  "errLoading": {
+    "message": "YouTube खोलें और उसके पूरी तरह लोड होने का इंतज़ार करें।"
+  },
+  "errSignIn": {
+    "message": "पहले YouTube में साइन इन करें।"
+  },
+  "errInvalidHandle": {
+    "message": "“$HANDLE$” मान्य हैंडल नहीं है।",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "$HANDLE$ के लिए चैनल आईडी नहीं मिला।",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "YouTube से कनेक्ट नहीं हो सका। कनेक्शन जाँचें और फिर कोशिश करें।"
+  },
+  "errTimeout": {
+    "message": "YouTube ने समय पर जवाब नहीं दिया। YouTube टैब रीफ़्रेश करके फिर कोशिश करें।"
+  },
+  "errAuth": {
+    "message": "YouTube का सेशन खत्म हो गया है या आपने साइन आउट किया है। YouTube रीफ़्रेश करके चालू खाता जाँचें।"
+  },
+  "errDaily": {
+    "message": "YouTube की रोज़ की सदस्यता सीमा पूरी हो गई है। कतार बाद के लिए सेव है।"
+  },
+  "errTotal": {
+    "message": "इस YouTube खाते की सदस्यताओं की अधिकतम संख्या पूरी हो गई है।"
+  },
+  "errNotFound": {
+    "message": "चैनल नहीं मिला या YouTube ने उसे बंद कर दिया है।"
+  },
+  "errServer": {
+    "message": "YouTube सर्वर में अस्थायी गड़बड़ी ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube ने अनुरोध अस्वीकार कर दिया ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "YouTube से अनपेक्षित जवाब मिला ($STATUS$)।",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "पेज से सदस्यताएँ पढ़ने के लिए youtube.com/feed/channels खोलें।"
+  },
+  "errDomEmpty": {
+    "message": "सदस्यताओं वाले पेज पर कोई चैनल नहीं मिला।"
+  },
+  "errDomCapture": {
+    "message": "पेज से सदस्यताएँ पढ़ी नहीं जा सकीं।"
+  },
+  "errDomTarget": {
+    "message": "पहले YouTube पर वह चैनल खोलें।"
+  },
+  "errDomSubscribe": {
+    "message": "सदस्यता लेने का बटन नहीं मिला।"
+  },
+  "errDomSubscribed": {
+    "message": "सदस्यता ली गई है वाला बटन नहीं मिला।"
+  },
+  "errDomUnsubscribe": {
+    "message": "सदस्यता छोड़ने का विकल्प नहीं मिला।"
+  },
+  "errDomConfirm": {
+    "message": "सदस्यता छोड़ने की पुष्टि का बटन नहीं मिला।"
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ चैनल",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

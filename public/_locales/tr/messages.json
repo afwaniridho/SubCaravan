@@ -10,5 +10,978 @@
   },
   "actionTitle": {
     "message": "SubCaravan'ı Aç"
+  },
+  "languageTag": {
+    "message": "tr"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "SubCaravan’a hoş geldiniz"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan çalışma alanı"
+  },
+  "local": {
+    "message": "Yerel"
+  },
+  "refreshAccount": {
+    "message": "Etkin YouTube hesabını yenile"
+  },
+  "openWorkspaceTab": {
+    "message": "Çalışma alanını yeni sekmede aç"
+  },
+  "workspace": {
+    "message": "Çalışma alanı"
+  },
+  "brand": {
+    "message": "Marka"
+  },
+  "detectingAccount": {
+    "message": "YouTube hesabı algılanıyor…"
+  },
+  "connectAccount": {
+    "message": "Kanalınızı bağlamak için YouTube’u açın"
+  },
+  "openYouTube": {
+    "message": "YouTube’u aç"
+  },
+  "pausedLimit": {
+    "message": "Duraklatıldı (sınır)"
+  },
+  "navigation": {
+    "message": "Ana bölümler"
+  },
+  "migrate": {
+    "message": "Aktar"
+  },
+  "snapshots": {
+    "message": "Yedekler"
+  },
+  "history": {
+    "message": "Geçmiş"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "tagline": {
+    "message": "YouTube™ aboneliklerini aktarın, dışa aktarın ve yönetin"
+  },
+  "privacyBadge": {
+    "message": "%100 yerel · Takip yok · API anahtarı yok"
+  },
+  "welcomeHeading": {
+    "message": "YouTube aboneliklerinizi aktarın veya yedekleyin"
+  },
+  "welcomeIntro": {
+    "message": "Kişisel hesabınızdaki veya marka hesabınızdaki abonelikleri dilden bağımsız olarak kaydedin ya da Google Takeout arşivinizi içe aktarın. Listeleri karşılaştırın, yedekleri CSV, JSON veya OPML olarak dışa aktarın veya toplu olarak abonelikten çıkın. Tüm işlemler tarayıcınızda yapılır."
+  },
+  "quickStart": {
+    "message": "Hızlı başlangıç"
+  },
+  "step": {
+    "message": "Adım $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "SubCaravan’ı sabitleyin"
+  },
+  "pinHelp": {
+    "message": "Tarayıcınızın araç çubuğundaki yapboz simgesine tıklayın ve SubCaravan’ı sabitleyin. Böylece yan paneli istediğiniz zaman YouTube’un yanında açabilirsiniz."
+  },
+  "captureTitle": {
+    "message": "Abonelikleri alın veya içe aktarın"
+  },
+  "captureHelp": {
+    "message": "Kaynak hesabınızla YouTube’da oturum açıp “$BUTTON$” düğmesine tıklayın veya Google Takeout’tan bir .zip, .csv ya da .opml dosyası sürükleyip bırakın.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "Hesap değiştirin, karşılaştırın ve başlatın"
+  },
+  "compareHelp": {
+    "message": "Hedef YouTube hesabınıza geçin ve yinelenen kanalları atlamak için “$BUTTON$” düğmesine tıklayın. Ardından aktarımı arka planda başlatın.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "Aktarım sırasında bir YouTube sekmesini açık tutun. YouTube’un günlük sınırına (yaklaşık $LIMIT$ yeni abonelik) ulaştığınızda SubCaravan duraklar, sırayı kaydeder ve devam edebileceğiniz zaman size haber verir.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "YouTube aboneliklerini aç"
+  },
+  "openWorkspace": {
+    "message": "Tam çalışma alanını aç"
+  },
+  "disclaimer": {
+    "message": "Ücretsiz ve açık kaynaklı · Google LLC ve YouTube’dan bağımsızdır."
+  },
+  "feedback": {
+    "message": "Hata bildirin veya özellik önerin"
+  },
+  "capture": {
+    "message": "Al"
+  },
+  "curate": {
+    "message": "Seç"
+  },
+  "run": {
+    "message": "Başlat"
+  },
+  "report": {
+    "message": "Rapor"
+  },
+  "captureHeading": {
+    "message": "Etkin YouTube sekmesinden al"
+  },
+  "captureDescription": {
+    "message": "Marka hesapları dahil, oturum açtığınız YouTube hesabındaki tüm abonelikleri alın. API anahtarı gerekmez ve tüm YouTube dillerinde çalışır."
+  },
+  "capturing": {
+    "message": "Abonelikler alınıyor…"
+  },
+  "captureProgress": {
+    "message": "Alınıyor… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "$ACCOUNT$ hesabından al",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "Etkin hesaptan al"
+  },
+  "importHeading": {
+    "message": "Google Takeout’tan veya dosyadan içe aktar"
+  },
+  "importDescription": {
+    "message": "Tüm dillerdeki Google Takeout arşivlerini (.zip) ve .csv, .json, .opml dosyalarını destekler."
+  },
+  "readingArchive": {
+    "message": "Arşiv okunuyor…"
+  },
+  "dropFile": {
+    "message": "Takeout .zip veya .csv dosyasını buraya bırakın ya da seçmek için tıklayın"
+  },
+  "processedLocally": {
+    "message": "Tüm işlemler tarayıcınızda yapılır"
+  },
+  "hidePaste": {
+    "message": "Yapıştırma alanını gizle"
+  },
+  "showPaste": {
+    "message": "Kullanıcı adlarını veya URL’leri yapıştır"
+  },
+  "savedSnapshots": {
+    "message": "Kayıtlı yedekler ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "Örneğin @mkbhd veya https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "Yapıştırılan kanalları yükle"
+  },
+  "recentSnapshots": {
+    "message": "Son yerel yedekler"
+  },
+  "fallbackCapture": {
+    "message": "Abonelikler sayfa yapısı (DOM) kullanılarak alındı."
+  },
+  "importSuccess": {
+    "message": "$FILE$ dosyasından $CHANNELS$ içe aktarıldı ve yedek kaydedildi.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "Dosya okunamadı. Biçimi kontrol edip tekrar deneyin."
+  },
+  "errPaste": {
+    "message": "@kullanıcı adı, kanal URL’si veya UC ile başlayan kanal kimliği bulunamadı."
+  },
+  "pastedList": {
+    "message": "Yapıştırılan liste ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "Hedef hesapla karşılaştırma"
+  },
+  "activeAccount": {
+    "message": "Etkin YouTube hesabı"
+  },
+  "compareResult": {
+    "message": "$ACCOUNT$ ile karşılaştırma · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "Yeni ($ADDED$) · Zaten abone olunan ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "JSON dosyasında bir “channels” dizisi veya SubCaravan yedeği olmalıdır."
+  },
+  "errArchive": {
+    "message": "Abonelik CSV’si bulunamadı. Google Takeout arşivinizin YouTube aboneliklerini içerdiğinden emin olun."
+  },
+  "errCsv": {
+    "message": "CSV dosyasında geçerli kanal satırı bulunamadı."
+  },
+  "errJson": {
+    "message": "JSON dosyasında kanal bulunamadı."
+  },
+  "errOpml": {
+    "message": "OPML dosyasında YouTube RSS akışı bulunamadı."
+  },
+  "errUnsupported": {
+    "message": "Desteklenmeyen dosya biçimi. Bir .zip, .csv, .json veya .opml dosyası seçin."
+  },
+  "opmlTitle": {
+    "message": "SubCaravan YouTube abonelikleri"
+  },
+  "allCount": {
+    "message": "Tümü ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "Seçili ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "Yeni ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "Abone olunan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "$TOTAL$ kanaldan $SELECTED$ tanesi seçildi",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "Karşılaştırılıyor…"
+  },
+  "compareAccount": {
+    "message": "Etkin hesapla karşılaştır"
+  },
+  "searchChannels": {
+    "message": "Ad, @kullanıcı adı veya kimlik ara…"
+  },
+  "selectAll": {
+    "message": "Tümü"
+  },
+  "selectNone": {
+    "message": "Hiçbiri"
+  },
+  "noMatches": {
+    "message": "Arama veya filtreyle eşleşen kanal yok."
+  },
+  "subscribed": {
+    "message": "Abone olundu"
+  },
+  "bellTitle": {
+    "message": "Bildirimler · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "Devam et ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "Aktarım ayarları"
+  },
+  "queued": {
+    "message": "Sırada · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "$ACCOUNT$ için sırada · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "Bugün · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "İşlem"
+  },
+  "subscribe": {
+    "message": "Abone ol"
+  },
+  "unsubscribe": {
+    "message": "Abonelikten çık"
+  },
+  "bulkUnsubscribe": {
+    "message": "Abonelikleri toplu iptal et"
+  },
+  "pacing": {
+    "message": "İstek sınırını aşmamak için işlem hızı"
+  },
+  "safe": {
+    "message": "Güvenli"
+  },
+  "balanced": {
+    "message": "Dengeli"
+  },
+  "custom": {
+    "message": "Özel"
+  },
+  "bellPreference": {
+    "message": "Bildirim tercihi"
+  },
+  "bellDefault": {
+    "message": "YouTube varsayılanını koru"
+  },
+  "bellSource": {
+    "message": "Kaynak yedekteki ayarları kullan"
+  },
+  "bellAll": {
+    "message": "Tüm bildirimler"
+  },
+  "bellPersonalized": {
+    "message": "Kişiselleştirilmiş"
+  },
+  "bellNone": {
+    "message": "Yok"
+  },
+  "limitWarning": {
+    "message": "YouTube günde yaklaşık $LIMIT$ hızlı aboneliğe izin verir. YouTube sırayı duraklatırsa SubCaravan kalan öğeleri kaydeder ve devam edebileceğiniz zaman size bildirir.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "Abonelikleri başlat ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "Abonelikten çık ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "Seçilen kanalların aboneliği iptal edilsin mi ($CHANNELS$)?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "SubCaravan, aboneliklerinizi daha sonra geri yükleyebilmeniz için iptal işleminden önce otomatik olarak bir yedek oluşturur."
+  },
+  "subscribing": {
+    "message": "Arka planda abone olunuyor"
+  },
+  "unsubscribing": {
+    "message": "Arka planda abonelikten çıkılıyor"
+  },
+  "working": {
+    "message": "İşleniyor…"
+  },
+  "transferProgress": {
+    "message": "Aktarım ilerlemesi"
+  },
+  "succeeded": {
+    "message": "Başarılı"
+  },
+  "remaining": {
+    "message": "Kalan"
+  },
+  "failed": {
+    "message": "Başarısız"
+  },
+  "rateLimitHeading": {
+    "message": "YouTube sınırına ulaşıldı. Sıra duraklatıldı."
+  },
+  "cooldown": {
+    "message": "Önerilen bekleme süresi · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "Duraklat"
+  },
+  "resume": {
+    "message": "Sırayı sürdür"
+  },
+  "stop": {
+    "message": "Durdur"
+  },
+  "backgroundHint": {
+    "message": "Aktarım arka planda devam ederken sekme değiştirebilir veya gezinmeye devam edebilirsiniz."
+  },
+  "stopped": {
+    "message": "Aktarım durduruldu"
+  },
+  "complete": {
+    "message": "Aktarım tamamlandı"
+  },
+  "resultSummary": {
+    "message": "Başarılı ($SUCCEEDED$) · Atlanan ($SKIPPED$) · Başarısız ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "CSV olarak dışa aktar"
+  },
+  "failedCount": {
+    "message": "Başarısız ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "Başarılı ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "Atlanan ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "Atlandı"
+  },
+  "newTransfer": {
+    "message": "Yeni aktarım"
+  },
+  "retryFailed": {
+    "message": "Başarısızları yeniden dene ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "Henüz aktarım yok"
+  },
+  "historyHelp": {
+    "message": "Geçmiş aktarımları buradan inceleyebilir ve başarısız işlemleri yeniden deneyebilirsiniz."
+  },
+  "statusRunning": {
+    "message": "Çalışıyor"
+  },
+  "statusPaused": {
+    "message": "Duraklatıldı"
+  },
+  "statusLimited": {
+    "message": "Sınıra ulaşıldı"
+  },
+  "statusCompleted": {
+    "message": "Tamamlandı"
+  },
+  "statusCancelled": {
+    "message": "İptal edildi"
+  },
+  "exportReport": {
+    "message": "Raporu dışa aktar"
+  },
+  "rate": {
+    "message": "SubCaravan’ı değerlendir"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan size zaman kazandırdı mı? Kısa bir değerlendirmeyle başkalarının da keşfetmesine yardımcı olun."
+  },
+  "dismissRating": {
+    "message": "Değerlendirme isteğini kapat"
+  },
+  "searchSnapshots": {
+    "message": "Kayıtlı yedeklerde ara…"
+  },
+  "noSnapshots": {
+    "message": "Henüz yedek kaydedilmedi"
+  },
+  "snapshotsHelp": {
+    "message": "Yerel yedek oluşturmak için “$TAB$” bölümünde etkin YouTube hesabınızdan abonelikleri alın veya Takeout dosyası içe aktarın.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "$NAME$ yedeğini sil",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "Yükle"
+  },
+  "deleteSnapshotTitle": {
+    "message": "Yedek silinsin mi?"
+  },
+  "deleteSnapshotBody": {
+    "message": "“$NAME$” bu tarayıcının yerel depolama alanından kalıcı olarak silinecek.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "Yedeği sil"
+  },
+  "sourceCapture": {
+    "message": "YouTube’dan alındı"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "Elle içe aktarma"
+  },
+  "sourceBackup": {
+    "message": "Abonelik iptali öncesi yedek"
+  },
+  "backupName": {
+    "message": "Abonelik iptali öncesi yedek ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "Yedek · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "Görünüm"
+  },
+  "systemTheme": {
+    "message": "Sistem ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "Açık"
+  },
+  "dark": {
+    "message": "Koyu"
+  },
+  "defaults": {
+    "message": "Varsayılan aktarım ayarları"
+  },
+  "defaultPacing": {
+    "message": "Varsayılan hız"
+  },
+  "safeOption": {
+    "message": "Güvenli ($RANGE$, gruplar arasında mola)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "Dengeli ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "Özel gecikme aralığı"
+  },
+  "minDelay": {
+    "message": "En kısa gecikme (ms)"
+  },
+  "maxDelay": {
+    "message": "En uzun gecikme (ms)"
+  },
+  "defaultBell": {
+    "message": "Varsayılan bildirim ayarları"
+  },
+  "desktopNotifications": {
+    "message": "Aktarım bittiğinde veya duraklatıldığında masaüstü bildirimi göster"
+  },
+  "preferDom": {
+    "message": "DOM tabanlı alternatif yöntemi tercih et"
+  },
+  "privacyData": {
+    "message": "Gizlilik ve veriler"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan tarayıcınızda yerel olarak çalışır. Kanal listelerinizi, oturum açma bilgilerinizi veya kullanım verilerinizi toplamaz."
+  },
+  "clearData": {
+    "message": "Yerel yedekleri ve geçmişi temizle"
+  },
+  "clearTitle": {
+    "message": "Tüm yerel veriler silinsin mi?"
+  },
+  "clearBody": {
+    "message": "Tüm kayıtlı yedekler, sıradaki öğeler ve aktarım geçmişi bu tarayıcı profilinden kalıcı olarak silinecek."
+  },
+  "clearConfirm": {
+    "message": "Tümünü sil"
+  },
+  "readyTitle": {
+    "message": "SubCaravan devam etmeye hazır"
+  },
+  "readyBody": {
+    "message": "Bekleme süresi sona erdi. YouTube aboneliklerinize devam etmek için SubCaravan’ı açın."
+  },
+  "completeTitle": {
+    "message": "SubCaravan aktarımı tamamlandı"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan, YouTube sınırına ulaştığı için duraklatıldı"
+  },
+  "pausedBody": {
+    "message": "İlerlemeniz kaydedildi. Devam edebileceğiniz zaman SubCaravan size hatırlatacak."
+  },
+  "subscribedTo": {
+    "message": "$CHANNEL$ kanalına abone olundu",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "$CHANNEL$ kanalının aboneliğinden çıkıldı",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "Kullanıcı tarafından duraklatıldı"
+  },
+  "resuming": {
+    "message": "Sıra sürdürülüyor…"
+  },
+  "cancelledByUser": {
+    "message": "Kullanıcı tarafından iptal edildi"
+  },
+  "retrying": {
+    "message": "Başarısız kanallar yeniden deneniyor…"
+  },
+  "errWorker": {
+    "message": "Arka plan hizmeti yanıt vermedi. SubCaravan’ı tekrar açıp yeniden deneyin."
+  },
+  "errBackground": {
+    "message": "Arka plan hizmetinde bir hata oluştu. Tekrar deneyin."
+  },
+  "errConnect": {
+    "message": "YouTube sekmesine bağlanılamadı. YouTube’u yenileyip tekrar deneyin."
+  },
+  "errNoTab": {
+    "message": "Etkin kanalınızı algılamak için YouTube’u açın."
+  },
+  "errTarget": {
+    "message": "YouTube’u açın ve hedef hesabınızla oturum açın."
+  },
+  "errNoRetry": {
+    "message": "Yeniden denenecek başarısız kanal yok."
+  },
+  "errLimit": {
+    "message": "YouTube istek sınırına ulaşıldı. Sıranız kaydedildi."
+  },
+  "errOperation": {
+    "message": "İşlem başarısız oldu."
+  },
+  "errLoading": {
+    "message": "YouTube’u açın ve yüklenmesini bekleyin."
+  },
+  "errSignIn": {
+    "message": "Önce YouTube’da oturum açın."
+  },
+  "errInvalidHandle": {
+    "message": "“$HANDLE$” geçerli bir kullanıcı adı değil.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "$HANDLE$ için kanal kimliği bulunamadı.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "YouTube’a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "errTimeout": {
+    "message": "YouTube zamanında yanıt vermedi. YouTube sekmesini yenileyip tekrar deneyin."
+  },
+  "errAuth": {
+    "message": "YouTube oturumunuz sona erdi veya oturumunuzu kapattınız. YouTube’u yenileyip etkin hesabınızı kontrol edin."
+  },
+  "errDaily": {
+    "message": "YouTube günlük abonelik sınırına ulaşıldı. Sıranız daha sonra devam edebilmeniz için kaydedildi."
+  },
+  "errTotal": {
+    "message": "Bu YouTube hesabı en fazla abonelik sayısına ulaştı."
+  },
+  "errNotFound": {
+    "message": "Bu kanal bulunamadı veya YouTube tarafından kapatıldı."
+  },
+  "errServer": {
+    "message": "Geçici YouTube sunucu hatası ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube isteği reddetti ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "YouTube’dan beklenmeyen yanıt ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "Abonelikleri sayfadan okumak için youtube.com/feed/channels adresini açın."
+  },
+  "errDomEmpty": {
+    "message": "Abonelikler sayfasında kanal bulunamadı."
+  },
+  "errDomCapture": {
+    "message": "Abonelikler sayfadan okunamadı."
+  },
+  "errDomTarget": {
+    "message": "Önce YouTube’da hedef kanalı açın."
+  },
+  "errDomSubscribe": {
+    "message": "Abone ol düğmesi bulunamadı."
+  },
+  "errDomSubscribed": {
+    "message": "Abone olundu düğmesi bulunamadı."
+  },
+  "errDomUnsubscribe": {
+    "message": "Abonelikten çık seçeneği bulunamadı."
+  },
+  "errDomConfirm": {
+    "message": "Abonelikten çıkma onay düğmesi bulunamadı."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

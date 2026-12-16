@@ -10,5 +10,978 @@
   },
   "actionTitle": {
     "message": "SubCaravan 열기"
+  },
+  "languageTag": {
+    "message": "ko"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "SubCaravan에 오신 것을 환영합니다"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan 작업 공간"
+  },
+  "local": {
+    "message": "로컬"
+  },
+  "refreshAccount": {
+    "message": "현재 YouTube 계정 새로고침"
+  },
+  "openWorkspaceTab": {
+    "message": "새 탭에서 작업 공간 열기"
+  },
+  "workspace": {
+    "message": "작업 공간"
+  },
+  "brand": {
+    "message": "브랜드"
+  },
+  "detectingAccount": {
+    "message": "YouTube 계정 확인 중…"
+  },
+  "connectAccount": {
+    "message": "YouTube를 열어 채널을 연결하세요"
+  },
+  "openYouTube": {
+    "message": "YouTube 열기"
+  },
+  "pausedLimit": {
+    "message": "일시중지됨(한도)"
+  },
+  "navigation": {
+    "message": "주요 메뉴"
+  },
+  "migrate": {
+    "message": "이전"
+  },
+  "snapshots": {
+    "message": "백업"
+  },
+  "history": {
+    "message": "기록"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "back": {
+    "message": "뒤로"
+  },
+  "tagline": {
+    "message": "YouTube™ 구독 채널 이전, 내보내기 및 관리"
+  },
+  "privacyBadge": {
+    "message": "모든 작업을 로컬에서 처리 · 추적 없음 · API 키 불필요"
+  },
+  "welcomeHeading": {
+    "message": "YouTube 구독 채널을 이전하거나 백업하세요"
+  },
+  "welcomeIntro": {
+    "message": "언어에 관계없이 개인 계정이나 브랜드 계정의 구독 목록을 저장하거나 Google Takeout 보관 파일을 가져오세요. 목록 비교, CSV·JSON·OPML 백업 내보내기, 구독 일괄 취소까지 브라우저 안에서 처리할 수 있습니다."
+  },
+  "quickStart": {
+    "message": "빠른 시작"
+  },
+  "step": {
+    "message": "$STEP$단계",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "SubCaravan 고정하기"
+  },
+  "pinHelp": {
+    "message": "브라우저 툴바에서 퍼즐 아이콘을 클릭하고 SubCaravan을 고정하세요. 언제든지 YouTube 옆에 측면 패널을 열 수 있습니다."
+  },
+  "captureTitle": {
+    "message": "구독 목록 불러오기"
+  },
+  "captureHelp": {
+    "message": "YouTube에 원본 계정으로 로그인한 다음 ‘$BUTTON$’를 클릭하거나 Google Takeout의 .zip, .csv 또는 .opml 파일을 끌어다 놓으세요.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "계정 전환, 비교 및 실행"
+  },
+  "compareHelp": {
+    "message": "대상 YouTube 계정으로 전환하고 ‘$BUTTON$’를 클릭해 중복 항목을 건너뛰세요. 그런 다음 백그라운드에서 이전을 시작하세요.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "이전하는 동안 YouTube 탭을 하나 열어 두세요. YouTube 일일 한도(신규 구독 약 $LIMIT$개)에 도달하면 SubCaravan이 작업을 일시중지하고 대기열을 저장한 뒤 재개할 수 있을 때 알려 드립니다.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "YouTube 구독 채널 열기"
+  },
+  "openWorkspace": {
+    "message": "전체 작업 공간 열기"
+  },
+  "disclaimer": {
+    "message": "무료 오픈소스 도구 · Google LLC 및 YouTube와 제휴 관계가 없습니다."
+  },
+  "feedback": {
+    "message": "버그 신고 또는 기능 요청"
+  },
+  "capture": {
+    "message": "불러오기"
+  },
+  "curate": {
+    "message": "선택"
+  },
+  "run": {
+    "message": "실행"
+  },
+  "report": {
+    "message": "보고서"
+  },
+  "captureHeading": {
+    "message": "현재 YouTube 탭에서 불러오기"
+  },
+  "captureDescription": {
+    "message": "로그인한 YouTube 계정의 구독 채널을 모두 불러옵니다. 브랜드 계정과 모든 YouTube 표시 언어를 지원하며 API 키가 필요 없습니다."
+  },
+  "capturing": {
+    "message": "구독 목록을 불러오는 중…"
+  },
+  "captureProgress": {
+    "message": "불러오는 중… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "$ACCOUNT$에서 불러오기",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "현재 계정에서 불러오기"
+  },
+  "importHeading": {
+    "message": "Google Takeout 또는 파일 가져오기"
+  },
+  "importDescription": {
+    "message": "모든 언어의 Google Takeout 보관 파일(.zip)과 .csv, .json, .opml 파일을 지원합니다."
+  },
+  "readingArchive": {
+    "message": "보관 파일 읽는 중…"
+  },
+  "dropFile": {
+    "message": "Takeout .zip 또는 .csv 파일을 여기에 놓거나 클릭하여 선택하세요"
+  },
+  "processedLocally": {
+    "message": "모든 처리는 브라우저 안에서 이루어집니다"
+  },
+  "hidePaste": {
+    "message": "붙여넣기 입력란 숨기기"
+  },
+  "showPaste": {
+    "message": "핸들 또는 URL 붙여넣기"
+  },
+  "savedSnapshots": {
+    "message": "저장된 백업($COUNT$개)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "예) @mkbhd 또는 https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "붙여넣은 채널 불러오기"
+  },
+  "recentSnapshots": {
+    "message": "최근 로컬 백업"
+  },
+  "fallbackCapture": {
+    "message": "페이지 구조(DOM)에서 구독 목록을 불러왔습니다."
+  },
+  "importSuccess": {
+    "message": "$FILE$에서 $CHANNELS$를 가져와 백업을 저장했습니다.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "파일을 읽을 수 없습니다. 형식을 확인하고 다시 시도하세요."
+  },
+  "errPaste": {
+    "message": "@핸들, 채널 URL 또는 UC로 시작하는 채널 ID를 찾을 수 없습니다."
+  },
+  "pastedList": {
+    "message": "붙여넣은 목록($COUNT$개)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "대상 계정과 비교"
+  },
+  "activeAccount": {
+    "message": "현재 YouTube 계정"
+  },
+  "compareResult": {
+    "message": "$ACCOUNT$ 계정과 비교 · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "신규($ADDED$개) · 이미 구독 중($EXISTING$개)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "JSON 파일에 channels 배열이나 SubCaravan 백업이 있어야 합니다."
+  },
+  "errArchive": {
+    "message": "구독 CSV 파일을 찾을 수 없습니다. Google Takeout 보관 파일에 YouTube 구독 정보가 포함되어 있는지 확인하세요."
+  },
+  "errCsv": {
+    "message": "CSV 파일에서 유효한 채널 행을 찾을 수 없습니다."
+  },
+  "errJson": {
+    "message": "JSON 파일에서 채널을 찾을 수 없습니다."
+  },
+  "errOpml": {
+    "message": "OPML 파일에서 YouTube RSS 피드를 찾을 수 없습니다."
+  },
+  "errUnsupported": {
+    "message": "지원되지 않는 형식입니다. .zip, .csv, .json 또는 .opml 파일을 선택하세요."
+  },
+  "opmlTitle": {
+    "message": "SubCaravan YouTube 구독 채널"
+  },
+  "allCount": {
+    "message": "전체($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "선택됨($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "신규($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "구독 중($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "$TOTAL$개 중 $SELECTED$개 선택",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "비교 중…"
+  },
+  "compareAccount": {
+    "message": "현재 계정과 비교"
+  },
+  "searchChannels": {
+    "message": "이름, @핸들 또는 ID 검색…"
+  },
+  "selectAll": {
+    "message": "전체"
+  },
+  "selectNone": {
+    "message": "선택 해제"
+  },
+  "noMatches": {
+    "message": "검색어나 필터에 맞는 채널이 없습니다."
+  },
+  "subscribed": {
+    "message": "구독 중"
+  },
+  "bellTitle": {
+    "message": "알림 · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "계속($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "이전 설정"
+  },
+  "queued": {
+    "message": "대기 중 · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "$ACCOUNT$ 계정의 대기열 · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "오늘 · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "작업"
+  },
+  "subscribe": {
+    "message": "구독"
+  },
+  "unsubscribe": {
+    "message": "구독 취소"
+  },
+  "bulkUnsubscribe": {
+    "message": "구독 일괄 취소"
+  },
+  "pacing": {
+    "message": "요청 한도를 고려한 작업 속도"
+  },
+  "safe": {
+    "message": "안전"
+  },
+  "balanced": {
+    "message": "균형"
+  },
+  "custom": {
+    "message": "맞춤"
+  },
+  "bellPreference": {
+    "message": "알림 설정"
+  },
+  "bellDefault": {
+    "message": "YouTube 기본값 유지"
+  },
+  "bellSource": {
+    "message": "원본 백업의 설정 사용"
+  },
+  "bellAll": {
+    "message": "모든 알림"
+  },
+  "bellPersonalized": {
+    "message": "맞춤설정"
+  },
+  "bellNone": {
+    "message": "없음"
+  },
+  "limitWarning": {
+    "message": "YouTube에서는 하루에 약 $LIMIT$개 채널을 연속으로 구독할 수 있습니다. YouTube가 작업을 중지하면 SubCaravan이 남은 항목을 저장하고 재개할 수 있을 때 알려 드립니다.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "구독 시작($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "구독 취소($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "$CHANNELS$의 구독을 취소하시겠어요?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "나중에 구독 목록을 복원할 수 있도록 SubCaravan이 구독 취소 전에 자동으로 백업을 저장합니다."
+  },
+  "subscribing": {
+    "message": "백그라운드에서 구독 중"
+  },
+  "unsubscribing": {
+    "message": "백그라운드에서 구독 취소 중"
+  },
+  "working": {
+    "message": "처리 중…"
+  },
+  "transferProgress": {
+    "message": "이전 진행률"
+  },
+  "succeeded": {
+    "message": "성공"
+  },
+  "remaining": {
+    "message": "남은 항목"
+  },
+  "failed": {
+    "message": "실패"
+  },
+  "rateLimitHeading": {
+    "message": "YouTube 한도에 도달해 대기열을 일시중지했습니다."
+  },
+  "cooldown": {
+    "message": "권장 대기 시간 · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "일시중지"
+  },
+  "resume": {
+    "message": "대기열 재개"
+  },
+  "stop": {
+    "message": "중지"
+  },
+  "backgroundHint": {
+    "message": "다른 탭으로 이동하거나 계속 탐색해도 백그라운드에서 이전이 진행됩니다."
+  },
+  "stopped": {
+    "message": "이전 중지됨"
+  },
+  "complete": {
+    "message": "이전 완료"
+  },
+  "resultSummary": {
+    "message": "성공($SUCCEEDED$) · 건너뜀($SKIPPED$) · 실패($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "CSV 내보내기"
+  },
+  "failedCount": {
+    "message": "실패($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "성공($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "건너뜀($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "건너뜀"
+  },
+  "newTransfer": {
+    "message": "새 이전"
+  },
+  "retryFailed": {
+    "message": "실패한 항목 재시도($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "아직 이전 기록이 없습니다"
+  },
+  "historyHelp": {
+    "message": "지난 이전 기록을 확인하고 실패한 채널을 다시 시도할 수 있습니다."
+  },
+  "statusRunning": {
+    "message": "진행 중"
+  },
+  "statusPaused": {
+    "message": "일시중지됨"
+  },
+  "statusLimited": {
+    "message": "한도 도달"
+  },
+  "statusCompleted": {
+    "message": "완료됨"
+  },
+  "statusCancelled": {
+    "message": "취소됨"
+  },
+  "exportReport": {
+    "message": "보고서 내보내기"
+  },
+  "rate": {
+    "message": "SubCaravan 평가하기"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan으로 시간을 절약하셨나요? 평가를 남기면 다른 사용자들이 이 도구를 찾는 데 도움이 됩니다."
+  },
+  "dismissRating": {
+    "message": "평가 요청 닫기"
+  },
+  "searchSnapshots": {
+    "message": "저장된 백업 검색…"
+  },
+  "noSnapshots": {
+    "message": "아직 저장된 백업이 없습니다"
+  },
+  "snapshotsHelp": {
+    "message": "‘$TAB$’에서 현재 YouTube 계정의 구독 목록을 불러오거나 Takeout 파일을 가져와 로컬 백업을 만드세요.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "$NAME$ 삭제",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "불러오기"
+  },
+  "deleteSnapshotTitle": {
+    "message": "백업을 삭제하시겠어요?"
+  },
+  "deleteSnapshotBody": {
+    "message": "이 브라우저의 로컬 저장소에서 ‘$NAME$’ 백업이 영구적으로 삭제됩니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "백업 삭제"
+  },
+  "sourceCapture": {
+    "message": "YouTube에서 불러옴"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "수동 가져오기"
+  },
+  "sourceBackup": {
+    "message": "구독 취소 전 백업"
+  },
+  "backupName": {
+    "message": "구독 취소 전 백업($COUNT$개)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "백업 · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "화면 모드"
+  },
+  "systemTheme": {
+    "message": "시스템($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "라이트"
+  },
+  "dark": {
+    "message": "다크"
+  },
+  "defaults": {
+    "message": "이전 기본 설정"
+  },
+  "defaultPacing": {
+    "message": "기본 속도"
+  },
+  "safeOption": {
+    "message": "안전($RANGE$, 묶음 처리 후 일시 정지)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "균형($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "맞춤 대기 시간 범위"
+  },
+  "minDelay": {
+    "message": "최소 대기 시간(ms)"
+  },
+  "maxDelay": {
+    "message": "최대 대기 시간(ms)"
+  },
+  "defaultBell": {
+    "message": "기본 알림 설정"
+  },
+  "desktopNotifications": {
+    "message": "이전 완료 또는 일시중지 시 데스크톱 알림 표시"
+  },
+  "preferDom": {
+    "message": "DOM을 이용한 대체 방식 우선 사용"
+  },
+  "privacyData": {
+    "message": "개인정보 및 데이터"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan은 브라우저에서 로컬로 실행됩니다. 채널 목록, 로그인 정보 또는 사용 통계를 수집하지 않습니다."
+  },
+  "clearData": {
+    "message": "로컬 백업 및 기록 지우기"
+  },
+  "clearTitle": {
+    "message": "모든 로컬 데이터를 지우시겠어요?"
+  },
+  "clearBody": {
+    "message": "이 브라우저 프로필의 모든 백업, 대기열 항목 및 이전 기록이 영구적으로 삭제됩니다."
+  },
+  "clearConfirm": {
+    "message": "모두 지우기"
+  },
+  "readyTitle": {
+    "message": "SubCaravan 작업을 재개할 수 있습니다"
+  },
+  "readyBody": {
+    "message": "대기 시간이 끝났습니다. SubCaravan을 열어 YouTube 구독을 계속하세요."
+  },
+  "completeTitle": {
+    "message": "SubCaravan 이전 완료"
+  },
+  "pausedTitle": {
+    "message": "YouTube 한도에 도달해 SubCaravan 일시중지됨"
+  },
+  "pausedBody": {
+    "message": "진행 상황을 저장했습니다. 작업을 재개할 수 있을 때 SubCaravan이 알려 드립니다."
+  },
+  "subscribedTo": {
+    "message": "$CHANNEL$ 채널을 구독했습니다",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "$CHANNEL$ 채널 구독을 취소했습니다",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "사용자가 일시중지함"
+  },
+  "resuming": {
+    "message": "대기열 재개 중…"
+  },
+  "cancelledByUser": {
+    "message": "사용자가 취소함"
+  },
+  "retrying": {
+    "message": "실패한 채널 다시 시도 중…"
+  },
+  "errWorker": {
+    "message": "백그라운드 서비스가 응답하지 않습니다. SubCaravan을 다시 열고 시도하세요."
+  },
+  "errBackground": {
+    "message": "백그라운드 서비스에 오류가 발생했습니다. 다시 시도하세요."
+  },
+  "errConnect": {
+    "message": "YouTube 탭에 연결할 수 없습니다. YouTube를 새로고침하고 다시 시도하세요."
+  },
+  "errNoTab": {
+    "message": "현재 채널을 확인하려면 YouTube를 여세요."
+  },
+  "errTarget": {
+    "message": "YouTube를 열고 대상 계정으로 로그인하세요."
+  },
+  "errNoRetry": {
+    "message": "다시 시도할 실패 항목이 없습니다."
+  },
+  "errLimit": {
+    "message": "YouTube 요청 한도에 도달했습니다. 대기열을 저장했습니다."
+  },
+  "errOperation": {
+    "message": "작업에 실패했습니다."
+  },
+  "errLoading": {
+    "message": "YouTube를 열고 로드가 완료될 때까지 기다리세요."
+  },
+  "errSignIn": {
+    "message": "먼저 YouTube에 로그인하세요."
+  },
+  "errInvalidHandle": {
+    "message": "‘$HANDLE$’은 유효한 핸들이 아닙니다.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "$HANDLE$의 채널 ID를 찾을 수 없습니다.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "YouTube에 연결할 수 없습니다. 네트워크 연결을 확인하고 다시 시도하세요."
+  },
+  "errTimeout": {
+    "message": "YouTube 응답 시간이 초과되었습니다. YouTube 탭을 새로고침하고 다시 시도하세요."
+  },
+  "errAuth": {
+    "message": "YouTube 세션이 만료되었거나 로그아웃되었습니다. YouTube를 새로고침하고 현재 계정을 확인하세요."
+  },
+  "errDaily": {
+    "message": "YouTube 일일 구독 한도에 도달했습니다. 나중에 계속할 수 있도록 대기열을 저장했습니다."
+  },
+  "errTotal": {
+    "message": "이 YouTube 계정의 구독 수가 최대 한도에 도달했습니다."
+  },
+  "errNotFound": {
+    "message": "채널을 찾을 수 없거나 YouTube에서 채널을 폐쇄했습니다."
+  },
+  "errServer": {
+    "message": "일시적인 YouTube 서버 오류입니다($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube에서 요청을 거부했습니다($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "YouTube에서 예기치 않은 응답을 받았습니다($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "페이지에서 구독 목록을 읽으려면 youtube.com/feed/channels를 여세요."
+  },
+  "errDomEmpty": {
+    "message": "구독 페이지에서 채널을 찾을 수 없습니다."
+  },
+  "errDomCapture": {
+    "message": "페이지에서 구독 목록을 읽을 수 없습니다."
+  },
+  "errDomTarget": {
+    "message": "먼저 YouTube에서 대상 채널을 여세요."
+  },
+  "errDomSubscribe": {
+    "message": "구독 버튼을 찾을 수 없습니다."
+  },
+  "errDomSubscribed": {
+    "message": "구독 중 버튼을 찾을 수 없습니다."
+  },
+  "errDomUnsubscribe": {
+    "message": "구독 취소 옵션을 찾을 수 없습니다."
+  },
+  "errDomConfirm": {
+    "message": "구독 취소 확인 버튼을 찾을 수 없습니다."
+  },
+  "channelCountOne": {
+    "message": "채널 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "채널 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "채널 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "채널 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "채널 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "채널 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -10,5 +10,978 @@
   },
   "actionTitle": {
     "message": "Abrir SubCaravan"
+  },
+  "languageTag": {
+    "message": "es"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "Te damos la bienvenida a SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "Espacio de trabajo de SubCaravan"
+  },
+  "local": {
+    "message": "Local"
+  },
+  "refreshAccount": {
+    "message": "Actualizar la cuenta activa de YouTube"
+  },
+  "openWorkspaceTab": {
+    "message": "Abrir el espacio de trabajo en otra pestaña"
+  },
+  "workspace": {
+    "message": "Espacio de trabajo"
+  },
+  "brand": {
+    "message": "De marca"
+  },
+  "detectingAccount": {
+    "message": "Buscando tu cuenta de YouTube…"
+  },
+  "connectAccount": {
+    "message": "Abre YouTube para conectar tu canal"
+  },
+  "openYouTube": {
+    "message": "Abrir YouTube"
+  },
+  "pausedLimit": {
+    "message": "En pausa (límite)"
+  },
+  "navigation": {
+    "message": "Secciones principales"
+  },
+  "migrate": {
+    "message": "Transferir"
+  },
+  "snapshots": {
+    "message": "Copias"
+  },
+  "history": {
+    "message": "Historial"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "tagline": {
+    "message": "Transfiere, exporta y gestiona tus suscripciones de YouTube™"
+  },
+  "privacyBadge": {
+    "message": "100 % local · Sin seguimiento · Sin claves de API"
+  },
+  "welcomeHeading": {
+    "message": "Transfiere o guarda tus suscripciones de YouTube"
+  },
+  "welcomeIntro": {
+    "message": "Guarda las suscripciones de una cuenta personal o de marca en cualquier idioma, o importa un archivo de Google Takeout. Compara listas, exporta copias en CSV, JSON u OPML o cancela varias suscripciones a la vez desde el navegador."
+  },
+  "quickStart": {
+    "message": "Guía rápida"
+  },
+  "step": {
+    "message": "Paso $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "Fija SubCaravan"
+  },
+  "pinHelp": {
+    "message": "Haz clic en el icono de la pieza de puzle en la barra de herramientas y fija SubCaravan para abrir el panel lateral junto a YouTube cuando quieras."
+  },
+  "captureTitle": {
+    "message": "Captura o importa"
+  },
+  "captureHelp": {
+    "message": "Inicia sesión en YouTube con la cuenta de origen y haz clic en «$BUTTON$» o arrastra un archivo .zip, .csv u .opml de Google Takeout.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "Cambia de cuenta, compara y empieza"
+  },
+  "compareHelp": {
+    "message": "Cambia a la cuenta de destino en YouTube y haz clic en «$BUTTON$» para omitir duplicados. Después, inicia la transferencia en segundo plano.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "Deja abierta una pestaña de YouTube durante la transferencia. Si alcanzas el límite diario de YouTube (unas $LIMIT$ suscripciones nuevas), SubCaravan se detiene, guarda la cola y te avisa cuando puedes continuar.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "Abrir suscripciones de YouTube"
+  },
+  "openWorkspace": {
+    "message": "Abrir el espacio de trabajo completo"
+  },
+  "disclaimer": {
+    "message": "Gratis y de código abierto · Sin afiliación con Google LLC ni YouTube."
+  },
+  "feedback": {
+    "message": "Informar de un error o sugerir una función"
+  },
+  "capture": {
+    "message": "Capturar"
+  },
+  "curate": {
+    "message": "Elegir"
+  },
+  "run": {
+    "message": "Iniciar"
+  },
+  "report": {
+    "message": "Informe"
+  },
+  "captureHeading": {
+    "message": "Capturar desde la pestaña activa de YouTube"
+  },
+  "captureDescription": {
+    "message": "Obtén todas las suscripciones de la cuenta activa, incluidas las de cuentas de marca. Funciona en cualquier idioma de YouTube sin clave de API."
+  },
+  "capturing": {
+    "message": "Capturando suscripciones…"
+  },
+  "captureProgress": {
+    "message": "Capturando… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "Capturar suscripciones de $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "Capturar cuenta activa"
+  },
+  "importHeading": {
+    "message": "Importar desde Google Takeout o un archivo"
+  },
+  "importDescription": {
+    "message": "Admite archivos de Google Takeout en cualquier idioma (.zip) y archivos .csv, .json y .opml."
+  },
+  "readingArchive": {
+    "message": "Leyendo el archivo…"
+  },
+  "dropFile": {
+    "message": "Arrastra aquí un archivo .zip o .csv de Takeout o haz clic para buscarlo"
+  },
+  "processedLocally": {
+    "message": "Todo se procesa en tu navegador"
+  },
+  "hidePaste": {
+    "message": "Ocultar el campo de texto"
+  },
+  "showPaste": {
+    "message": "Pegar identificadores o URL"
+  },
+  "savedSnapshots": {
+    "message": "Copias guardadas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "Por ejemplo, @mkbhd o https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "Cargar canales pegados"
+  },
+  "recentSnapshots": {
+    "message": "Copias locales recientes"
+  },
+  "fallbackCapture": {
+    "message": "Se han obtenido las suscripciones a partir de la estructura de la página (DOM)."
+  },
+  "importSuccess": {
+    "message": "Se guardó una copia de $FILE$ con $CHANNELS$.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "No se ha podido leer el archivo. Comprueba el formato e inténtalo de nuevo."
+  },
+  "errPaste": {
+    "message": "No se encontraron identificadores con @, enlaces a canales ni identificadores que empiecen por UC."
+  },
+  "pastedList": {
+    "message": "Lista pegada ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "Comparación con la cuenta de destino"
+  },
+  "activeAccount": {
+    "message": "Cuenta activa de YouTube"
+  },
+  "compareResult": {
+    "message": "Comparación con $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "Nuevos ($ADDED$) · Suscripciones existentes ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "El archivo JSON debe contener una lista de canales en «channels» o una copia de SubCaravan."
+  },
+  "errArchive": {
+    "message": "No se ha encontrado el CSV de suscripciones. Comprueba que el archivo de Google Takeout incluya las suscripciones de YouTube."
+  },
+  "errCsv": {
+    "message": "No hay filas con canales válidos en el archivo CSV."
+  },
+  "errJson": {
+    "message": "No se han encontrado canales en el archivo JSON."
+  },
+  "errOpml": {
+    "message": "No se han encontrado fuentes RSS de YouTube en el archivo OPML."
+  },
+  "errUnsupported": {
+    "message": "Formato no compatible. Elige un archivo .zip, .csv, .json u .opml."
+  },
+  "opmlTitle": {
+    "message": "Suscripciones de YouTube de SubCaravan"
+  },
+  "allCount": {
+    "message": "Todos ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "Selección ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "Nuevos ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "Con suscripción ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "Selección · $SELECTED$ de $TOTAL$",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "Comparando…"
+  },
+  "compareAccount": {
+    "message": "Comparar con la cuenta activa"
+  },
+  "searchChannels": {
+    "message": "Buscar nombre, @alias o ID…"
+  },
+  "selectAll": {
+    "message": "Todos"
+  },
+  "selectNone": {
+    "message": "Ninguno"
+  },
+  "noMatches": {
+    "message": "Ningún canal coincide con tu búsqueda o filtro."
+  },
+  "subscribed": {
+    "message": "Con suscripción"
+  },
+  "bellTitle": {
+    "message": "Notificaciones · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "Continuar ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "Ajustes de transferencia"
+  },
+  "queued": {
+    "message": "En cola · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "En cola para $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "Hoy · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "Acción"
+  },
+  "subscribe": {
+    "message": "Suscribirse"
+  },
+  "unsubscribe": {
+    "message": "Cancelar suscripciones"
+  },
+  "bulkUnsubscribe": {
+    "message": "Cancelar en bloque"
+  },
+  "pacing": {
+    "message": "Ritmo para evitar exceder el límite de solicitudes"
+  },
+  "safe": {
+    "message": "Seguro"
+  },
+  "balanced": {
+    "message": "Equilibrado"
+  },
+  "custom": {
+    "message": "Personalizado"
+  },
+  "bellPreference": {
+    "message": "Preferencias de notificaciones"
+  },
+  "bellDefault": {
+    "message": "Usar el ajuste de YouTube"
+  },
+  "bellSource": {
+    "message": "Igual que en la copia de origen"
+  },
+  "bellAll": {
+    "message": "Todas las notificaciones"
+  },
+  "bellPersonalized": {
+    "message": "Personalizadas"
+  },
+  "bellNone": {
+    "message": "Ninguna"
+  },
+  "limitWarning": {
+    "message": "YouTube permite unas $LIMIT$ suscripciones rápidas al día. Si YouTube detiene la cola, SubCaravan guarda lo que queda y te avisa cuando puedes continuar.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "Iniciar suscripciones ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "Cancelar suscripciones ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "¿Quieres cancelar la suscripción a $CHANNELS$?",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "SubCaravan guardará una copia de seguridad antes de cancelar las suscripciones para que puedas restaurarlas más adelante."
+  },
+  "subscribing": {
+    "message": "Suscribiéndose en segundo plano"
+  },
+  "unsubscribing": {
+    "message": "Cancelando suscripciones en segundo plano"
+  },
+  "working": {
+    "message": "Procesando…"
+  },
+  "transferProgress": {
+    "message": "Progreso de la transferencia"
+  },
+  "succeeded": {
+    "message": "Correctas"
+  },
+  "remaining": {
+    "message": "Pendientes"
+  },
+  "failed": {
+    "message": "Fallidas"
+  },
+  "rateLimitHeading": {
+    "message": "Se ha alcanzado el límite de YouTube. Cola en pausa."
+  },
+  "cooldown": {
+    "message": "Espera recomendada · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "Pausar"
+  },
+  "resume": {
+    "message": "Reanudar cola"
+  },
+  "stop": {
+    "message": "Detener"
+  },
+  "backgroundHint": {
+    "message": "Puedes cambiar de pestaña o seguir navegando mientras la transferencia continúa en segundo plano."
+  },
+  "stopped": {
+    "message": "Transferencia detenida"
+  },
+  "complete": {
+    "message": "Transferencia completada"
+  },
+  "resultSummary": {
+    "message": "Correctas ($SUCCEEDED$) · Omitidas ($SKIPPED$) · Fallidas ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "Exportar CSV"
+  },
+  "failedCount": {
+    "message": "Fallidas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "Correctas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "Omitidas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "Omitida"
+  },
+  "newTransfer": {
+    "message": "Nueva transferencia"
+  },
+  "retryFailed": {
+    "message": "Reintentar las fallidas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "Aún no hay transferencias"
+  },
+  "historyHelp": {
+    "message": "Aquí puedes revisar transferencias anteriores y volver a intentar las que fallaron."
+  },
+  "statusRunning": {
+    "message": "En curso"
+  },
+  "statusPaused": {
+    "message": "En pausa"
+  },
+  "statusLimited": {
+    "message": "Límite alcanzado"
+  },
+  "statusCompleted": {
+    "message": "Completada"
+  },
+  "statusCancelled": {
+    "message": "Cancelada"
+  },
+  "exportReport": {
+    "message": "Exportar informe"
+  },
+  "rate": {
+    "message": "Valorar SubCaravan"
+  },
+  "ratingHelp": {
+    "message": "¿SubCaravan te ha ahorrado tiempo? Tu valoración ayuda a otras personas a descubrirlo."
+  },
+  "dismissRating": {
+    "message": "Cerrar la solicitud de valoración"
+  },
+  "searchSnapshots": {
+    "message": "Buscar copias guardadas…"
+  },
+  "noSnapshots": {
+    "message": "Aún no hay copias guardadas"
+  },
+  "snapshotsHelp": {
+    "message": "En «$TAB$», captura tu cuenta activa de YouTube o importa un archivo de Takeout para crear una copia local.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "Eliminar $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "Cargar"
+  },
+  "deleteSnapshotTitle": {
+    "message": "¿Eliminar la copia?"
+  },
+  "deleteSnapshotBody": {
+    "message": "«$NAME$» se eliminará permanentemente del almacenamiento local de este navegador.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "Eliminar copia"
+  },
+  "sourceCapture": {
+    "message": "Captura de YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "Importación manual"
+  },
+  "sourceBackup": {
+    "message": "Copia previa a la cancelación"
+  },
+  "backupName": {
+    "message": "Copia previa a la cancelación ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "Copia · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "Apariencia"
+  },
+  "systemTheme": {
+    "message": "Sistema ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "Claro"
+  },
+  "dark": {
+    "message": "Oscuro"
+  },
+  "defaults": {
+    "message": "Valores predeterminados de transferencia"
+  },
+  "defaultPacing": {
+    "message": "Ritmo predeterminado"
+  },
+  "safeOption": {
+    "message": "Seguro ($RANGE$ con pausas entre lotes)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "Equilibrado ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "Intervalo personalizado"
+  },
+  "minDelay": {
+    "message": "Espera mínima (ms)"
+  },
+  "maxDelay": {
+    "message": "Espera máxima (ms)"
+  },
+  "defaultBell": {
+    "message": "Notificaciones predeterminadas"
+  },
+  "desktopNotifications": {
+    "message": "Notificaciones de escritorio al finalizar o pausar una transferencia"
+  },
+  "preferDom": {
+    "message": "Dar prioridad al método alternativo basado en el DOM"
+  },
+  "privacyData": {
+    "message": "Privacidad y datos"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan funciona localmente en tu navegador. No recopila listas de canales, credenciales ni datos de uso."
+  },
+  "clearData": {
+    "message": "Borrar las copias locales y el historial"
+  },
+  "clearTitle": {
+    "message": "¿Borrar todos los datos locales?"
+  },
+  "clearBody": {
+    "message": "Se eliminarán permanentemente todas las copias guardadas, los elementos en cola y el historial de transferencias de este perfil del navegador."
+  },
+  "clearConfirm": {
+    "message": "Borrar todo"
+  },
+  "readyTitle": {
+    "message": "SubCaravan puede continuar"
+  },
+  "readyBody": {
+    "message": "La espera ha terminado. Abre SubCaravan para continuar con tus suscripciones de YouTube."
+  },
+  "completeTitle": {
+    "message": "SubCaravan ha completado la transferencia"
+  },
+  "pausedTitle": {
+    "message": "SubCaravan en pausa por el límite de YouTube"
+  },
+  "pausedBody": {
+    "message": "Tu progreso está guardado. SubCaravan te avisará cuando puedas continuar."
+  },
+  "subscribedTo": {
+    "message": "Te has suscrito a $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "Has cancelado tu suscripción a $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "En pausa por decisión del usuario"
+  },
+  "resuming": {
+    "message": "Reanudando la cola…"
+  },
+  "cancelledByUser": {
+    "message": "Cancelada por el usuario"
+  },
+  "retrying": {
+    "message": "Reintentando los canales que fallaron…"
+  },
+  "errWorker": {
+    "message": "El servicio en segundo plano no responde. Vuelve a abrir SubCaravan e inténtalo de nuevo."
+  },
+  "errBackground": {
+    "message": "Se ha producido un error en el servicio en segundo plano. Inténtalo de nuevo."
+  },
+  "errConnect": {
+    "message": "No se ha podido conectar con la pestaña de YouTube. Recarga YouTube e inténtalo de nuevo."
+  },
+  "errNoTab": {
+    "message": "Abre YouTube para detectar tu canal activo."
+  },
+  "errTarget": {
+    "message": "Abre YouTube e inicia sesión con la cuenta de destino."
+  },
+  "errNoRetry": {
+    "message": "No hay operaciones fallidas que reintentar."
+  },
+  "errLimit": {
+    "message": "Se ha alcanzado el límite de frecuencia de YouTube. Se ha guardado la cola."
+  },
+  "errOperation": {
+    "message": "La operación ha fallado."
+  },
+  "errLoading": {
+    "message": "Abre YouTube y espera a que termine de cargar."
+  },
+  "errSignIn": {
+    "message": "Primero inicia sesión en YouTube."
+  },
+  "errInvalidHandle": {
+    "message": "El identificador «$HANDLE$» no es válido.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "No se ha encontrado el ID del canal de $HANDLE$.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "No se ha podido acceder a YouTube. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "errTimeout": {
+    "message": "YouTube ha tardado demasiado en responder. Recarga la pestaña de YouTube e inténtalo de nuevo."
+  },
+  "errAuth": {
+    "message": "Tu sesión de YouTube ha caducado o se ha cerrado. Recarga YouTube y comprueba la cuenta activa."
+  },
+  "errDaily": {
+    "message": "Se ha alcanzado el límite diario de suscripciones de YouTube. La cola se ha guardado para más tarde."
+  },
+  "errTotal": {
+    "message": "Esta cuenta de YouTube ha alcanzado el número máximo de suscripciones."
+  },
+  "errNotFound": {
+    "message": "El canal no existe o YouTube lo ha cerrado."
+  },
+  "errServer": {
+    "message": "Error temporal del servidor de YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube ha rechazado la solicitud ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "Respuesta inesperada de YouTube ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "Abre youtube.com/feed/channels para leer las suscripciones desde la página."
+  },
+  "errDomEmpty": {
+    "message": "No se han encontrado canales en la página de suscripciones."
+  },
+  "errDomCapture": {
+    "message": "No se han podido leer las suscripciones desde la página."
+  },
+  "errDomTarget": {
+    "message": "Primero abre el canal de destino en YouTube."
+  },
+  "errDomSubscribe": {
+    "message": "No se ha encontrado el botón Suscribirse."
+  },
+  "errDomSubscribed": {
+    "message": "No se ha encontrado el botón de suscripción activa."
+  },
+  "errDomUnsubscribe": {
+    "message": "No se ha encontrado la opción para cancelar la suscripción."
+  },
+  "errDomConfirm": {
+    "message": "No se ha encontrado el botón para confirmar la cancelación."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ canal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

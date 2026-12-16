@@ -1,3 +1,4 @@
+import { bridgeError, channelCount, t } from '../src/lib/i18n';
 import {
   ALARM_COOLDOWN,
   ALARM_WATCHDOG,
@@ -31,6 +32,10 @@ import type {
 let loopTimer: ReturnType<typeof setTimeout> | null = null;
 let stepInFlight = false;
 
+function withAccountTitle(account: AccountIdentity): AccountIdentity {
+  return account.title ? account : { ...account, title: t('activeAccount') };
+}
+
 async function findYouTubeTab(): Promise<chrome.tabs.Tab | null> {
   const activeMatches = await chrome.tabs.query({
     url: 'https://www.youtube.com/*',
@@ -53,7 +58,7 @@ async function sendBridgeMessage<T>(
       return {
         ok: false,
         code: 'NETWORK',
-        error: 'No response from YouTube tab. Try refreshing the YouTube tab.',
+        errorKey: 'errConnect',
       };
     }
     return res;
@@ -61,7 +66,7 @@ async function sendBridgeMessage<T>(
     return {
       ok: false,
       code: 'NETWORK',
-      error: 'Could not connect to the YouTube tab. Refresh YouTube and try again.',
+      errorKey: 'errConnect',
     };
   }
 }
@@ -115,7 +120,7 @@ function createEngineDeps(): JobEngineDeps {
         return {
           ok: false,
           errorCode: 'NO_YOUTUBE_TAB',
-          errorMessage: 'Open any youtube.com tab signed in to your target account.',
+          errorMessage: t('errTarget'),
         };
       }
 
@@ -142,7 +147,7 @@ function createEngineDeps(): JobEngineDeps {
       return {
         ok: false,
         errorCode: res.code,
-        errorMessage: res.error,
+        errorMessage: bridgeError(res),
       };
     },
   };
@@ -220,11 +225,8 @@ export default defineBackground(() => {
     } else if (alarm.name === ALARM_COOLDOWN) {
       const job = await getActiveJob();
       if (job?.status === 'rate_limited') {
-        await sendNotification(
-          'SubCaravan Ready to Resume',
-          'Cooldown ended. Open SubCaravan to continue your remaining YouTube subscriptions.',
-        );
-        await updateBadge('RDY', '#10B981');
+        await sendNotification(t('readyTitle'), t('readyBody'));
+        await updateBadge('✓', '#10B981');
       }
     }
   });
@@ -248,7 +250,7 @@ export default defineBackground(() => {
               sendResponse({
                 ok: false,
                 code: 'NO_YOUTUBE_TAB',
-                error: 'No YouTube tab open. Open YouTube to detect your active channel.',
+                error: t('errNoTab'),
               } satisfies ExtensionResponse);
               return;
             }
@@ -258,12 +260,12 @@ export default defineBackground(() => {
             if (res.ok) {
               sendResponse({
                 ok: true,
-                data: res.data,
+                data: withAccountTitle(res.data),
               } satisfies ExtensionResponse<AccountIdentity>);
             } else {
               sendResponse({
                 ok: false,
-                error: res.error,
+                error: bridgeError(res),
                 code: res.code,
               } satisfies ExtensionResponse);
             }
@@ -276,7 +278,7 @@ export default defineBackground(() => {
               sendResponse({
                 ok: false,
                 code: 'NO_YOUTUBE_TAB',
-                error: 'No YouTube tab open. Open YouTube first.',
+                error: t('errNoTab'),
               } satisfies ExtensionResponse);
               return;
             }
@@ -289,17 +291,18 @@ export default defineBackground(() => {
             if (!channelsRes.ok) {
               sendResponse({
                 ok: false,
-                error: channelsRes.error,
+                error: bridgeError(channelsRes),
                 code: channelsRes.code,
               } satisfies ExtensionResponse);
               return;
             }
 
-            const accountName = accountRes.ok ? accountRes.data.title : undefined;
+            const account = accountRes.ok ? withAccountTitle(accountRes.data) : null;
+            const accountName = account?.title;
             const snapshot = createSnapshotObject({
               name:
                 message.saveSnapshotName?.trim() ||
-                `${accountName ? `${accountName} · ` : ''}${channelsRes.data.length} channels`,
+                `${accountName ? `${accountName} · ` : ''}${channelCount(channelsRes.data.length)}`,
               source: 'capture',
               accountName,
               channels: channelsRes.data,
@@ -309,7 +312,7 @@ export default defineBackground(() => {
               ok: true,
               data: {
                 snapshot,
-                account: accountRes.ok ? accountRes.data : null,
+                account,
                 usedFallback: Boolean(channelsRes.usedFallback),
               },
             } satisfies ExtensionResponse);
@@ -370,7 +373,7 @@ export default defineBackground(() => {
             if (!job) {
               sendResponse({
                 ok: false,
-                error: 'No failed channels to retry.',
+                error: t('errNoRetry'),
               } satisfies ExtensionResponse);
               return;
             }
@@ -399,11 +402,11 @@ export default defineBackground(() => {
             return;
           }
         }
-      } catch (err) {
+      } catch {
         sendResponse({
           ok: false,
           code: 'UNKNOWN',
-          error: err instanceof Error ? err.message : 'Background worker error.',
+          error: t('errBackground'),
         } satisfies ExtensionResponse);
       }
     })();

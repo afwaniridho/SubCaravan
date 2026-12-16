@@ -1,0 +1,987 @@
+{
+  "appName": {
+    "message": "SubCaravan - نقل اشتراكات YouTube™ وتصديرها وإدارتها"
+  },
+  "appShortName": {
+    "message": "SubCaravan"
+  },
+  "appDesc": {
+    "message": "انقل اشتراكات YouTube بين الحسابات واحفظ نسخة احتياطية أو ألغِ عدة اشتراكات دفعة واحدة. استورد ملفات Takeout وOPML محليًا."
+  },
+  "actionTitle": {
+    "message": "فتح SubCaravan"
+  },
+  "languageTag": {
+    "message": "ar"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "مرحبًا بك في SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "مساحة عمل SubCaravan"
+  },
+  "local": {
+    "message": "محلي"
+  },
+  "refreshAccount": {
+    "message": "تحديث حساب YouTube النشط"
+  },
+  "openWorkspaceTab": {
+    "message": "فتح مساحة العمل في علامة تبويب جديدة"
+  },
+  "workspace": {
+    "message": "مساحة العمل"
+  },
+  "brand": {
+    "message": "علامة تجارية"
+  },
+  "detectingAccount": {
+    "message": "جارٍ التعرف على حساب YouTube…"
+  },
+  "connectAccount": {
+    "message": "افتح YouTube لربط قناتك"
+  },
+  "openYouTube": {
+    "message": "فتح YouTube"
+  },
+  "pausedLimit": {
+    "message": "متوقف مؤقتًا (الحد)"
+  },
+  "navigation": {
+    "message": "الأقسام الرئيسية"
+  },
+  "migrate": {
+    "message": "نقل"
+  },
+  "snapshots": {
+    "message": "النسخ"
+  },
+  "history": {
+    "message": "السجل"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "back": {
+    "message": "رجوع"
+  },
+  "tagline": {
+    "message": "نقل اشتراكات YouTube™ وتصديرها وإدارتها"
+  },
+  "privacyBadge": {
+    "message": "محلي بالكامل · بلا تتبّع · بلا مفاتيح API"
+  },
+  "welcomeHeading": {
+    "message": "انقل اشتراكاتك على YouTube أو احفظ نسخة احتياطية منها"
+  },
+  "welcomeIntro": {
+    "message": "احفظ اشتراكات حساب شخصي أو حساب علامة تجارية بأي لغة، أو استورد أرشيف Google Takeout. يمكنك مقارنة القوائم وتصدير نسخ بصيغ CSV وJSON وOPML أو إلغاء عدة اشتراكات دفعة واحدة، وكل ذلك داخل المتصفح."
+  },
+  "quickStart": {
+    "message": "دليل البدء السريع"
+  },
+  "step": {
+    "message": "الخطوة $STEP$",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "تثبيت SubCaravan في شريط الأدوات"
+  },
+  "pinHelp": {
+    "message": "انقر على رمز قطعة الأحجية في شريط أدوات المتصفح وثبّت SubCaravan لتتمكن من فتح اللوحة الجانبية بجوار YouTube في أي وقت."
+  },
+  "captureTitle": {
+    "message": "جلب الاشتراكات أو استيرادها"
+  },
+  "captureHelp": {
+    "message": "سجّل الدخول إلى YouTube بالحساب المصدر وانقر على «$BUTTON$»، أو أفلت ملفًا بصيغة \u200e.zip أو \u200e.csv أو \u200e.opml من Google Takeout.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "تبديل الحساب والمقارنة وبدء النقل"
+  },
+  "compareHelp": {
+    "message": "انتقل إلى حساب YouTube الوجهة وانقر على «$BUTTON$» لتخطّي الاشتراكات المكررة. ثم ابدأ النقل في الخلفية.",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "أبقِ علامة تبويب YouTube مفتوحة أثناء النقل. إذا بلغت الحد اليومي في YouTube (نحو $LIMIT$ اشتراكًا جديدًا)، يتوقف SubCaravan مؤقتًا ويحفظ قائمة الانتظار ويُعلمك عندما يمكنك المتابعة.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "فتح اشتراكات YouTube"
+  },
+  "openWorkspace": {
+    "message": "فتح مساحة العمل الكاملة"
+  },
+  "disclaimer": {
+    "message": "مجاني ومفتوح المصدر · مستقل عن Google LLC وYouTube."
+  },
+  "feedback": {
+    "message": "الإبلاغ عن مشكلة أو اقتراح ميزة"
+  },
+  "capture": {
+    "message": "جلب"
+  },
+  "curate": {
+    "message": "اختيار"
+  },
+  "run": {
+    "message": "تشغيل"
+  },
+  "report": {
+    "message": "التقرير"
+  },
+  "captureHeading": {
+    "message": "جلب الاشتراكات من علامة تبويب YouTube النشطة"
+  },
+  "captureDescription": {
+    "message": "اجلب جميع اشتراكات حسابك الحالي على YouTube، بما في ذلك حسابات العلامات التجارية. تعمل الإضافة بجميع لغات YouTube دون مفتاح API."
+  },
+  "capturing": {
+    "message": "جارٍ جلب الاشتراكات…"
+  },
+  "captureProgress": {
+    "message": "جارٍ الجلب… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "جلب اشتراكات $ACCOUNT$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "جلب اشتراكات الحساب النشط"
+  },
+  "importHeading": {
+    "message": "استيراد من Google Takeout أو من ملف"
+  },
+  "importDescription": {
+    "message": "تدعم الإضافة ملفات \u200e.csv و\u200e.json و\u200e.opml وأرشيفات Google Takeout (\u200e.zip) بأي لغة."
+  },
+  "readingArchive": {
+    "message": "جارٍ قراءة الأرشيف…"
+  },
+  "dropFile": {
+    "message": "أفلت ملف Takeout بصيغة \u200e.zip أو \u200e.csv هنا أو انقر لاختيار ملف"
+  },
+  "processedLocally": {
+    "message": "تتم المعالجة بالكامل في متصفحك"
+  },
+  "hidePaste": {
+    "message": "إخفاء مربع اللصق"
+  },
+  "showPaste": {
+    "message": "لصق المعرّفات أو الروابط"
+  },
+  "savedSnapshots": {
+    "message": "النسخ المحفوظة ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "مثل ‎@mkbhd أو ‎https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "تحميل القنوات الملصقة"
+  },
+  "recentSnapshots": {
+    "message": "أحدث النسخ المحلية"
+  },
+  "fallbackCapture": {
+    "message": "تم جلب الاشتراكات باستخدام بنية الصفحة (DOM)."
+  },
+  "importSuccess": {
+    "message": "اكتمل الاستيراد من $FILE$ وحُفظت نسخة تضم $CHANNELS$.",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "تعذّرت قراءة الملف. تحقّق من الصيغة وحاول مجددًا."
+  },
+  "errPaste": {
+    "message": "لم نعثر على معرّفات تبدأ بعلامة @ أو روابط قنوات أو معرّفات قنوات تبدأ بالحرفين UC."
+  },
+  "pastedList": {
+    "message": "قائمة ملصقة ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "مقارنة مع حساب الوجهة"
+  },
+  "activeAccount": {
+    "message": "حساب YouTube النشط"
+  },
+  "compareResult": {
+    "message": "مقارنة مع $ACCOUNT$ · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "قنوات جديدة ($ADDED$) · اشتراكات حالية ($EXISTING$)",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "يجب أن يحتوي ملف JSON على مصفوفة «channels» أو نسخة محفوظة من SubCaravan."
+  },
+  "errArchive": {
+    "message": "لم نعثر على ملف CSV للاشتراكات. تأكّد من أن أرشيف Google Takeout يتضمّن اشتراكات YouTube."
+  },
+  "errCsv": {
+    "message": "لم نعثر على صفوف قنوات صالحة في ملف CSV."
+  },
+  "errJson": {
+    "message": "لم نعثر على قنوات في ملف JSON."
+  },
+  "errOpml": {
+    "message": "لم نعثر على خلاصات RSS من YouTube في ملف OPML."
+  },
+  "errUnsupported": {
+    "message": "صيغة الملف غير مدعومة. اختر ملفًا بصيغة \u200e.zip أو \u200e.csv أو \u200e.json أو \u200e.opml وحاول مرة أخرى."
+  },
+  "opmlTitle": {
+    "message": "اشتراكات YouTube في SubCaravan"
+  },
+  "allCount": {
+    "message": "الكل ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "المحددة ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "الجديدة ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "المشترَك فيها ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "تم تحديد $SELECTED$ من $TOTAL$",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "جارٍ إجراء المقارنة…"
+  },
+  "compareAccount": {
+    "message": "مقارنة مع الحساب النشط"
+  },
+  "searchChannels": {
+    "message": "ابحث بالاسم أو ‎@المعرّف أو ID…"
+  },
+  "selectAll": {
+    "message": "الكل"
+  },
+  "selectNone": {
+    "message": "إلغاء التحديد"
+  },
+  "noMatches": {
+    "message": "لا توجد قنوات تطابق البحث أو الفلتر."
+  },
+  "subscribed": {
+    "message": "مشترَك فيها"
+  },
+  "bellTitle": {
+    "message": "الإشعارات · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "متابعة ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "إعدادات النقل"
+  },
+  "queued": {
+    "message": "في قائمة الانتظار · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "في قائمة انتظار $ACCOUNT$ · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "اليوم · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "الإجراء"
+  },
+  "subscribe": {
+    "message": "اشتراك"
+  },
+  "unsubscribe": {
+    "message": "إلغاء الاشتراك"
+  },
+  "bulkUnsubscribe": {
+    "message": "إلغاء اشتراكات متعددة"
+  },
+  "pacing": {
+    "message": "السرعة لتجنّب تجاوز حدود الطلبات"
+  },
+  "safe": {
+    "message": "آمنة"
+  },
+  "balanced": {
+    "message": "متوازنة"
+  },
+  "custom": {
+    "message": "مخصّصة"
+  },
+  "bellPreference": {
+    "message": "تفضيلات الإشعارات"
+  },
+  "bellDefault": {
+    "message": "استخدام إعداد YouTube التلقائي"
+  },
+  "bellSource": {
+    "message": "مطابقة إعدادات النسخة الأصلية"
+  },
+  "bellAll": {
+    "message": "كل الإشعارات"
+  },
+  "bellPersonalized": {
+    "message": "إشعارات مخصّصة"
+  },
+  "bellNone": {
+    "message": "بلا إشعارات"
+  },
+  "limitWarning": {
+    "message": "يسمح YouTube بنحو $LIMIT$ اشتراكًا متتاليًا في اليوم. إذا أوقف YouTube المعالجة، يحفظ SubCaravan العناصر المتبقية ويُعلمك عندما يمكنك المتابعة.",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "بدء الاشتراك ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "إلغاء الاشتراكات ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "هل تريد إلغاء الاشتراك في القنوات المحددة ($CHANNELS$)؟",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "يحفظ SubCaravan نسخة احتياطية تلقائيًا قبل إلغاء أي اشتراك لتتمكن من استعادة اشتراكاتك لاحقًا."
+  },
+  "subscribing": {
+    "message": "جارٍ الاشتراك في الخلفية"
+  },
+  "unsubscribing": {
+    "message": "جارٍ إلغاء الاشتراكات في الخلفية"
+  },
+  "working": {
+    "message": "جارٍ العمل…"
+  },
+  "transferProgress": {
+    "message": "تقدّم النقل"
+  },
+  "succeeded": {
+    "message": "نجحت"
+  },
+  "remaining": {
+    "message": "المتبقية"
+  },
+  "failed": {
+    "message": "فشلت"
+  },
+  "rateLimitHeading": {
+    "message": "بلغت حد YouTube. توقفت قائمة الانتظار مؤقتًا."
+  },
+  "cooldown": {
+    "message": "وقت الانتظار المقترح · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "إيقاف مؤقت"
+  },
+  "resume": {
+    "message": "استئناف المعالجة"
+  },
+  "stop": {
+    "message": "إيقاف"
+  },
+  "backgroundHint": {
+    "message": "يمكنك تبديل علامات التبويب أو متابعة التصفّح أثناء تنفيذ النقل في الخلفية."
+  },
+  "stopped": {
+    "message": "توقّف النقل"
+  },
+  "complete": {
+    "message": "اكتمل النقل"
+  },
+  "resultSummary": {
+    "message": "نجحت ($SUCCEEDED$) · تم تخطّيها ($SKIPPED$) · فشلت ($FAILED$)",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "تصدير CSV"
+  },
+  "failedCount": {
+    "message": "فشلت ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "نجحت ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "تم تخطّيها ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "تم التخطّي"
+  },
+  "newTransfer": {
+    "message": "نقل جديد"
+  },
+  "retryFailed": {
+    "message": "إعادة محاولة ما فشل ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "لا توجد عمليات نقل حتى الآن"
+  },
+  "historyHelp": {
+    "message": "يمكنك هنا مراجعة عمليات النقل السابقة وإعادة محاولة العمليات التي فشلت."
+  },
+  "statusRunning": {
+    "message": "قيد التشغيل"
+  },
+  "statusPaused": {
+    "message": "متوقف مؤقتًا"
+  },
+  "statusLimited": {
+    "message": "تم بلوغ الحد"
+  },
+  "statusCompleted": {
+    "message": "مكتمل"
+  },
+  "statusCancelled": {
+    "message": "ملغى"
+  },
+  "exportReport": {
+    "message": "تصدير التقرير"
+  },
+  "rate": {
+    "message": "تقييم SubCaravan"
+  },
+  "ratingHelp": {
+    "message": "هل وفّر لك SubCaravan الوقت؟ يساعد تقييمك الآخرين في العثور عليه."
+  },
+  "dismissRating": {
+    "message": "إغلاق طلب التقييم"
+  },
+  "searchSnapshots": {
+    "message": "البحث في النسخ المحفوظة…"
+  },
+  "noSnapshots": {
+    "message": "لا توجد نسخ محفوظة حتى الآن"
+  },
+  "snapshotsHelp": {
+    "message": "في قسم «$TAB$»، اجلب اشتراكات حساب YouTube النشط أو استورد ملف Takeout لإنشاء نسخة احتياطية محلية.",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "حذف $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "تحميل"
+  },
+  "deleteSnapshotTitle": {
+    "message": "هل تريد حذف النسخة؟"
+  },
+  "deleteSnapshotBody": {
+    "message": "سيتم حذف «$NAME$» نهائيًا من مساحة التخزين المحلية لهذا المتصفح.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "حذف النسخة"
+  },
+  "sourceCapture": {
+    "message": "جلب من YouTube"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "استيراد يدوي"
+  },
+  "sourceBackup": {
+    "message": "نسخة احتياطية قبل إلغاء الاشتراكات"
+  },
+  "backupName": {
+    "message": "نسخة احتياطية قبل إلغاء الاشتراكات ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "نسخة · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "المظهر"
+  },
+  "systemTheme": {
+    "message": "النظام ($THEME$)",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "فاتح"
+  },
+  "dark": {
+    "message": "داكن"
+  },
+  "defaults": {
+    "message": "إعدادات النقل التلقائية"
+  },
+  "defaultPacing": {
+    "message": "السرعة التلقائية"
+  },
+  "safeOption": {
+    "message": "آمنة ($RANGE$ مع توقف بين المجموعات)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "متوازنة ($RANGE$)",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "نطاق انتظار مخصّص"
+  },
+  "minDelay": {
+    "message": "أقصر انتظار (ملي ثانية)"
+  },
+  "maxDelay": {
+    "message": "أطول انتظار (ملي ثانية)"
+  },
+  "defaultBell": {
+    "message": "إعدادات الإشعارات التلقائية"
+  },
+  "desktopNotifications": {
+    "message": "إشعارات سطح المكتب عند انتهاء النقل أو إيقافه مؤقتًا"
+  },
+  "preferDom": {
+    "message": "تفضيل الطريقة البديلة باستخدام بنية الصفحة (DOM)"
+  },
+  "privacyData": {
+    "message": "الخصوصية والبيانات"
+  },
+  "privacyHelp": {
+    "message": "يعمل SubCaravan محليًا في متصفحك. ولا يجمع قوائم قنواتك أو بيانات تسجيل الدخول أو إحصاءات الاستخدام."
+  },
+  "clearData": {
+    "message": "مسح النسخ المحلية والسجل"
+  },
+  "clearTitle": {
+    "message": "هل تريد مسح جميع البيانات المحلية؟"
+  },
+  "clearBody": {
+    "message": "سيتم حذف كل النسخ المحفوظة والعناصر في قائمة الانتظار وسجل النقل نهائيًا من الملف الشخصي الحالي للمتصفح."
+  },
+  "clearConfirm": {
+    "message": "مسح الكل"
+  },
+  "readyTitle": {
+    "message": "SubCaravan جاهز للاستئناف"
+  },
+  "readyBody": {
+    "message": "انتهت فترة الانتظار. افتح SubCaravan لمتابعة الاشتراك في قنوات YouTube."
+  },
+  "completeTitle": {
+    "message": "اكتمل النقل في SubCaravan"
+  },
+  "pausedTitle": {
+    "message": "توقف SubCaravan مؤقتًا لبلوغ حد YouTube"
+  },
+  "pausedBody": {
+    "message": "تم حفظ تقدّمك. سيذكّرك SubCaravan عندما يمكنك الاستئناف."
+  },
+  "subscribedTo": {
+    "message": "تم الاشتراك في $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "تم إلغاء الاشتراك في $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "أوقف المستخدم العملية مؤقتًا"
+  },
+  "resuming": {
+    "message": "جارٍ استئناف معالجة القائمة…"
+  },
+  "cancelledByUser": {
+    "message": "ألغى المستخدم العملية"
+  },
+  "retrying": {
+    "message": "جارٍ إعادة محاولة العمليات التي فشلت…"
+  },
+  "errWorker": {
+    "message": "لم تستجب خدمة الخلفية. افتح SubCaravan مجددًا وأعِد المحاولة."
+  },
+  "errBackground": {
+    "message": "حدث خطأ في خدمة الخلفية. حاول مجددًا."
+  },
+  "errConnect": {
+    "message": "تعذّر الاتصال بعلامة تبويب YouTube. أعِد تحميل YouTube وحاول مجددًا."
+  },
+  "errNoTab": {
+    "message": "افتح YouTube للتعرّف على قناتك النشطة."
+  },
+  "errTarget": {
+    "message": "افتح YouTube وسجّل الدخول بحساب الوجهة."
+  },
+  "errNoRetry": {
+    "message": "لا توجد عمليات فاشلة لإعادة المحاولة."
+  },
+  "errLimit": {
+    "message": "بلغت حد طلبات YouTube. تم حفظ قائمة الانتظار."
+  },
+  "errOperation": {
+    "message": "فشلت العملية."
+  },
+  "errLoading": {
+    "message": "افتح YouTube وانتظر حتى يكتمل تحميل الصفحة."
+  },
+  "errSignIn": {
+    "message": "سجّل الدخول إلى YouTube أولًا."
+  },
+  "errInvalidHandle": {
+    "message": "المعرّف «$HANDLE$» غير صالح.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "تعذّر العثور على معرّف القناة المقابل لـ $HANDLE$.",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "تعذّر الوصول إلى YouTube. تحقّق من الاتصال وحاول مجددًا."
+  },
+  "errTimeout": {
+    "message": "لم يستجب YouTube في الوقت المحدد. أعِد تحميل علامة تبويب YouTube وحاول مجددًا."
+  },
+  "errAuth": {
+    "message": "انتهت جلسة YouTube أو سجّلت الخروج. أعِد تحميل YouTube وتحقّق من حسابك النشط."
+  },
+  "errDaily": {
+    "message": "بلغت الحد اليومي لاشتراكات YouTube. تم حفظ قائمة الانتظار للمتابعة لاحقًا."
+  },
+  "errTotal": {
+    "message": "بلغ حساب YouTube هذا الحد الأقصى لعدد الاشتراكات."
+  },
+  "errNotFound": {
+    "message": "تعذّر العثور على هذه القناة أو أغلقها YouTube."
+  },
+  "errServer": {
+    "message": "خطأ مؤقت في خادم YouTube ‏($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "رفض YouTube الطلب ($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "استجابة غير متوقعة من YouTube ‏($STATUS$).",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "افتح ‎youtube.com/feed/channels لقراءة الاشتراكات من الصفحة."
+  },
+  "errDomEmpty": {
+    "message": "لم نعثر على قنوات في صفحة الاشتراكات."
+  },
+  "errDomCapture": {
+    "message": "تعذّرت قراءة الاشتراكات من الصفحة."
+  },
+  "errDomTarget": {
+    "message": "افتح القناة المطلوبة على YouTube أولًا."
+  },
+  "errDomSubscribe": {
+    "message": "تعذّر العثور على زر الاشتراك."
+  },
+  "errDomSubscribed": {
+    "message": "تعذّر العثور على زر «مشترِك»."
+  },
+  "errDomUnsubscribe": {
+    "message": "تعذّر العثور على خيار إلغاء الاشتراك."
+  },
+  "errDomConfirm": {
+    "message": "تعذّر العثور على زر تأكيد إلغاء الاشتراك."
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ قناة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ قناة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ قنوات",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ قناة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ قناة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ قناة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

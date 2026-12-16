@@ -1,6 +1,9 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { dedupeChannels, isCanonicalChannelId, normalizeHandle } from './diff';
+import { t } from './i18n';
 import type { BellPreference, ChannelRecord, Snapshot, SnapshotSource, TransferJob } from './types';
+
+export class ImportError extends Error {}
 
 export interface ImportResult {
   channels: ChannelRecord[];
@@ -215,7 +218,7 @@ export function parseJsonChannels(jsonText: string): ChannelRecord[] {
       : null;
 
   if (!list) {
-    throw new Error('JSON file does not contain a channels array or SubCaravan snapshot.');
+    throw new ImportError(t('errJsonFormat'));
   }
 
   const channels: ChannelRecord[] = [];
@@ -343,9 +346,7 @@ export function parseTakeoutZipBytes(bytes: Uint8Array): ImportResult {
     }
   }
 
-  throw new Error(
-    'No YouTube subscriptions CSV found inside the archive. Ensure your Google Takeout export includes YouTube subscriptions.',
-  );
+  throw new ImportError(t('errArchive'));
 }
 
 export async function importFromFile(file: File): Promise<ImportResult> {
@@ -359,19 +360,19 @@ export async function importFromFile(file: File): Promise<ImportResult> {
   const text = await file.text();
   if (name.endsWith('.csv') || name.endsWith('.tsv')) {
     const channels = parseCsvChannels(text);
-    if (channels.length === 0) throw new Error('No valid channel rows found in CSV file.');
+    if (channels.length === 0) throw new ImportError(t('errCsv'));
     return { channels, source: 'csv', warnings: [] };
   }
 
   if (name.endsWith('.json')) {
     const channels = parseJsonChannels(text);
-    if (channels.length === 0) throw new Error('No channels found in JSON file.');
+    if (channels.length === 0) throw new ImportError(t('errJson'));
     return { channels, source: 'json', warnings: [] };
   }
 
   if (name.endsWith('.opml') || name.endsWith('.xml')) {
     const channels = parseOpmlChannels(text);
-    if (channels.length === 0) throw new Error('No YouTube RSS outlines found in OPML file.');
+    if (channels.length === 0) throw new ImportError(t('errOpml'));
     return { channels, source: 'opml', warnings: [] };
   }
 
@@ -380,7 +381,7 @@ export async function importFromFile(file: File): Promise<ImportResult> {
     return { channels: fallback, source: 'manual', warnings: [] };
   }
 
-  throw new Error('Unsupported file format. Please select a .zip, .csv, .json, or .opml file.');
+  throw new ImportError(t('errUnsupported'));
 }
 
 function csvCell(value: string): string {
@@ -413,10 +414,7 @@ export function exportToJson(snapshot: Snapshot): string {
   return JSON.stringify(snapshot, null, 2);
 }
 
-export function exportToOpml(
-  channels: ChannelRecord[],
-  title = 'SubCaravan YouTube Subscriptions',
-): string {
+export function exportToOpml(channels: ChannelRecord[], title = t('opmlTitle')): string {
   const outlines = channels
     .filter((ch) => isCanonicalChannelId(ch.channelId))
     .map((ch) => {
@@ -470,6 +468,12 @@ export function exportJobReportCsv(job: TransferJob): string {
     ].join(','),
   );
   return [header, ...lines].join('\n');
+}
+
+export function snapshotSlug(name: string): string {
+  const words = name.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu);
+  if (!words) return 'snapshot';
+  return Array.from(words.join('-')).slice(0, 32).join('').replace(/-$/, '');
 }
 
 export function triggerDownload(filename: string, content: string, mimeType: string): void {

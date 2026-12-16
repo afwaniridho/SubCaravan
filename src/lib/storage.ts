@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getLocale, t } from './i18n';
 import {
   type ChannelRecord,
   type DailyStats,
@@ -128,7 +129,9 @@ export function createSnapshotObject(params: {
 }): Snapshot {
   return {
     id: crypto.randomUUID(),
-    name: params.name.trim() || `Snapshot ${getLocalDateString()}`,
+    name:
+      params.name.trim() ||
+      t('snapshotName', new Intl.DateTimeFormat(getLocale()).format(new Date())),
     createdAt: Date.now(),
     source: params.source,
     accountName: params.accountName,

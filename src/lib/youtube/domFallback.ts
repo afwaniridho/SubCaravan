@@ -19,7 +19,7 @@ export async function collectChannelsViaDom(): Promise<BridgeResponse<ChannelRec
       return {
         ok: false,
         code: 'SCHEMA_CHANGED',
-        error: 'Navigate to youtube.com/feed/channels to use DOM collection fallback.',
+        errorKey: 'errDomPage',
       };
     }
 
@@ -98,16 +98,16 @@ export async function collectChannelsViaDom(): Promise<BridgeResponse<ChannelRec
       return {
         ok: false,
         code: 'SCHEMA_CHANGED',
-        error: 'No channel items detected on the subscriptions page.',
+        errorKey: 'errDomEmpty',
       };
     }
 
     return { ok: true, data: deduped, usedFallback: true };
-  } catch (err) {
+  } catch {
     return {
       ok: false,
       code: 'UNKNOWN',
-      error: err instanceof Error ? err.message : 'DOM fallback collection failed.',
+      errorKey: 'errDomCapture',
     };
   }
 }
@@ -129,7 +129,7 @@ export async function executeOnCurrentChannelDom(
     return {
       ok: false,
       code: 'SCHEMA_CHANGED',
-      error: 'DOM fallback requires navigating to the target channel URL first.',
+      errorKey: 'errDomTarget',
     };
   }
 
@@ -147,7 +147,7 @@ export async function executeOnCurrentChannelDom(
       'ytd-subscribe-button-renderer #subscribe-button-shape button, yt-subscribe-button-view-model button',
     );
     if (!btn) {
-      return { ok: false, code: 'SCHEMA_CHANGED', error: 'Subscribe button not found.' };
+      return { ok: false, code: 'SCHEMA_CHANGED', errorKey: 'errDomSubscribe' };
     }
     btn.click();
     await sleep(450);
@@ -162,7 +162,7 @@ export async function executeOnCurrentChannelDom(
     'ytd-subscribe-button-renderer #notification-preference-button button, yt-subscribe-button-view-model button[aria-pressed="true"]',
   );
   if (!subbedBtn) {
-    return { ok: false, code: 'SCHEMA_CHANGED', error: 'Subscribed button not found.' };
+    return { ok: false, code: 'SCHEMA_CHANGED', errorKey: 'errDomSubscribed' };
   }
   subbedBtn.click();
   await sleep(300);
@@ -172,7 +172,7 @@ export async function executeOnCurrentChannelDom(
   );
   const unsubMenuItem = menuItems[menuItems.length - 1];
   if (!unsubMenuItem) {
-    return { ok: false, code: 'SCHEMA_CHANGED', error: 'Unsubscribe menu option not found.' };
+    return { ok: false, code: 'SCHEMA_CHANGED', errorKey: 'errDomUnsubscribe' };
   }
   unsubMenuItem.click();
   await sleep(300);
@@ -182,7 +182,7 @@ export async function executeOnCurrentChannelDom(
     return {
       ok: false,
       code: 'SCHEMA_CHANGED',
-      error: 'Unsubscribe confirmation button not found.',
+      errorKey: 'errDomConfirm',
     };
   }
   confirmBtn.click();

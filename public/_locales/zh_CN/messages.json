@@ -10,5 +10,978 @@
   },
   "actionTitle": {
     "message": "打开 SubCaravan"
+  },
+  "languageTag": {
+    "message": "zh-CN"
+  },
+  "formatCsv": {
+    "message": "CSV"
+  },
+  "formatJson": {
+    "message": "JSON"
+  },
+  "formatOpml": {
+    "message": "OPML"
+  },
+  "welcomeTitle": {
+    "message": "欢迎使用 SubCaravan"
+  },
+  "workspaceTitle": {
+    "message": "SubCaravan 工作区"
+  },
+  "local": {
+    "message": "本地"
+  },
+  "refreshAccount": {
+    "message": "刷新当前 YouTube 账号"
+  },
+  "openWorkspaceTab": {
+    "message": "在新标签页中打开工作区"
+  },
+  "workspace": {
+    "message": "工作区"
+  },
+  "brand": {
+    "message": "品牌账号"
+  },
+  "detectingAccount": {
+    "message": "正在检测 YouTube 账号…"
+  },
+  "connectAccount": {
+    "message": "打开 YouTube 以关联你的频道"
+  },
+  "openYouTube": {
+    "message": "打开 YouTube"
+  },
+  "pausedLimit": {
+    "message": "已暂停（达到上限）"
+  },
+  "navigation": {
+    "message": "主要功能"
+  },
+  "migrate": {
+    "message": "转移"
+  },
+  "snapshots": {
+    "message": "快照"
+  },
+  "history": {
+    "message": "历史记录"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "tagline": {
+    "message": "转移、导出和管理 YouTube™ 频道订阅"
+  },
+  "privacyBadge": {
+    "message": "完全在本地运行 · 无跟踪 · 无需 API 密钥"
+  },
+  "welcomeHeading": {
+    "message": "转移或备份你的 YouTube 订阅"
+  },
+  "welcomeIntro": {
+    "message": "保存任意语言的个人账号或品牌账号的订阅，也可以导入 Google Takeout 归档文件。在浏览器中即可对比列表、导出 CSV、JSON 或 OPML 备份，或批量取消订阅。"
+  },
+  "quickStart": {
+    "message": "快速入门"
+  },
+  "step": {
+    "message": "第 $STEP$ 步",
+    "placeholders": {
+      "step": {
+        "content": "$1"
+      }
+    }
+  },
+  "pinTitle": {
+    "message": "固定 SubCaravan"
+  },
+  "pinHelp": {
+    "message": "点击浏览器工具栏中的拼图图标，固定 SubCaravan，即可随时在 YouTube 旁边打开侧边栏。"
+  },
+  "captureTitle": {
+    "message": "获取或导入订阅"
+  },
+  "captureHelp": {
+    "message": "用源账号登录 YouTube，点击“$BUTTON$”，或拖入 Google Takeout 的 .zip、.csv 或 .opml 文件。",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "compareTitle": {
+    "message": "切换账号、对比并开始转移"
+  },
+  "compareHelp": {
+    "message": "切换到目标 YouTube 账号，点击“$BUTTON$”跳过重复订阅，然后在后台开始转移。",
+    "placeholders": {
+      "button": {
+        "content": "$1"
+      }
+    }
+  },
+  "largeListHelp": {
+    "message": "转移期间请保持至少一个 YouTube 标签页处于打开状态。达到 YouTube 每日上限（约 $LIMIT$ 个新订阅）后，SubCaravan 会暂停并保存队列，等可以继续时通知你。",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "openSubscriptions": {
+    "message": "打开 YouTube 订阅列表"
+  },
+  "openWorkspace": {
+    "message": "打开完整工作区"
+  },
+  "disclaimer": {
+    "message": "免费开源 · 独立工具，与 Google LLC 或 YouTube 无关联。"
+  },
+  "feedback": {
+    "message": "报告问题或提出功能建议"
+  },
+  "capture": {
+    "message": "获取"
+  },
+  "curate": {
+    "message": "选择"
+  },
+  "run": {
+    "message": "执行"
+  },
+  "report": {
+    "message": "报告"
+  },
+  "captureHeading": {
+    "message": "从当前 YouTube 标签页获取"
+  },
+  "captureDescription": {
+    "message": "读取已登录的 YouTube 账号的所有订阅，包括品牌账号。支持 YouTube 的所有界面语言，无需 API 密钥。"
+  },
+  "capturing": {
+    "message": "正在获取订阅…"
+  },
+  "captureProgress": {
+    "message": "正在获取… $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureAccount": {
+    "message": "获取 $ACCOUNT$ 的订阅",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureActive": {
+    "message": "获取当前账号的订阅"
+  },
+  "importHeading": {
+    "message": "导入 Google Takeout 或其他文件"
+  },
+  "importDescription": {
+    "message": "支持任意语言的 Google Takeout 归档文件（.zip），以及 .csv、.json 和 .opml 文件。"
+  },
+  "readingArchive": {
+    "message": "正在读取归档文件…"
+  },
+  "dropFile": {
+    "message": "将 Takeout 的 .zip 或 .csv 文件拖到这里，或点击选择文件"
+  },
+  "processedLocally": {
+    "message": "所有处理都在你的浏览器中完成"
+  },
+  "hidePaste": {
+    "message": "隐藏粘贴框"
+  },
+  "showPaste": {
+    "message": "粘贴频道标识名或网址"
+  },
+  "savedSnapshots": {
+    "message": "已保存的快照（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "pasteExample": {
+    "message": "例如 @mkbhd 或 https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"
+  },
+  "loadPasted": {
+    "message": "加载粘贴的频道"
+  },
+  "recentSnapshots": {
+    "message": "最近的本地快照"
+  },
+  "fallbackCapture": {
+    "message": "已通过页面结构（DOM）获取订阅。"
+  },
+  "importSuccess": {
+    "message": "已从 $FILE$ 导入 $CHANNELS$并保存快照。",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      },
+      "file": {
+        "content": "$2"
+      }
+    }
+  },
+  "errParseFile": {
+    "message": "无法读取文件。请检查格式后重试。"
+  },
+  "errPaste": {
+    "message": "未找到 @频道标识名、频道网址或以 UC 开头的频道 ID。"
+  },
+  "pastedList": {
+    "message": "粘贴的列表（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "targetCompare": {
+    "message": "目标账号对比"
+  },
+  "activeAccount": {
+    "message": "当前 YouTube 账号"
+  },
+  "compareResult": {
+    "message": "与 $ACCOUNT$ 对比 · $SUMMARY$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "diffSummary": {
+    "message": "新增（$ADDED$）· 已订阅（$EXISTING$）",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "existing": {
+        "content": "$2"
+      }
+    }
+  },
+  "errJsonFormat": {
+    "message": "JSON 文件必须包含 channels 数组或 SubCaravan 快照。"
+  },
+  "errArchive": {
+    "message": "未找到订阅 CSV 文件。请确认 Google Takeout 归档文件中包含 YouTube 订阅。"
+  },
+  "errCsv": {
+    "message": "CSV 文件中没有有效的频道记录。"
+  },
+  "errJson": {
+    "message": "JSON 文件中没有找到频道。"
+  },
+  "errOpml": {
+    "message": "OPML 文件中没有找到 YouTube RSS 订阅源。"
+  },
+  "errUnsupported": {
+    "message": "不支持此文件格式。请选择 .zip、.csv、.json 或 .opml 文件。"
+  },
+  "opmlTitle": {
+    "message": "SubCaravan 的 YouTube 订阅"
+  },
+  "allCount": {
+    "message": "全部（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selectedCount": {
+    "message": "已选（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "newCount": {
+    "message": "新增（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "subscribedCount": {
+    "message": "已订阅（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "selection": {
+    "message": "已选 $SELECTED$ 个，共 $TOTAL$ 个",
+    "placeholders": {
+      "selected": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "comparing": {
+    "message": "正在对比…"
+  },
+  "compareAccount": {
+    "message": "与当前账号对比"
+  },
+  "searchChannels": {
+    "message": "搜索名称、@标识名或 ID…"
+  },
+  "selectAll": {
+    "message": "全选"
+  },
+  "selectNone": {
+    "message": "全不选"
+  },
+  "noMatches": {
+    "message": "没有符合搜索或筛选条件的频道。"
+  },
+  "subscribed": {
+    "message": "已订阅"
+  },
+  "bellTitle": {
+    "message": "通知 · $PREFERENCE$",
+    "placeholders": {
+      "preference": {
+        "content": "$1"
+      }
+    }
+  },
+  "continueButton": {
+    "message": "继续（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "transferConfig": {
+    "message": "转移设置"
+  },
+  "queued": {
+    "message": "已排队 · $CHANNELS$",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "queuedFor": {
+    "message": "$ACCOUNT$ 的队列 · $CHANNELS$",
+    "placeholders": {
+      "account": {
+        "content": "$1"
+      },
+      "channels": {
+        "content": "$2"
+      }
+    }
+  },
+  "today": {
+    "message": "今天 · $PROGRESS$",
+    "placeholders": {
+      "progress": {
+        "content": "$1"
+      }
+    }
+  },
+  "action": {
+    "message": "操作"
+  },
+  "subscribe": {
+    "message": "订阅"
+  },
+  "unsubscribe": {
+    "message": "取消订阅"
+  },
+  "bulkUnsubscribe": {
+    "message": "批量取消订阅"
+  },
+  "pacing": {
+    "message": "控制操作速度以避免触发频率限制"
+  },
+  "safe": {
+    "message": "安全"
+  },
+  "balanced": {
+    "message": "均衡"
+  },
+  "custom": {
+    "message": "自定义"
+  },
+  "bellPreference": {
+    "message": "通知偏好设置"
+  },
+  "bellDefault": {
+    "message": "保留 YouTube 默认设置"
+  },
+  "bellSource": {
+    "message": "与源快照的设置保持一致"
+  },
+  "bellAll": {
+    "message": "所有通知"
+  },
+  "bellPersonalized": {
+    "message": "个性化通知"
+  },
+  "bellNone": {
+    "message": "不接收通知"
+  },
+  "limitWarning": {
+    "message": "YouTube 每天允许快速订阅约 $LIMIT$ 个频道。如果 YouTube 暂停处理，SubCaravan 会保存剩余队列，并在可以继续时通知你。",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "startSubscribe": {
+    "message": "开始订阅（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "startUnsubscribe": {
+    "message": "取消订阅（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmUnsubscribe": {
+    "message": "确定要取消订阅这 $CHANNELS$吗？",
+    "placeholders": {
+      "channels": {
+        "content": "$1"
+      }
+    }
+  },
+  "backupNotice": {
+    "message": "取消订阅前，SubCaravan 会自动保存备份，方便你日后恢复。"
+  },
+  "subscribing": {
+    "message": "正在后台订阅"
+  },
+  "unsubscribing": {
+    "message": "正在后台取消订阅"
+  },
+  "working": {
+    "message": "正在处理…"
+  },
+  "transferProgress": {
+    "message": "转移进度"
+  },
+  "succeeded": {
+    "message": "成功"
+  },
+  "remaining": {
+    "message": "剩余"
+  },
+  "failed": {
+    "message": "失败"
+  },
+  "rateLimitHeading": {
+    "message": "已达到 YouTube 上限，队列已暂停。"
+  },
+  "cooldown": {
+    "message": "建议等待时间 · $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      }
+    }
+  },
+  "pause": {
+    "message": "暂停"
+  },
+  "resume": {
+    "message": "继续队列"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "backgroundHint": {
+    "message": "你可以切换标签页或继续浏览，转移会在后台进行。"
+  },
+  "stopped": {
+    "message": "转移已停止"
+  },
+  "complete": {
+    "message": "转移完成"
+  },
+  "resultSummary": {
+    "message": "成功（$SUCCEEDED$）· 已跳过（$SKIPPED$）· 失败（$FAILED$）",
+    "placeholders": {
+      "succeeded": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "exportCsv": {
+    "message": "导出 CSV"
+  },
+  "failedCount": {
+    "message": "失败（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "succeededCount": {
+    "message": "成功（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedCount": {
+    "message": "已跳过（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipped": {
+    "message": "已跳过"
+  },
+  "newTransfer": {
+    "message": "新建转移"
+  },
+  "retryFailed": {
+    "message": "重试失败项（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "暂无转移记录"
+  },
+  "historyHelp": {
+    "message": "在这里查看以往的转移记录，或重试处理失败的频道。"
+  },
+  "statusRunning": {
+    "message": "正在运行"
+  },
+  "statusPaused": {
+    "message": "已暂停"
+  },
+  "statusLimited": {
+    "message": "已达到上限"
+  },
+  "statusCompleted": {
+    "message": "已完成"
+  },
+  "statusCancelled": {
+    "message": "已取消"
+  },
+  "exportReport": {
+    "message": "导出报告"
+  },
+  "rate": {
+    "message": "为 SubCaravan 评分"
+  },
+  "ratingHelp": {
+    "message": "SubCaravan 帮你节省了时间吗？你的评分能让更多人发现它。"
+  },
+  "dismissRating": {
+    "message": "关闭评分提示"
+  },
+  "searchSnapshots": {
+    "message": "搜索已保存的快照…"
+  },
+  "noSnapshots": {
+    "message": "暂无快照"
+  },
+  "snapshotsHelp": {
+    "message": "在“$TAB$”中获取当前 YouTube 账号的订阅或导入 Takeout 文件，即可创建本地备份。",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteNamed": {
+    "message": "删除 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "load": {
+    "message": "加载"
+  },
+  "deleteSnapshotTitle": {
+    "message": "删除快照？"
+  },
+  "deleteSnapshotBody": {
+    "message": "将从此浏览器的本地存储中永久删除“$NAME$”。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleteSnapshot": {
+    "message": "删除快照"
+  },
+  "sourceCapture": {
+    "message": "从 YouTube 获取"
+  },
+  "sourceTakeout": {
+    "message": "Google Takeout"
+  },
+  "sourceManual": {
+    "message": "手动导入"
+  },
+  "sourceBackup": {
+    "message": "取消订阅前的备份"
+  },
+  "backupName": {
+    "message": "取消订阅前的备份（$COUNT$）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snapshotName": {
+    "message": "快照 · $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "systemTheme": {
+    "message": "跟随系统（$THEME$）",
+    "placeholders": {
+      "theme": {
+        "content": "$1"
+      }
+    }
+  },
+  "light": {
+    "message": "浅色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "defaults": {
+    "message": "默认转移设置"
+  },
+  "defaultPacing": {
+    "message": "默认速度"
+  },
+  "safeOption": {
+    "message": "安全（$RANGE$，每批之间暂停）",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "balancedOption": {
+    "message": "均衡（$RANGE$）",
+    "placeholders": {
+      "range": {
+        "content": "$1"
+      }
+    }
+  },
+  "customOption": {
+    "message": "自定义延迟范围"
+  },
+  "minDelay": {
+    "message": "最短延迟（毫秒）"
+  },
+  "maxDelay": {
+    "message": "最长延迟（毫秒）"
+  },
+  "defaultBell": {
+    "message": "默认通知设置"
+  },
+  "desktopNotifications": {
+    "message": "转移完成或暂停时显示桌面通知"
+  },
+  "preferDom": {
+    "message": "优先使用基于 DOM 的备用方式"
+  },
+  "privacyData": {
+    "message": "隐私与数据"
+  },
+  "privacyHelp": {
+    "message": "SubCaravan 在浏览器本地运行，不会收集你的频道列表、登录凭据或使用数据。"
+  },
+  "clearData": {
+    "message": "清除本地快照和历史记录"
+  },
+  "clearTitle": {
+    "message": "清除所有本地数据？"
+  },
+  "clearBody": {
+    "message": "此浏览器个人资料中保存的所有快照、队列中的项目和转移历史记录都将被永久删除。"
+  },
+  "clearConfirm": {
+    "message": "全部清除"
+  },
+  "readyTitle": {
+    "message": "SubCaravan 可以继续了"
+  },
+  "readyBody": {
+    "message": "等待时间已结束。打开 SubCaravan 继续订阅 YouTube 频道。"
+  },
+  "completeTitle": {
+    "message": "SubCaravan 转移完成"
+  },
+  "pausedTitle": {
+    "message": "已达到 YouTube 上限，SubCaravan 已暂停"
+  },
+  "pausedBody": {
+    "message": "进度已保存。可以继续时，SubCaravan 会提醒你。"
+  },
+  "subscribedTo": {
+    "message": "已订阅 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "unsubscribedFrom": {
+    "message": "已取消订阅 $CHANNEL$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelFailed": {
+    "message": "$CHANNEL$ — $ERROR$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "pausedByUser": {
+    "message": "用户已暂停"
+  },
+  "resuming": {
+    "message": "正在恢复队列…"
+  },
+  "cancelledByUser": {
+    "message": "用户已取消"
+  },
+  "retrying": {
+    "message": "正在重试失败的频道…"
+  },
+  "errWorker": {
+    "message": "后台服务没有响应。请重新打开 SubCaravan 后重试。"
+  },
+  "errBackground": {
+    "message": "后台服务出错。请重试。"
+  },
+  "errConnect": {
+    "message": "无法连接 YouTube 标签页。请刷新 YouTube 后重试。"
+  },
+  "errNoTab": {
+    "message": "请打开 YouTube 以检测当前频道。"
+  },
+  "errTarget": {
+    "message": "请打开 YouTube 并登录目标账号。"
+  },
+  "errNoRetry": {
+    "message": "没有需要重试的失败项。"
+  },
+  "errLimit": {
+    "message": "已达到 YouTube 请求频率上限。队列已保存。"
+  },
+  "errOperation": {
+    "message": "操作失败。"
+  },
+  "errLoading": {
+    "message": "请打开 YouTube 并等待页面加载完成。"
+  },
+  "errSignIn": {
+    "message": "请先登录 YouTube。"
+  },
+  "errInvalidHandle": {
+    "message": "频道标识名“$HANDLE$”无效。",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errResolve": {
+    "message": "找不到 $HANDLE$ 对应的频道 ID。",
+    "placeholders": {
+      "handle": {
+        "content": "$1"
+      }
+    }
+  },
+  "errNetwork": {
+    "message": "无法访问 YouTube。请检查网络连接后重试。"
+  },
+  "errTimeout": {
+    "message": "YouTube 响应超时。请刷新 YouTube 标签页后重试。"
+  },
+  "errAuth": {
+    "message": "YouTube 会话已过期或账号已退出。请刷新 YouTube 并检查当前账号。"
+  },
+  "errDaily": {
+    "message": "已达到 YouTube 每日订阅上限。队列已保存，可稍后继续。"
+  },
+  "errTotal": {
+    "message": "此 YouTube 账号的订阅总数已达上限。"
+  },
+  "errNotFound": {
+    "message": "频道不存在或已被 YouTube 关闭。"
+  },
+  "errServer": {
+    "message": "YouTube 服务器暂时出错（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errRejected": {
+    "message": "YouTube 拒绝了请求（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errUnexpected": {
+    "message": "YouTube 返回了意外响应（$STATUS$）。",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "errDomPage": {
+    "message": "请打开 youtube.com/feed/channels 以从页面读取订阅。"
+  },
+  "errDomEmpty": {
+    "message": "订阅页面中没有找到频道。"
+  },
+  "errDomCapture": {
+    "message": "无法从页面读取订阅。"
+  },
+  "errDomTarget": {
+    "message": "请先在 YouTube 上打开目标频道。"
+  },
+  "errDomSubscribe": {
+    "message": "未找到“订阅”按钮。"
+  },
+  "errDomSubscribed": {
+    "message": "未找到“已订阅”按钮。"
+  },
+  "errDomUnsubscribe": {
+    "message": "未找到“取消订阅”选项。"
+  },
+  "errDomConfirm": {
+    "message": "未找到确认取消订阅的按钮。"
+  },
+  "channelCountOne": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountOther": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountFew": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountMany": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountZero": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCountTwo": {
+    "message": "$COUNT$ 个频道",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

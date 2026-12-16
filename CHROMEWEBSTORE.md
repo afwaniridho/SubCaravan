@@ -1,8 +1,8 @@
 # Chrome Web Store, Edge, Firefox & GitHub Launch Kit — SubCaravan
 
-> Last Updated: 2026-12-03 · Release `v1.1.0`
+> Last Updated: 2026-12-16 · Release `v1.1.1`
 
-Everything below is written to publish-ready standard so you can copy and paste directly into the **Chrome Web Store Developer Dashboard**, **Microsoft Edge Add-ons**, **Firefox Add-ons (AMO)**, **GitHub Repository Settings**, and **Google Search Console** — including native, idiomatic Detailed Descriptions for all 10 supported locales.
+This guide includes store listing copy for all 19 extension locales. English is the default. Review the localized descriptions and release version before submitting a new package.
 
 ---
 
@@ -23,7 +23,7 @@ Transfer, export, back up & bulk unsubscribe YouTube subscriptions across accoun
 Transfer, back up, export, and manage your YouTube™ channel subscriptions across accounts in minutes — free, open-source, 100% local, and with zero API keys or OAuth setup.
 
 WHY SUBCARAVAN
-YouTube has no built-in way to move subscriptions between personal accounts, work accounts, or Brand Accounts — and Google Takeout only exports a static CSV file with no native import button. SubCaravan bridges that gap completely inside your browser, working in every YouTube interface language with smart duplicate skipping, safe rate-limit pacing, and automatic backups.
+Move subscriptions between personal, work, and Brand Accounts in your browser. SubCaravan works with any YouTube interface language, skips channels you already follow, and lets you import Google Takeout archives. The extension follows your browser’s display language, with 19 supported languages and English as the fallback.
 
 KEY FEATURES
 • Full subscription capture — collect every subscribed channel from your active YouTube session, including Brand Accounts, regardless of your YouTube interface language.
@@ -42,9 +42,9 @@ GREAT FOR
 
 HOW TO USE
 1. Sign in to your source YouTube account and click the SubCaravan icon to open the Side Panel (or expand into the Full Workspace).
-2. Click Capture Account, or drop a Google Takeout .zip / .csv / .opml file.
-3. Switch to your target YouTube account, click Compare with Active Account to highlight only new channels, and review your selection.
-4. Choose your pacing preset and click Start Subscribe. You can switch tabs and browse normally while SubCaravan runs quietly in the background.
+2. Click “Capture active account” or drop a Google Takeout .zip / .csv / .opml file.
+3. Switch to your target YouTube account, click “Compare with active account” to highlight only new channels, and review your selection.
+4. Choose a pace and click “Start subscribing.” Keep a YouTube tab open while the transfer runs in the background.
 
 PRIVACY & PERMISSIONS
 SubCaravan does not collect any personal data, uses zero analytics, and never transmits your subscriptions to any external server. Everything stays strictly on your device.
@@ -58,25 +58,22 @@ Found a bug or have a feature request? Email zikrurridhoafwani@outlook.com or op
 
 DISCLAIMER
 SubCaravan is an independent, open-source project and is not affiliated with, endorsed by, or sponsored by Google LLC or YouTube. YouTube™ is a trademark of Google LLC.
-
-Version 1.1.0 — Added 10-language store localization, first-install quick-start guide, dismissible post-success rating prompt, upgraded store visuals, and improved Chrome Web Store discoverability.
-Version 1.0.0 — Initial release with full subscription capture, Brand Account detection, localized Takeout/OPML import and export, Smart Diff, adaptive pacing, bell sync, and safe bulk unsubscribe.
 ```
 
 ### Category & Links
 - **Category:** `Productivity`
-- **Default Language:** `English` *(with 10 bundled `_locales/` — see Section 2)*
+- **Default Language:** `English` *(with 19 bundled `_locales/` — see Section 2)*
 - **Official URL / Homepage URL:** `https://afwaniridho.github.io/SubCaravan/` *(verify in Google Search Console)*
 - **Support URL:** `https://github.com/afwaniridho/subcaravan/issues`
 - **Contact Email:** `zikrurridhoafwani@outlook.com`
 
 ---
 
-## 2. Multi-Language Store Localization — Ready to Copy & Paste (10 Locales)
+## 2. Multi-Language Store Localization — Ready to Copy & Paste (19 Locales)
 
-All 10 localized `appName` and `appDesc` strings are bundled inside `public/_locales/<locale>/messages.json` and loaded automatically by Chrome Web Store, Microsoft Edge Add-ons, and Firefox AMO.
+The extension bundles its localized title, summary, toolbar label, and interface messages in `public/_locales/<locale>/messages.json`. The manifest references the English catalog as the default.
 
-In **Chrome Web Store Developer Dashboard → Store Listing**, switch the language dropdown at the top of the page and paste each corresponding **Detailed Description** below so regional users see native, publish-grade copy and Google indexes regional keywords.
+The detailed descriptions below are separate from the extension package. In the **Chrome Web Store Developer Dashboard**, open **Store Listing**, select the language, and paste its description. The English description is in Section 1.
 
 ### Locale Summary Table
 
@@ -92,6 +89,15 @@ In **Chrome Web Store Developer Dashboard → Store Listing**, switch the langua
 | `zh_CN` | SubCaravan - 转移、导出备份与批量管理 YouTube™ 订阅频道 | 跨账号一键转移、备份、导出与批量取消订阅 YouTube 频道。支持智能对比、Google Takeout 导入、RSS OPML 导出与限流续传，100% 本地隐私运行。 |
 | `id` | SubCaravan - Pindah, Ekspor & Kelola Subscription untuk YouTube™ | Pindahkan, cadangkan, ekspor & unsubscribe massal channel YouTube antar akun. Smart Diff, impor Takeout/OPML, 100% lokal. |
 | `tr` | SubCaravan - YouTube™ için Abonelik Aktarma, Yedekleme ve Yönetim | YouTube aboneliklerini hesaplar arası aktarın, yedekleyin, dışa aktarın ve toplu abonelikten çıkın. Takeout/OPML, %100 yerel. |
+| `it` | SubCaravan - Trasferisci, esporta e gestisci le iscrizioni a YouTube™ | Trasferisci e salva le iscrizioni a YouTube o annullale in blocco. Confronta elenchi e importa da Takeout o OPML, tutto in locale. |
+| `nl` | SubCaravan - Abonnementen voor YouTube™ overzetten en beheren | Zet YouTube-abonnementen over, maak back-ups of zeg er meerdere tegelijk op. Vergelijk lijsten en importeer Takeout of OPML lokaal. |
+| `pl` | SubCaravan - Przenoś, eksportuj i porządkuj subskrypcje YouTube™ | Przenoś subskrypcje YouTube między kontami, twórz kopie i anuluj je zbiorczo. Porównuj listy i importuj pliki Takeout lub OPML. |
+| `ru` | SubCaravan - Перенос, экспорт и управление подписками YouTube™ | Переносите подписки YouTube между аккаунтами, сохраняйте копии и отписывайтесь сразу от многих каналов. Импорт Takeout и OPML. |
+| `ar` | SubCaravan - نقل اشتراكات YouTube™ وتصديرها وإدارتها | انقل اشتراكات YouTube بين الحسابات واحفظ نسخة احتياطية أو ألغِ عدة اشتراكات دفعة واحدة. استورد ملفات Takeout وOPML محليًا. |
+| `hi` | SubCaravan - YouTube™ की सदस्यताएँ ट्रांसफ़र, एक्सपोर्ट और मैनेज करें | YouTube की सदस्यताएँ दूसरे खाते में ले जाएँ, बैकअप लें या कई चैनल एक साथ छोड़ें। Takeout और OPML से स्थानीय तौर पर इंपोर्ट करें। |
+| `zh_TW` | SubCaravan - 轉移、匯出及管理 YouTube™ 頻道訂閱 | 跨帳戶轉移 YouTube 訂閱、備份清單或批次取消訂閱。支援智慧比對、Google Takeout 和 OPML 匯入，所有作業都在瀏覽器中完成。 |
+| `vi` | SubCaravan - Chuyển, xuất và quản lý kênh đăng ký trên YouTube™ | Chuyển, sao lưu hoặc hủy đăng ký hàng loạt kênh YouTube. So sánh danh sách, nhập Takeout và OPML ngay trong trình duyệt. |
+| `th` | SubCaravan - ย้าย ส่งออก และจัดการช่องที่ติดตามใน YouTube™ | ย้ายช่องที่ติดตามใน YouTube ข้ามบัญชี สำรองข้อมูล หรือเลิกติดตามหลายช่องพร้อมกัน เปรียบเทียบรายการและนำเข้า Takeout หรือ OPML |
 
 ---
 
@@ -119,9 +125,9 @@ IDEAL PARA
 
 CÓMO USARLO
 1. Inicia sesión en tu cuenta de YouTube de origen y haz clic en el icono de SubCaravan para abrir el panel lateral.
-2. Haz clic en Capturar cuenta o arrastra un archivo .zip, .csv u .opml de Google Takeout.
-3. Cambia a tu cuenta de YouTube de destino, pulsa Comparar con la cuenta activa para seleccionar solo canales nuevos y revisa tu lista.
-4. Elige una velocidad segura y pulsa Iniciar. Puedes cambiar de pestaña mientras SubCaravan trabaja en segundo plano.
+2. Haz clic en «Capturar cuenta activa» o arrastra un archivo .zip, .csv u .opml de Google Takeout.
+3. Cambia a tu cuenta de YouTube de destino, pulsa «Comparar con la cuenta activa» para seleccionar solo canales nuevos y revisa tu lista.
+4. Elige una velocidad segura y pulsa «Iniciar suscripciones». Puedes cambiar de pestaña mientras SubCaravan trabaja en segundo plano.
 
 PRIVACIDAD Y SOPORTE
 SubCaravan no recopila datos personales ni envía información a servidores externos; todo se procesa localmente en tu navegador.
@@ -157,9 +163,9 @@ IDEAL PARA
 
 COMO USAR
 1. Faça login na sua conta de origem no YouTube e clique no ícone do SubCaravan para abrir o painel lateral.
-2. Clique em Capturar conta ou solte um arquivo .zip, .csv ou .opml do Google Takeout.
-3. Troque para a conta de destino no YouTube, clique em Comparar com a conta ativa para marcar apenas os canais novos e ajuste sua seleção.
-4. Escolha a velocidade desejada e clique em Iniciar. Você pode navegar normalmente em outras abas enquanto o SubCaravan executa em segundo plano.
+2. Clique em “Capturar conta ativa” ou solte um arquivo .zip, .csv ou .opml do Google Takeout.
+3. Troque para a conta de destino no YouTube, clique em “Comparar com a conta ativa” para marcar apenas os canais novos e ajuste sua seleção.
+4. Escolha a velocidade desejada e clique em “Iniciar inscrições”. Você pode navegar normalmente em outras abas enquanto o SubCaravan executa em segundo plano.
 
 PRIVACIDADE E SUPORTE
 O SubCaravan não coleta dados pessoais, não usa telemetria e nunca envia informações para servidores externos. Tudo fica exclusivamente no seu dispositivo.
@@ -195,8 +201,8 @@ IDEAL FÜR
 
 SO FUNKTIONIERT'S
 1. Melde dich in deinem Quell-YouTube-Konto an und klicke auf das SubCaravan-Symbol, um die Seitenleiste zu öffnen.
-2. Klicke auf Konto erfassen oder ziehe eine Google-Takeout-.zip-, .csv- oder .opml-Datei hinein.
-3. Wechsle zum Zielkonto, klicke auf Mit aktivem Konto vergleichen, um nur neue Kanäle auszuwählen, und prüfe deine Auswahl.
+2. Klicke auf „Aktives Konto erfassen“ oder ziehe eine Google-Takeout-.zip-, .csv- oder .opml-Datei hinein.
+3. Wechsle zum Zielkonto, klicke auf „Mit aktivem Konto vergleichen“, um nur neue Kanäle auszuwählen, und prüfe deine Auswahl.
 4. Wähle ein sicheres Tempo und starte die Übertragung. Du kannst normal weitersurfen, während SubCaravan im Hintergrund läuft.
 
 DATENSCHUTZ & SUPPORT
@@ -233,8 +239,8 @@ IDÉAL POUR
 
 MODE D'EMPLOI
 1. Connectez-vous à votre compte YouTube source et cliquez sur l'icône SubCaravan pour ouvrir le panneau latéral.
-2. Cliquez sur Capturer le compte ou déposez un fichier .zip, .csv ou .opml Google Takeout.
-3. Passez sur votre compte YouTube de destination, cliquez sur Comparer avec le compte actif pour ne garder que les nouvelles chaînes, puis vérifiez votre sélection.
+2. Cliquez sur « Récupérer les abonnements du compte actif » ou déposez un fichier .zip, .csv ou .opml Google Takeout.
+3. Passez sur votre compte YouTube de destination, cliquez sur « Comparer avec le compte actif » pour ne garder que les nouvelles chaînes, puis vérifiez votre sélection.
 4. Choisissez une cadence sécurisée et lancez le transfert. Vous pouvez changer d'onglet pendant que SubCaravan travaille en arrière-plan.
 
 CONFIDENTIALITÉ & ASSISTANCE
@@ -271,9 +277,9 @@ YouTube には個人アカウント・仕事用アカウント・ブランドア
 
 使い方
 1. 移行元の YouTube アカウントにログインし、ツールバーの SubCaravan アイコンをクリックしてサイドパネルを開きます。
-2. 「アカウントを取得」をクリックするか、Google Takeout の .zip / .csv / .opml ファイルをドロップします。
-3. 移行先の YouTube アカウントに切り替え、「アクティブアカウントと比較」をクリックして未登録チャンネルのみを選択します。
-4. ペースを選んで開始をクリック。別タブで作業していてもバックグラウンドで安全に処理が進みます。
+2. 「使用中のアカウントから取得」をクリックするか、Google Takeout の .zip / .csv / .opml ファイルをドロップします。
+3. 移行先の YouTube アカウントに切り替え、「使用中のアカウントと比較」をクリックして未登録チャンネルのみを選択します。
+4. ペースを選んで「登録を開始」をクリックします。別タブで作業していてもバックグラウンドで安全に処理が進みます。
 
 プライバシーとサポート
 SubCaravan は個人データを一切収集せず、アクセス解析や外部サーバーへの送信も行いません。すべてのデータは端末内のローカルストレージのみに保存されます。
@@ -309,9 +315,9 @@ YouTube는 개인 계정, 업무용 계정, 브랜드 계정 간에 구독 목�
 
 사용 방법
 1. 원본 YouTube 계정에 로그인한 뒤 SubCaravan 아이콘을 눌러 사이드 패널을 엽니다.
-2. 계정 수집을 클릭하거나 Google Takeout .zip / .csv / .opml 파일을 드롭합니다.
-3. 대상 YouTube 계정으로 전환한 후 현재 계정과 비교를 눌러 새 채널만 자동으로 선택합니다.
-4. 속도 프리셋을 고르고 시작을 누르세요. 다른 탭에서 웹 서핑을 해도 백그라운드에서 안전하게 진행됩니다.
+2. ‘현재 계정에서 불러오기’를 클릭하거나 Google Takeout .zip / .csv / .opml 파일을 드롭합니다.
+3. 대상 YouTube 계정으로 전환한 후 ‘현재 계정과 비교’를 눌러 새 채널만 자동으로 선택합니다.
+4. 속도 프리셋을 고르고 ‘구독 시작’을 누르세요. 다른 탭에서 웹 서핑을 해도 백그라운드에서 안전하게 진행됩니다.
 
 개인정보 보호 및 지원
 SubCaravan은 어떠한 개인정보도 수집하지 않으며 분석 도구나 외부 서버를 사용하지 않습니다. 모든 스냅샷과 작업 기록은 기기 내부에만 저장됩니다.
@@ -347,9 +353,9 @@ YouTube 官方没有提供在不同个人账号、工作账号或品牌账号之
 
 使用步骤
 1. 登录源 YouTube 账号，点击工具栏中的 SubCaravan 图标打开侧边栏（或展开完整工作区）。
-2. 点击抓取当前账号，或拖入 Google Takeout .zip / .csv / .opml 文件。
-3. 切换到目标 YouTube 账号，点击与当前账号对比以自动筛选未订阅频道。
-4. 选择安全节奏并点击开始，切换标签页也不会中断后台进度。
+2. 点击“获取当前账号的订阅”，或拖入 Google Takeout .zip / .csv / .opml 文件。
+3. 切换到目标 YouTube 账号，点击“与当前账号对比”以自动筛选未订阅频道。
+4. 选择安全节奏并点击“开始订阅”，切换标签页也不会中断后台进度。
 
 隐私与支持
 SubCaravan 不收集任何个人数据，无统计追踪，也不会将数据上传至任何外部服务器，所有快照与队列均仅保存在你的本地浏览器中。
@@ -385,9 +391,9 @@ COCOK UNTUK
 
 CARA PAKAI
 1. Masuk ke akun YouTube asal lalu klik ikon SubCaravan untuk membuka Side Panel.
-2. Klik Capture Account, atau seret file .zip / .csv / .opml dari Google Takeout.
-3. Ganti ke akun YouTube tujuan, klik Compare with Active Account agar hanya channel baru yang dipilih, lalu periksa daftarnya.
-4. Pilih kecepatan aman lalu klik Start Subscribe. Anda bisa berpindah tab seperti biasa saat proses berjalan di latar belakang.
+2. Klik “Ambil dari akun aktif” atau seret file .zip / .csv / .opml dari Google Takeout.
+3. Ganti ke akun YouTube tujuan, klik “Bandingkan dengan akun aktif” agar hanya channel baru yang dipilih, lalu periksa daftarnya.
+4. Pilih kecepatan aman lalu klik “Mulai berlangganan”. Anda bisa berpindah tab seperti biasa saat proses berjalan di latar belakang.
 
 PRIVASI & DUKUNGAN
 SubCaravan tidak mengumpulkan data pribadi, tanpa pelacakan, dan tidak pernah mengirim data ke server eksternal. Semua snapshot dan antrean tersimpan lokal di perangkat Anda.
@@ -423,9 +429,9 @@ KİMLER İÇİN İDEAL
 
 NASIL KULLANILIR
 1. Kaynak YouTube hesabınızda oturum açın ve yan paneli açmak için SubCaravan simgesine tıklayın.
-2. Hesabı Yakala düğmesine tıklayın veya bir Google Takeout .zip / .csv / .opml dosyası bırakın.
-3. Hedef YouTube hesabınıza geçin, yalnızca yeni kanalları seçmek için Aktif Hesapla Karşılaştır'a tıklayın ve seçiminizi gözden geçirin.
-4. Güvenli bir hız ön ayarı seçip Başlat'a tıklayın. SubCaravan arka planda çalışırken diğer sekmelerde gezinmeye devam edebilirsiniz.
+2. “Etkin hesaptan al” düğmesine tıklayın veya bir Google Takeout .zip / .csv / .opml dosyası bırakın.
+3. Hedef YouTube hesabınıza geçin, yalnızca yeni kanalları seçmek için “Etkin hesapla karşılaştır” düğmesine tıklayın ve seçiminizi gözden geçirin.
+4. Güvenli bir hız ön ayarı seçip “Abonelikleri başlat” düğmesine tıklayın. SubCaravan arka planda çalışırken diğer sekmelerde gezinmeye devam edebilirsiniz.
 
 GİZLİLİK VE DESTEK
 SubCaravan hiçbir kişisel veri toplamaz, analitik içermez ve verilerinizi harici sunuculara göndermez. Tüm yedekler ve kuyruk bilgileri yalnızca cihazınızda saklanır.
@@ -433,6 +439,186 @@ Hata bildirimi veya önerileriniz için zikrurridhoafwani@outlook.com adresine y
 
 YASAL UYARI
 SubCaravan bağımsız, açık kaynaklı bir projedir; Google LLC veya YouTube ile bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir. YouTube™, Google LLC'nin ticari markasıdır.
+```
+
+---
+
+### Italian (`it`) — Detailed Description
+```text
+Trasferisci le iscrizioni a YouTube™ da un account all’altro con SubCaravan.
+
+Salva le iscrizioni di un account personale o del brand in qualsiasi lingua oppure importa un archivio Google Takeout. Confronta gli elenchi, esporta copie in CSV, JSON o OPML oppure annulla più iscrizioni insieme, direttamente nel browser.
+
+Guida rapida
+1. Accedi a YouTube con l’account di origine e fai clic su “Acquisisci account attivo” oppure trascina un file .zip, .csv o .opml di Google Takeout.
+2. Passa all’account YouTube di destinazione e fai clic su “Confronta con l’account attivo” per saltare i duplicati. Poi avvia il trasferimento in background.
+
+Puoi scegliere quali canali trasferire, mantenere le impostazioni delle notifiche e riprovare in caso di errore. Prima di annullare più iscrizioni, SubCaravan ti chiede conferma e salva automaticamente una copia di sicurezza.
+
+SubCaravan funziona in locale nel browser. Non raccoglie elenchi di canali, credenziali o dati di utilizzo.
+
+Gratuito e open source · Indipendente da Google LLC e YouTube.
+YouTube™ è un marchio di Google LLC.
+```
+
+---
+
+### Dutch (`nl`) — Detailed Description
+```text
+Met SubCaravan zet je je YouTube™-abonnementen over naar een ander account.
+
+Sla abonnementen van een persoonlijk account of merkaccount op in elke taal of importeer een Google Takeout-archief. Vergelijk lijsten, exporteer back-ups als CSV, JSON of OPML of zeg meerdere abonnementen tegelijk op, allemaal in je browser.
+
+Snel aan de slag
+1. Log op YouTube in met je bronaccount en klik op ‘Abonnementen van actief account ophalen’ of sleep een .zip-, .csv- of .opml-bestand uit Google Takeout naar het importvak.
+2. Schakel over naar je YouTube-doelaccount en klik op ‘Vergelijken met actief account’ om dubbele abonnementen over te slaan. Start daarna de overdracht op de achtergrond.
+
+Kies zelf welke kanalen je wilt meenemen en of je de meldingsinstellingen per kanaal wilt behouden. In het overzicht zie je wat er is gelukt en kun je mislukte acties opnieuw proberen. Als je meerdere abonnementen opzegt, vraagt SubCaravan eerst om bevestiging en maakt het automatisch een back-up.
+
+SubCaravan werkt lokaal in je browser en verzamelt geen kanaallijsten, inloggegevens of gebruiksstatistieken.
+
+Gratis en opensource · Onafhankelijk van Google LLC en YouTube.
+YouTube™ is een handelsmerk van Google LLC.
+```
+
+---
+
+### Polish (`pl`) — Detailed Description
+```text
+Przenieś subskrypcje YouTube™ na inne konto za pomocą SubCaravan.
+
+Zapisz subskrypcje z konta osobistego lub konta marki w dowolnym języku albo zaimportuj archiwum Google Takeout. Porównuj listy, eksportuj kopie w formacie CSV, JSON lub OPML albo anuluj wiele subskrypcji naraz. Wszystko w przeglądarce.
+
+Szybki start
+1. Zaloguj się w YouTube na konto źródłowe i kliknij „Pobierz z aktywnego konta” albo przeciągnij plik .zip, .csv lub .opml z Google Takeout.
+2. Przełącz się na docelowe konto YouTube i kliknij „Porównaj z aktywnym kontem”, aby pominąć duplikaty. Następnie rozpocznij przenoszenie w tle.
+
+Wybierz kanały do przeniesienia i zdecyduj, czy zachować ich ustawienia powiadomień. W raporcie sprawdzisz wyniki i ponowisz nieudane próby. Zanim zbiorczo anulujesz subskrypcje, SubCaravan poprosi o potwierdzenie i automatycznie utworzy kopię zapasową.
+
+SubCaravan działa lokalnie w przeglądarce. Nie zbiera list kanałów, danych logowania ani statystyk użytkowania.
+
+Bezpłatne narzędzie z otwartym kodem źródłowym · Niezależne od Google LLC i YouTube.
+YouTube™ jest znakiem towarowym firmy Google LLC.
+```
+
+---
+
+### Russian (`ru`) — Detailed Description
+```text
+Перенесите подписки YouTube™ из одного аккаунта в другой с помощью SubCaravan.
+
+Сохраните подписки личного аккаунта или аккаунта бренда на любом языке либо импортируйте архив Google Takeout. Сравнивайте списки, экспортируйте копии в CSV, JSON или OPML и отписывайтесь сразу от нескольких каналов прямо в браузере.
+
+Быстрый старт
+1. Войдите в исходный аккаунт YouTube и нажмите «Загрузить из активного аккаунта» или перетащите файл .zip, .csv или .opml из Google Takeout.
+2. Переключитесь на целевой аккаунт YouTube и нажмите «Сравнить с активным аккаунтом», чтобы пропустить дубликаты. Затем запустите перенос в фоновом режиме.
+
+Выберите каналы для переноса и решите, сохранять ли настройки уведомлений для каждого из них. В отчёте можно посмотреть результаты и повторить неудачные попытки. Перед массовой отпиской SubCaravan запросит подтверждение и автоматически создаст резервную копию.
+
+SubCaravan работает локально в браузере. Он не собирает списки каналов, данные для входа и статистику использования.
+
+Бесплатный проект с открытым исходным кодом · Не связан с Google LLC или YouTube.
+YouTube™ — товарный знак компании Google LLC.
+```
+
+---
+
+### Arabic (`ar`) — Detailed Description
+```text
+انقل اشتراكاتك في YouTube™ من حساب إلى آخر باستخدام SubCaravan.
+
+احفظ اشتراكات حساب شخصي أو حساب علامة تجارية بأي لغة، أو استورد أرشيف Google Takeout. يمكنك مقارنة القوائم وتصدير نسخ بصيغ CSV وJSON وOPML أو إلغاء عدة اشتراكات دفعة واحدة، وكل ذلك داخل المتصفح.
+
+دليل البدء السريع
+1. سجّل الدخول إلى YouTube بالحساب المصدر وانقر على «جلب اشتراكات الحساب النشط»، أو أفلت ملفًا من Google Takeout بصيغة ‎.zip أو ‎.csv أو ‎.opml.
+2. انتقل إلى حساب YouTube الوجهة وانقر على «مقارنة مع الحساب النشط» لتخطّي الاشتراكات المكررة. ثم ابدأ النقل في الخلفية.
+
+اختر القنوات التي تريد نقلها وحدد ما إذا كنت تريد الاحتفاظ بإعدادات الإشعارات لكل قناة. يمكنك مراجعة النتائج في التقرير وإعادة محاولة العمليات التي تعذّر إكمالها. قبل إلغاء عدة اشتراكات معًا، يطلب منك SubCaravan التأكيد ويحفظ نسخة احتياطية تلقائيًا.
+
+يعمل SubCaravan محليًا في متصفحك. ولا يجمع قوائم قنواتك أو بيانات تسجيل الدخول أو إحصاءات الاستخدام.
+
+مجاني ومفتوح المصدر · مستقل عن Google LLC وYouTube.
+YouTube™ علامة تجارية مملوكة لشركة Google LLC.
+```
+
+---
+
+### Hindi (`hi`) — Detailed Description
+```text
+SubCaravan की मदद से YouTube™ की सदस्यताएँ एक खाते से दूसरे खाते में ले जाएँ।
+
+किसी भी भाषा में निजी या ब्रैंड खाते की सदस्यताएँ सेव करें या Google Takeout का आर्काइव इंपोर्ट करें। सूचियों की तुलना करें, CSV, JSON या OPML में बैकअप एक्सपोर्ट करें या एक साथ कई चैनल की सदस्यता छोड़ें। सब कुछ अपने ब्राउज़र में करें।
+
+शुरू करने का आसान तरीका
+1. जिस खाते से सदस्यताएँ लेनी हैं उससे YouTube में साइन इन करें और “चालू खाते से सदस्यताएँ पाएँ” पर क्लिक करें। आप Google Takeout की .zip, .csv या .opml फ़ाइल भी यहाँ छोड़ सकते हैं।
+2. जिस खाते में सदस्यताएँ जोड़नी हैं उस पर जाएँ और डुप्लिकेट छोड़ने के लिए “चालू खाते से तुलना करें” पर क्लिक करें। फिर बैकग्राउंड में ट्रांसफ़र शुरू करें।
+
+चुनें कि किन चैनलों की सदस्यता लेनी है और क्या हर चैनल की सूचनाओं की सेटिंग बनाए रखनी है। रिपोर्ट में नतीजे देखें और जिन चैनलों की सदस्यता नहीं ली जा सकी उनके लिए फिर से कोशिश करें। कई चैनलों की सदस्यता एक साथ छोड़ने से पहले SubCaravan आपसे पुष्टि माँगता है और अपने आप बैकअप बना लेता है।
+
+SubCaravan आपके ब्राउज़र में ही चलता है। यह चैनल की सूचियाँ, साइन इन की जानकारी या इस्तेमाल के आँकड़े इकट्ठा नहीं करता।
+
+मुफ़्त और ओपन सोर्स · Google LLC या YouTube से संबद्ध नहीं है।
+YouTube™, Google LLC का ट्रेडमार्क है।
+```
+
+---
+
+### Traditional Chinese (`zh_TW`) — Detailed Description
+```text
+使用 SubCaravan，將 YouTube™ 訂閱清單轉移到另一個帳戶。
+
+不論介面語言為何，都能儲存個人帳戶或品牌帳戶的訂閱清單，或匯入 Google Takeout 封存檔。直接在瀏覽器中比對清單、匯出 CSV、JSON 或 OPML 備份，或一次取消訂閱多個頻道。
+
+快速入門
+1. 使用來源帳戶登入 YouTube，按一下「擷取目前帳戶的訂閱清單」，或拖曳 Google Takeout 的 .zip、.csv 或 .opml 檔案到匯入區。
+2. 切換到目標 YouTube 帳戶，按一下「與目前帳戶比對」略過重複項目，然後開始在背景轉移。
+
+你可以挑選要轉移的頻道，並決定是否保留各頻道的通知設定。透過報告查看結果，針對失敗的項目重試。批次取消訂閱前，SubCaravan 會先請你確認，並自動備份清單。
+
+SubCaravan 在瀏覽器本機執行，不會收集你的頻道清單、登入憑證或使用統計資料。
+
+免費開放原始碼工具 · 與 Google LLC 或 YouTube 無從屬關係。
+YouTube™ 是 Google LLC 的商標。
+```
+
+---
+
+### Vietnamese (`vi`) — Detailed Description
+```text
+Dùng SubCaravan để chuyển danh sách kênh đã đăng ký trên YouTube™ sang tài khoản khác.
+
+Lưu danh sách kênh đăng ký từ tài khoản cá nhân hoặc Tài khoản thương hiệu ở bất kỳ ngôn ngữ nào, hoặc nhập tệp lưu trữ Google Takeout. So sánh danh sách, xuất bản sao lưu CSV, JSON hoặc OPML hay hủy đăng ký hàng loạt ngay trong trình duyệt.
+
+Hướng dẫn nhanh
+1. Đăng nhập YouTube bằng tài khoản nguồn và nhấp vào “Lấy kênh từ tài khoản đang dùng” hoặc thả tệp .zip, .csv hay .opml từ Google Takeout vào đây.
+2. Chuyển sang tài khoản YouTube đích rồi nhấp vào “So sánh với tài khoản đang dùng” để bỏ qua các kênh trùng lặp. Sau đó, bắt đầu chuyển trong nền.
+
+Bạn có thể chọn kênh cần chuyển và quyết định có giữ chế độ thông báo của từng kênh hay không. Hãy xem kết quả trong báo cáo và thử lại những mục chưa thành công. Trước khi hủy đăng ký hàng loạt, SubCaravan sẽ yêu cầu bạn xác nhận và tự động tạo bản sao lưu.
+
+SubCaravan chạy cục bộ trong trình duyệt và không thu thập danh sách kênh, thông tin đăng nhập hay dữ liệu sử dụng.
+
+Miễn phí và mã nguồn mở · Độc lập với Google LLC và YouTube.
+YouTube™ là nhãn hiệu của Google LLC.
+```
+
+---
+
+### Thai (`th`) — Detailed Description
+```text
+ใช้ SubCaravan ย้ายช่องที่ติดตามใน YouTube™ ไปยังอีกบัญชีหนึ่ง
+
+บันทึกรายชื่อช่องที่ติดตามจากบัญชีส่วนตัวหรือบัญชีแบรนด์ได้ทุกภาษา หรือนำเข้าไฟล์จาก Google Takeout เปรียบเทียบรายการ ส่งออกข้อมูลสำรองเป็น CSV, JSON หรือ OPML หรือเลิกติดตามหลายช่องพร้อมกันได้ในเบราว์เซอร์
+
+เริ่มต้นใช้งาน
+1. ลงชื่อเข้าใช้ YouTube ด้วยบัญชีต้นทางแล้วคลิก “ดึงข้อมูลจากบัญชีที่ใช้อยู่” หรือลากไฟล์ .zip, .csv หรือ .opml จาก Google Takeout มาวาง
+2. สลับไปยังบัญชี YouTube ปลายทางแล้วคลิก “เปรียบเทียบกับบัญชีที่ใช้อยู่” เพื่อข้ามช่องที่ซ้ำ จากนั้นเริ่มย้ายในเบื้องหลัง
+
+เลือกช่องที่ต้องการย้ายและกำหนดว่าจะเก็บการตั้งค่าการแจ้งเตือนของแต่ละช่องไว้หรือไม่ คุณตรวจสอบผลในรายงานและลองอีกครั้งเฉพาะรายการที่ไม่สำเร็จได้ ก่อนเลิกติดตามหลายช่องพร้อมกัน SubCaravan จะขอให้คุณยืนยันและสำรองข้อมูลให้โดยอัตโนมัติ
+
+SubCaravan ทำงานในเบราว์เซอร์บนอุปกรณ์ของคุณ โดยไม่เก็บรายชื่อช่อง ข้อมูลเข้าสู่ระบบ หรือสถิติการใช้งาน
+
+ใช้ฟรีและเป็นโอเพนซอร์ส · ไม่เกี่ยวข้องกับ Google LLC หรือ YouTube
+YouTube™ เป็นเครื่องหมายการค้าของ Google LLC
 ```
 
 ---
@@ -451,7 +637,7 @@ All store graphics are generated via `pnpm run store-assets` in exact CWS pixel 
 | **Screenshot 5** *(Optional)* | `1280×800` 24-bit RGB PNG | `store-assets/screenshot-5-privacy-local.png` |
 | **Small Promo Tile** *(Recommended)* | `440×280` 24-bit RGB PNG | `store-assets/promo-small-440x280.png` |
 | **Marquee Promo Tile** *(Optional)* | `1400×560` 24-bit RGB PNG | `store-assets/promo-marquee-1400x560.png` |
-| **YouTube Promo Video** *(High Impact)* | 20–30s 1080p YouTube URL | Record: open Side Panel → Capture Account → Switch Account → Compare (Smart Diff) → Start Subscribe |
+| **YouTube Promo Video** *(High Impact)* | 20–30s 1080p YouTube URL | Open the side panel → Capture active account → Switch accounts → Compare with active account → Continue → Start subscribing |
 
 ---
 
@@ -512,8 +698,8 @@ Transfer, back up, export, and bulk manage YouTube channel subscriptions locally
 
 ## 5. Distribution & Multi-Store Packages
 
-- **Chrome Web Store & Microsoft Edge Add-ons ZIP:** `dist/subcaravan-1.1.0-chrome.zip` (built via `pnpm run zip`)
-- **Firefox Add-ons (AMO) ZIP:** `dist/subcaravan-1.1.0-firefox.zip` (built via `pnpm run zip:firefox`)
+- **Chrome Web Store & Microsoft Edge Add-ons ZIP:** `dist/subcaravan-1.1.1-chrome.zip` (built via `pnpm run zip`)
+- **Firefox Add-ons (AMO) ZIP:** `dist/subcaravan-1.1.1-firefox.zip` (built via `pnpm run zip:firefox`)
 - **Visibility:** `Public`
 - **Regions:** `All regions`
 
@@ -541,8 +727,8 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 
 ### Post-Publish Growth Steps
 1. **Verify Official URL in Google Search Console:** Verify `https://afwaniridho.github.io/SubCaravan/`, submit `https://afwaniridho.github.io/SubCaravan/sitemap.xml`, and attach the verified domain as the **Official URL** in Chrome Web Store Developer Dashboard.
-2. **Nominate for the CWS Featured Badge:** Once `v1.1.0` is live with all 5 screenshots, promo tiles, Official URL, and clean privacy practices, submit a self-nomination via Chrome Web Store One Stop Support.
-3. **Cross-Publish to Microsoft Edge Add-ons & Firefox AMO:** Upload `dist/subcaravan-1.1.0-chrome.zip` to Microsoft Partner Center and `dist/subcaravan-1.1.0-firefox.zip` to addons.mozilla.org.
+2. **Nominate for the CWS Featured Badge:** Once `v1.1.1` is live with all 5 screenshots, promo tiles, Official URL, and clean privacy practices, submit a self-nomination via Chrome Web Store One Stop Support.
+3. **Cross-Publish to Microsoft Edge Add-ons & Firefox AMO:** Upload `dist/subcaravan-1.1.1-chrome.zip` to Microsoft Partner Center and `dist/subcaravan-1.1.1-firefox.zip` to addons.mozilla.org.
 4. **Organic Community Launch:** Share on Hacker News (`Show HN`), AlternativeTo (as an open-source alternative to SubShift & YouTube Subscriptions Transfer), and helpful posts in `r/chrome_extensions`, `r/firefox`, `r/youtube`, `r/degoogle`, `r/NewPipe`, and `r/rss`.
 
 ---
@@ -551,14 +737,15 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 
 | Version | Date | Changes | Status |
 | :--- | :--- | :--- | :--- |
-| `1.1.0` | 2026-12-03 | Added 10-language store localization (`_locales/`), first-install quick-start guide, dismissible post-success rating banner, 5 framed `1280×800` store screenshots, GitHub Pages SEO landing site, and upgraded store copy. | Ready for Submission |
+| `1.1.1` | 2026-12-16 | Localized the extension UI and store metadata for 19 locales, including Spanish and right-to-left Arabic. English remains the default. | Ready for Submission |
+| `1.1.0` | 2026-12-03 | Added 10-language store localization (`_locales/`), first-install quick-start guide, dismissible post-success rating banner, 5 framed `1280×800` store screenshots, GitHub Pages SEO landing site, and upgraded store copy. | Previous version |
 | `1.0.0` | 2026-11-28 | Initial Chromium & Firefox MV3 release with full subscription capture, Brand Account detection, localized Takeout/OPML import & export, Smart Diff, adaptive pacing, bell sync, and safe bulk unsubscribe. | Published |
 
 - [x] `manifest_version` is `3`
-- [x] `default_locale: "en"` with 10 validated `_locales/*/messages.json` bundles (`appName <= 75`, `appShortName <= 12`, `appDesc <= 132`)
-- [x] Trademark-compliant `for YouTube™` naming and legal disclaimer across all 10 locales
+- [x] `default_locale: "en"` with 19 validated `_locales/*/messages.json` bundles (`appName <= 75`, `appShortName <= 12`, `appDesc <= 132`)
+- [x] All 19 descriptions identify SubCaravan as independent of Google and YouTube
 - [x] `host_permissions` strictly scoped to `https://www.youtube.com/*` (zero `<all_urls>`)
 - [x] Zero remotely hosted code, zero analytics, zero external network requests
 - [x] First-install onboarding guide (`entrypoints/welcome/`) and dismissible rating banner (`src/components/RatingBanner.tsx`)
 - [x] All 5 `store-assets/screenshot-*.png` and promo tiles verified as 24-bit opaque RGB PNGs
-- [x] `dist/subcaravan-1.1.0-chrome.zip` and `dist/subcaravan-1.1.0-firefox.zip` audited clean
+- [x] `dist/subcaravan-1.1.1-chrome.zip` and `dist/subcaravan-1.1.1-firefox.zip` built and verified clean

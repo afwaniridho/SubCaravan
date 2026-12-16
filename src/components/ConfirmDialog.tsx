@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { t } from '../lib/i18n';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -16,7 +17,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
-  cancelLabel = 'Cancel',
+  cancelLabel = t('cancel'),
   destructive = false,
   onConfirm,
   onCancel,
@@ -64,7 +65,7 @@ export function ConfirmDialog({
         <p id={descId} className="text-[13px] leading-relaxed text-[var(--sc-muted)]">
           {description}
         </p>
-        <form method="dialog" className="flex items-center justify-end gap-2 pt-2">
+        <form method="dialog" className="flex flex-wrap items-center justify-end gap-2 pt-2">
           <button
             type="submit"
             value="cancel"

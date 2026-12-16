@@ -2,6 +2,16 @@
 
 All notable changes to SubCaravan are documented in this file.
 
+## [1.1.1] - 2026-12-16
+
+### Added
+- The welcome guide, side panel, workspace, notifications, and error messages now follow the browser language in 19 locales, including Spanish and right-to-left Arabic. English remains the default and fallback.
+- Added Arabic, Dutch, Hindi, Italian, Polish, Russian, Thai, Traditional Chinese, and Vietnamese store metadata.
+
+### Fixed
+- Corrected mixed-direction snapshot names and dates in Arabic, cleaned up export filenames, and removed duplicate notification labels for screen readers.
+- Long cooldowns now display in localized hours, minutes, and seconds.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

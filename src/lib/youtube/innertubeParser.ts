@@ -1,8 +1,8 @@
 import { dedupeChannels, isCanonicalChannelId, normalizeHandle } from '../diff';
 import type {
   AccountIdentity,
-  AdapterErrorCode,
   BellPreference,
+  BridgeFailure,
   ChannelRecord,
   NotificationParams,
 } from '../types';
@@ -252,7 +252,7 @@ export function extractAccountFromMenuResponse(
 
   if (!header) return null;
 
-  const title = extractText(header.accountName) || 'YouTube Account';
+  const title = extractText(header.accountName);
   const handleText = extractText(header.channelHandle);
   const handle = handleText.startsWith('@') ? normalizeHandle(handleText) : undefined;
   const avatarUrl = pickBestThumbnail(header.accountPhoto);
@@ -281,17 +281,14 @@ export function extractAccountFromMenuResponse(
   };
 }
 
-export function classifyInnerTubeError(
-  status: number,
-  bodyText: string,
-): { code: AdapterErrorCode; message: string } {
+export function classifyInnerTubeError(status: number, bodyText: string): BridgeFailure {
   const lower = bodyText.toLowerCase();
 
   if (status === 401 || lower.includes('unauthenticated') || lower.includes('login_required')) {
     return {
+      ok: false,
       code: 'AUTH',
-      message:
-        'YouTube session expired or signed out. Refresh YouTube and verify your active account.',
+      errorKey: 'errAuth',
     };
   }
 
@@ -302,42 +299,50 @@ export function classifyInnerTubeError(
     lower.includes('rate limit')
   ) {
     return {
+      ok: false,
       code: 'DAILY_CAP',
-      message:
-        'YouTube temporarily paused new subscriptions (daily rate limit reached). Remaining items are saved so you can resume later.',
+      errorKey: 'errDaily',
     };
   }
 
   if (lower.includes('maximum number of subscriptions') || lower.includes('subscription limit')) {
     return {
+      ok: false,
       code: 'TOTAL_CAP',
-      message: 'This YouTube account has reached its maximum total subscription limit.',
+      errorKey: 'errTotal',
     };
   }
 
   if (status === 404 || lower.includes('not found') || lower.includes('does not exist')) {
     return {
+      ok: false,
       code: 'NOT_FOUND',
-      message: 'Channel not found or terminated on YouTube.',
+      errorKey: 'errNotFound',
     };
   }
 
   if (status >= 500) {
     return {
+      ok: false,
       code: 'NETWORK',
-      message: `YouTube returned temporary server error (${status}).`,
+      errorKey: 'errServer',
+      errorArg: String(status),
     };
   }
 
   if (status === 400 || status === 403) {
     return {
+      ok: false,
       code: 'SCHEMA_CHANGED',
-      message: `YouTube rejected request (${status}).`,
+      errorKey: 'errRejected',
+      errorArg: String(status),
     };
   }
 
   return {
+    ok: false,
     code: 'UNKNOWN',
-    message: `Unexpected YouTube response (${status}).`,
+    errorKey: 'errUnexpected',
+    errorArg: String(status),
   };
 }
