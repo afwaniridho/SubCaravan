@@ -1,6 +1,6 @@
 # Chrome Web Store, Edge, Firefox & GitHub Launch Kit — SubCaravan
 
-> Updated 2026-12-16 · Localization changes are unreleased
+> Last Updated: 2026-12-16 · Release `v1.1.1`
 
 This guide includes store listing copy for all 19 extension locales. English is the default. Review the localized descriptions and release version before submitting a new package.
 
@@ -748,4 +748,4 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 - [x] Zero remotely hosted code, zero analytics, zero external network requests
 - [x] First-install onboarding guide (`entrypoints/welcome/`) and dismissible rating banner (`src/components/RatingBanner.tsx`)
 - [x] All 5 `store-assets/screenshot-*.png` and promo tiles verified as 24-bit opaque RGB PNGs
-- [ ] Choose the next release version and rebuild the release packages before uploading the localized extension.
+- [x] `dist/subcaravan-1.1.1-chrome.zip` and `dist/subcaravan-1.1.1-firefox.zip` built and verified clean
