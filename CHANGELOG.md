@@ -2,7 +2,7 @@
 
 All notable changes to SubCaravan are documented in this file.
 
-## [Unreleased]
+## [1.1.2] - 2026-12-16
 
 ### Added
 - Choose any of the 19 supported languages in Settings → Appearance → Language. The toolbar tooltip and active transfer progress update with your choice. Automatic follows the browser language and falls back to English.
