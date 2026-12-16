@@ -15,7 +15,7 @@ export default defineConfig({
     name: '__MSG_appName__',
     short_name: '__MSG_appShortName__',
     description: '__MSG_appDesc__',
-    version: '1.1.0',
+    version: '1.1.1',
     permissions: [
       'storage',
       'tabs',
