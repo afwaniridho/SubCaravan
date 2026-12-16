@@ -39,7 +39,8 @@ export function HistoryView({ history, onSwitchToMigrate, onRefreshState }: Hist
                   </span>
                 </div>
                 <p className="text-[11.5px] text-[var(--sc-muted)] tabular-nums mt-0.5">
-                  {formatRelativeDate(job.createdAt)} · {formatResults(counts)}
+                  <bdi>{formatRelativeDate(job.createdAt)}</bdi> ·{' '}
+                  <bdi>{formatResults(counts)}</bdi>
                 </p>
               </div>
             </div>

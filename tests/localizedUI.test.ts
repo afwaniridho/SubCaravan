@@ -1,8 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 import { expect, it } from 'vitest';
 import english from '../public/_locales/en/messages.json';
+import { SnapshotsView } from '../src/components/SnapshotsView';
+import { formatRelativeDate } from '../src/lib/runtime';
+
+it('isolates the snapshot date from Latin source names in RTL text', () => {
+  const createdAt = new Date(2026, 11, 15, 15, 38).getTime();
+  const template = document.createElement('template');
+  template.innerHTML = renderToStaticMarkup(
+    createElement(SnapshotsView, {
+      snapshots: [{ id: '1', name: 'Archive', source: 'takeout-zip', createdAt, channels: [] }],
+      onLoadInMigrate: () => {},
+      onRefreshState: async () => {},
+    }),
+  );
+  const segments = template.content.querySelectorAll('article p > bdi');
+  expect(Array.from(segments, (segment) => segment.textContent)).toEqual([
+    '0 channels',
+    'Google Takeout',
+    formatRelativeDate(createdAt),
+  ]);
+});
 
 function inspectSource(check: (node: ts.Node, source: ts.SourceFile) => void) {
   for (const root of ['src', 'entrypoints']) {

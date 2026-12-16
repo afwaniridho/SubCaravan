@@ -1,7 +1,7 @@
 import { Archive, ChevronRight, Download, FileArchive, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { channelCount, isolate, snapshotSources, t } from '../../lib/i18n';
-import type { AccountIdentity, ChannelRecord, Snapshot } from '../../lib/types';
+import { channelCount, formatSnapshotName, isolate, snapshotSources, t } from '../../lib/i18n';
+import type { AccountIdentity, Snapshot } from '../../lib/types';
 
 interface CaptureStepProps {
   layout: 'sidepanel' | 'workspace';
@@ -13,7 +13,7 @@ interface CaptureStepProps {
   onCaptureAccount: () => void;
   onImportFile: (file: File | undefined) => Promise<void>;
   onImportPaste: (rawText: string) => Promise<boolean>;
-  onLoadSnapshot: (channels: ChannelRecord[], label: string) => void;
+  onLoadSnapshot: (snapshot: Snapshot) => void;
 }
 
 export function CaptureStep({
@@ -178,15 +178,16 @@ export function CaptureStep({
               <button
                 key={snap.id}
                 type="button"
-                onClick={() => onLoadSnapshot(snap.channels, snap.name)}
+                onClick={() => onLoadSnapshot(snap)}
                 className="sc-btn sc-btn-hover flex items-center justify-between gap-2 p-2.5 sc-inner bg-[var(--sc-surface-subtle)]/70 hover:bg-[var(--sc-surface-subtle)] text-start cursor-pointer"
               >
                 <div className="min-w-0">
                   <div className="text-[12.5px] font-medium truncate">
-                    <bdi>{snap.name}</bdi>
+                    {formatSnapshotName(snap)}
                   </div>
                   <div className="text-[11px] text-[var(--sc-muted)] tabular-nums">
-                    {channelCount(snap.channels.length)} · {t(snapshotSources[snap.source])}
+                    <bdi>{channelCount(snap.channels.length)}</bdi> ·{' '}
+                    <bdi>{t(snapshotSources[snap.source])}</bdi>
                   </div>
                 </div>
                 <ChevronRight

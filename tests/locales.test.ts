@@ -73,6 +73,13 @@ describe('Extension localization', () => {
     for (const name of names) expect(name).toMatch(/^[a-zA-Z0-9_]+$/);
   });
 
+  it('keeps the leading dot of file extensions left-to-right in Arabic copy', () => {
+    for (const [key, { message }] of Object.entries(readBundle('ar'))) {
+      expect(message, key).not.toMatch(/(?<![\u200e\u2066])\.(?:zip|csv|json|opml)\b/i);
+      expect(message, key).not.toMatch(/\.(?:zip|csv|json|opml)\.$/i);
+    }
+  });
+
   it.each(EXPECTED_LOCALES)('validates store metadata and language tag for %s', (locale) => {
     const { appName, appShortName, appDesc, actionTitle, languageTag } = readBundle(locale);
     expect(languageTag?.message).toBe(locale.replace('_', '-'));

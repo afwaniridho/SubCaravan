@@ -1,13 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import spanish from '../public/_locales/es/messages.json';
-import {
-  ALARM_COOLDOWN,
-  ALARM_WATCHDOG,
-  getJobCounts,
-  processNextJobItem,
-  retryFailedItems,
-  startJob,
-} from '../src/lib/jobEngine';
 import { getActiveJob, getSnapshots, type StorageBackend } from '../src/lib/storage';
 import type { ChannelRecord } from '../src/lib/types';
 
@@ -41,7 +33,11 @@ const CHANNELS: ChannelRecord[] = [
 ];
 
 describe('jobEngine', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    // Import the engine afresh so its cached Intl formatters follow each test's Chrome stub.
+    vi.resetModules();
+  });
 
   it('localizes worker-created backups, progress and completion notifications', async () => {
     const storage = createMemoryStorage();
@@ -60,6 +56,7 @@ describe('jobEngine', () => {
         },
       },
     });
+    const { startJob, processNextJobItem } = await import('../src/lib/jobEngine');
     const job = await startJob(
       {
         action: 'unsubscribe',
@@ -85,6 +82,9 @@ describe('jobEngine', () => {
   });
 
   it('updates items by exact index so an earlier failure is never overwritten by a later success', async () => {
+    const { startJob, processNextJobItem, getJobCounts, retryFailedItems } = await import(
+      '../src/lib/jobEngine'
+    );
     const storage = createMemoryStorage();
     await startJob(
       {
@@ -128,6 +128,9 @@ describe('jobEngine', () => {
   });
 
   it('auto-pauses on DAILY_CAP, schedules cooldown alarm, and preserves remaining items', async () => {
+    const { startJob, processNextJobItem, ALARM_COOLDOWN, ALARM_WATCHDOG } = await import(
+      '../src/lib/jobEngine'
+    );
     const storage = createMemoryStorage();
     const onScheduleAlarm = vi.fn();
     const onClearAlarm = vi.fn();
@@ -166,6 +169,7 @@ describe('jobEngine', () => {
 
     expect(paused.shouldContinue).toBe(false);
     expect(paused.job?.status).toBe('rate_limited');
+    expect(paused.job?.resumeAfter).toBe(1000000 + 24 * 60 * 60 * 1000);
     expect(paused.job?.items[0]?.status).toBe('success');
     expect(paused.job?.items[1]?.status).toBe('rate_limited');
     expect(paused.job?.items[2]?.status).toBe('pending');
@@ -175,6 +179,7 @@ describe('jobEngine', () => {
   });
 
   it('automatically saves a pre-unsubscribe backup snapshot before unsubscribing', async () => {
+    const { startJob } = await import('../src/lib/jobEngine');
     const storage = createMemoryStorage();
     const job = await startJob(
       {

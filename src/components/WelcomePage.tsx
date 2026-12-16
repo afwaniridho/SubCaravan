@@ -130,7 +130,11 @@ export function WelcomePage() {
             rel="noopener noreferrer"
             className="sc-btn sc-btn-hover inline-flex items-center gap-2 px-4 py-2.5 sc-inner bg-[var(--sc-accent)] text-white text-[13.5px] font-semibold shadow-xs"
           >
-            <ExternalLink className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+            <ExternalLink
+              className="w-4 h-4 rtl:-scale-x-100"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
             {t('openSubscriptions')}
           </a>
           <button

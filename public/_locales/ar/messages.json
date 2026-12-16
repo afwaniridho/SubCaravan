@@ -110,7 +110,7 @@
     "message": "جلب الاشتراكات أو استيرادها"
   },
   "captureHelp": {
-    "message": "سجّل الدخول إلى YouTube بالحساب المصدر وانقر على «$BUTTON$»، أو أفلت ملفًا من Google Takeout بصيغة ‎.zip أو ‎.csv أو ‎.opml.",
+    "message": "سجّل الدخول إلى YouTube بالحساب المصدر وانقر على «$BUTTON$»، أو أفلت ملفًا بصيغة \u200e.zip أو \u200e.csv أو \u200e.opml من Google Takeout.",
     "placeholders": {
       "button": {
         "content": "$1"
@@ -192,13 +192,13 @@
     "message": "استيراد من Google Takeout أو من ملف"
   },
   "importDescription": {
-    "message": "يدعم أرشيفات Google Takeout بأي لغة (‎.zip) وملفات ‎.csv و‎.json و‎.opml."
+    "message": "تدعم الإضافة ملفات \u200e.csv و\u200e.json و\u200e.opml وأرشيفات Google Takeout (\u200e.zip) بأي لغة."
   },
   "readingArchive": {
     "message": "جارٍ قراءة الأرشيف…"
   },
   "dropFile": {
-    "message": "أفلت ملف Takeout بصيغة ‎.zip أو ‎.csv هنا أو انقر لاختيار ملف"
+    "message": "أفلت ملف Takeout بصيغة \u200e.zip أو \u200e.csv هنا أو انقر لاختيار ملف"
   },
   "processedLocally": {
     "message": "تتم المعالجة بالكامل في متصفحك"
@@ -298,7 +298,7 @@
     "message": "لم نعثر على خلاصات RSS من YouTube في ملف OPML."
   },
   "errUnsupported": {
-    "message": "صيغة الملف غير مدعومة. اختر ملفًا بصيغة ‎.zip أو ‎.csv أو ‎.json أو ‎.opml."
+    "message": "صيغة الملف غير مدعومة. اختر ملفًا بصيغة \u200e.zip أو \u200e.csv أو \u200e.json أو \u200e.opml وحاول مرة أخرى."
   },
   "opmlTitle": {
     "message": "اشتراكات YouTube في SubCaravan"

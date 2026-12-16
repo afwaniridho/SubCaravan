@@ -1,6 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { bridgeError, channelCount, localizeDocument, t } from '../src/lib/i18n';
-import { formatDurationMs } from '../src/lib/runtime';
 import { classifyInnerTubeError } from '../src/lib/youtube/innertubeParser';
 
 afterEach(() => {
@@ -12,23 +10,60 @@ afterEach(() => {
 });
 
 describe('Localized extension messages', () => {
-  it('falls back to English without an extension API and preserves literal user data', () => {
+  it('falls back to English without an extension API and preserves literal user data', async () => {
+    const { localizeDocument, channelCount, t, formatNumber } = await import('../src/lib/i18n');
     localizeDocument('workspaceTitle');
     expect(document.documentElement.lang).toBe('en');
     expect(document.dir).toBe('ltr');
     expect(document.title).toBe('SubCaravan Workspace');
     expect(channelCount(1)).toBe('1 channel');
     expect(channelCount(2)).toBe('2 channels');
+    expect(formatNumber(12345)).toBe('12,345');
     expect(t('importSuccess', '1 channel', '$1-<test>.csv')).toBe(
       'Imported 1 channel from $1-<test>.csv and saved a snapshot.',
     );
-    expect(formatDurationMs(-1)).toBe('0 sec');
-    expect(formatDurationMs(61000)).toContain('1 min');
   });
 
-  it('uses Chrome substitutions and falls back if a message is missing', () => {
+  it('keeps the English fallback LTR when the browser UI is RTL', async () => {
+    const messages: Record<string, string> = { '@@bidi_dir': 'rtl', languageTag: 'en' };
+    vi.stubGlobal('chrome', { i18n: { getMessage: (key: string) => messages[key] ?? '' } });
+    const { localizeDocument } = await import('../src/lib/i18n');
+    localizeDocument('welcomeTitle');
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.dir).toBe('ltr');
+  });
+
+  it('formats cooldowns in hours, minutes and seconds without empty units', async () => {
+    const { formatDurationMs } = await import('../src/lib/runtime');
+    expect(formatDurationMs(-1)).toBe('0 sec');
+    expect(formatDurationMs(61000)).toBe('1 min, 1 sec');
+    expect(formatDurationMs(15 * 60000)).toBe('15 min');
+    expect(formatDurationMs(3599500)).toBe('1 hr');
+    expect(formatDurationMs(3661000)).toBe('1 hr, 1 min, 1 sec');
+    expect(formatDurationMs(86400000)).toBe('24 hr');
+  });
+
+  it('isolates the account and count in saved capture titles without rewriting the name', async () => {
+    const { formatSnapshotName, isolate } = await import('../src/lib/i18n');
+    const snapshot = {
+      source: 'capture',
+      accountName: 'Personal · One',
+      name: 'Personal · One · 4 قنوات',
+    } as const;
+    expect(formatSnapshotName(snapshot)).toBe(
+      `${isolate('Personal · One')} · ${isolate('4 قنوات')}`,
+    );
+    expect(snapshot.name).toBe('Personal · One · 4 قنوات');
+    expect(formatSnapshotName({ ...snapshot, source: 'json' })).toBe(isolate(snapshot.name));
+    expect(formatSnapshotName({ ...snapshot, name: 'Custom · title' })).toBe(
+      isolate('Custom · title'),
+    );
+  });
+
+  it('uses Chrome substitutions and falls back if a message is missing', async () => {
     const getMessage = vi.fn((name: string) => (name === 'selection' ? 'Selección · 1 de 5' : ''));
     vi.stubGlobal('chrome', { i18n: { getMessage } });
+    const { t } = await import('../src/lib/i18n');
     expect(t('selection', 1, 5)).toBe('Selección · 1 de 5');
     expect(getMessage).toHaveBeenCalledWith('selection', ['1', '5']);
     expect(t('deleteNamed', 'α')).toBe('Delete α');
@@ -69,7 +104,8 @@ describe('Localized extension messages', () => {
     },
   );
 
-  it('localizes page failures in the extension context and rejects unknown page messages', () => {
+  it('localizes page failures in the extension context and rejects unknown page messages', async () => {
+    const { bridgeError } = await import('../src/lib/i18n');
     const error = classifyInnerTubeError(503, '');
     expect(error.code).toBe('NETWORK');
     expect(bridgeError(error)).toContain('503');

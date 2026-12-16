@@ -40,12 +40,12 @@ export function getStoreReviewUrl(): string {
 export function formatDurationMs(ms: number): string {
   const totalSec = Math.max(0, Math.round(ms / 1000));
   if (totalSec < 60) return formatUnit(totalSec, 'second');
-  const minutes = formatUnit(Math.floor(totalSec / 60), 'minute');
+  const hours = Math.floor(totalSec / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
   const seconds = totalSec % 60;
-  return seconds
-    ? new Intl.ListFormat(getLocale(), { type: 'unit', style: 'short' }).format([
-        minutes,
-        formatUnit(seconds, 'second'),
-      ])
-    : minutes;
+  const parts: string[] = [];
+  if (hours) parts.push(formatUnit(hours, 'hour'));
+  if (minutes) parts.push(formatUnit(minutes, 'minute'));
+  if (seconds) parts.push(formatUnit(seconds, 'second'));
+  return new Intl.ListFormat(getLocale(), { type: 'unit', style: 'short' }).format(parts);
 }

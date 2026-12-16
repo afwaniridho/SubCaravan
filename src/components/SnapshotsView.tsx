@@ -1,7 +1,13 @@
 import { Archive, ArrowUpRight, Download, Search, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { channelCount, getLocale, isolate, snapshotSources, t } from '../lib/i18n';
-import { exportToCsv, exportToJson, exportToOpml, triggerDownload } from '../lib/importExport';
+import { channelCount, formatSnapshotName, getLocale, snapshotSources, t } from '../lib/i18n';
+import {
+  exportToCsv,
+  exportToJson,
+  exportToOpml,
+  snapshotSlug,
+  triggerDownload,
+} from '../lib/importExport';
 import { formatRelativeDate } from '../lib/runtime';
 import {
   DEFAULT_RATING_PROMPT_STATE,
@@ -75,27 +81,23 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
       ) : (
         <div className="space-y-2.5">
           {filtered.map((snap) => {
-            const slug =
-              snap.name
-                .toLowerCase()
-                .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
-                .slice(0, 32) || 'snapshot';
+            const slug = snapshotSlug(snap.name);
+            const displayName = formatSnapshotName(snap);
             return (
               <article key={snap.id} className="sc-card p-3.5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="text-[13.5px] font-semibold truncate">
-                      <bdi>{snap.name}</bdi>
-                    </h3>
+                    <h3 className="text-[13.5px] font-semibold truncate">{displayName}</h3>
                     <p className="text-[11.5px] text-[var(--sc-muted)] tabular-nums">
-                      {channelCount(snap.channels.length)} · {t(snapshotSources[snap.source])} ·{' '}
-                      {formatRelativeDate(snap.createdAt)}
+                      <bdi>{channelCount(snap.channels.length)}</bdi> ·{' '}
+                      <bdi>{t(snapshotSources[snap.source])}</bdi> ·{' '}
+                      <bdi>{formatRelativeDate(snap.createdAt)}</bdi>
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(snap)}
-                    aria-label={t('deleteNamed', isolate(snap.name))}
+                    aria-label={t('deleteNamed', displayName)}
                     className="sc-btn p-1.5 sc-inner text-[var(--sc-muted)] hover:text-[#D91B42] cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -174,7 +176,7 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
         open={Boolean(deleteTarget)}
         destructive
         title={t('deleteSnapshotTitle')}
-        description={t('deleteSnapshotBody', isolate(deleteTarget?.name ?? ''))}
+        description={t('deleteSnapshotBody', deleteTarget ? formatSnapshotName(deleteTarget) : '')}
         confirmLabel={t('deleteSnapshot')}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={async () => {

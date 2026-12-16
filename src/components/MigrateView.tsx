@@ -1,7 +1,7 @@
 import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { channelKey, computeChannelDiff, type DiffResult } from '../lib/diff';
-import { channelCount, formatNumber, getLocale, isolate, t } from '../lib/i18n';
+import { channelCount, formatNumber, formatSnapshotName, getLocale, isolate, t } from '../lib/i18n';
 import { ImportError, importFromFile, importFromText } from '../lib/importExport';
 import { sendCommand } from '../lib/runtime';
 import {
@@ -85,10 +85,10 @@ export function MigrateView({
     setBellSync(settings.defaultBellSync);
   }, [settings.defaultBellSync, settings.defaultPacing]);
 
-  const loadChannelSet = useCallback((list: ChannelRecord[], label: string) => {
-    setChannels(list);
-    setSelectedKeys(new Set(list.map((c) => channelKey(c))));
-    setSourceLabel(label);
+  const loadSnapshot = useCallback((snapshot: Snapshot) => {
+    setChannels(snapshot.channels);
+    setSelectedKeys(new Set(snapshot.channels.map((c) => channelKey(c))));
+    setSourceLabel(formatSnapshotName(snapshot));
     setDiffResult(null);
     setSearchQuery('');
     setFilterMode('all');
@@ -99,9 +99,9 @@ export function MigrateView({
 
   useEffect(() => {
     if (!externalSnapshot) return;
-    loadChannelSet(externalSnapshot.channels, externalSnapshot.name);
+    loadSnapshot(externalSnapshot);
     onConsumeExternalSnapshot();
-  }, [externalSnapshot, loadChannelSet, onConsumeExternalSnapshot]);
+  }, [externalSnapshot, loadSnapshot, onConsumeExternalSnapshot]);
 
   useEffect(() => {
     if (!activeJob) return;
@@ -149,7 +149,7 @@ export function MigrateView({
 
     await onRefreshAccount();
     await onRefreshState();
-    loadChannelSet(res.data.snapshot.channels, res.data.snapshot.name);
+    loadSnapshot(res.data.snapshot);
     if (res.data.usedFallback) {
       setBannerInfo(t('fallbackCapture'));
     }
@@ -170,7 +170,7 @@ export function MigrateView({
       });
       await saveSnapshot(snap);
       await onRefreshState();
-      loadChannelSet(imported.channels, snap.name);
+      loadSnapshot(snap);
       setBannerInfo(t('importSuccess', channelCount(imported.channels.length), isolate(file.name)));
     } catch (err) {
       setBannerError(err instanceof ImportError ? err.message : t('errParseFile'));
@@ -193,7 +193,7 @@ export function MigrateView({
     });
     await saveSnapshot(snap);
     await onRefreshState();
-    loadChannelSet(parsed, snap.name);
+    loadSnapshot(snap);
     return true;
   }
 
@@ -401,7 +401,7 @@ export function MigrateView({
           onCaptureAccount={() => void handleCaptureSource()}
           onImportFile={handleImportFile}
           onImportPaste={handlePasteImport}
-          onLoadSnapshot={loadChannelSet}
+          onLoadSnapshot={loadSnapshot}
         />
       )}
 

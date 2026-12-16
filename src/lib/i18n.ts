@@ -4,6 +4,7 @@ import type {
   BridgeFailure,
   JobStatus,
   PacingConfig,
+  Snapshot,
   SnapshotSource,
 } from './types';
 
@@ -62,6 +63,7 @@ export function bridgeError({ errorKey, errorArg }: BridgeFailure): string {
 
 export function localizeDocument(title: MessageKey): void {
   document.documentElement.lang = getLocale();
+  // @@bidi_dir follows the browser UI even when Chrome falls back to our English catalog.
   document.documentElement.dir = getLocale() === 'ar' ? 'rtl' : 'ltr';
   document.title = t(title);
 }
@@ -92,7 +94,10 @@ export function formatResults(counts: {
   return t('resultSummary', counts.succeeded, counts.skipped, counts.failed);
 }
 
-export function formatUnit(value: number, unit: 'millisecond' | 'second' | 'minute'): string {
+export function formatUnit(
+  value: number,
+  unit: 'millisecond' | 'second' | 'minute' | 'hour',
+): string {
   return new Intl.NumberFormat(getLocale(), { style: 'unit', unit, unitDisplay: 'short' }).format(
     value,
   );
@@ -112,6 +117,22 @@ export function formatPacingRange({
 // Isolate names and filenames from surrounding text in mixed-direction messages.
 export function isolate(text: string): string {
   return `\u2068${text}\u2069`;
+}
+
+// Captures store "account · count" as plain text. Keep each part in its own
+// direction at display time, including for captures saved in another language.
+export function formatSnapshotName({
+  name,
+  source,
+  accountName,
+}: Pick<Snapshot, 'name' | 'source' | 'accountName'>): string {
+  if (source === 'capture' && accountName) {
+    const prefix = `${accountName} · `;
+    if (name.startsWith(prefix)) {
+      return `${isolate(accountName)} · ${isolate(name.slice(prefix.length))}`;
+    }
+  }
+  return isolate(name);
 }
 
 export const jobStatuses = {

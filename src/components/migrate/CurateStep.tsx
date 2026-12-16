@@ -78,9 +78,7 @@ export function CurateStep({
       <div className="p-3.5 border-b border-[var(--sc-border)] space-y-2.5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="min-w-0">
-            <h2 className="text-[14px] font-semibold truncate">
-              <bdi>{sourceLabel}</bdi>
-            </h2>
+            <h2 className="text-[14px] font-semibold truncate">{sourceLabel}</h2>
             <p className="text-[12px] text-[var(--sc-muted)] tabular-nums">
               {t('selection', selectedKeys.size, channels.length)}
               {diffResult &&
@@ -171,6 +169,8 @@ export function CurateStep({
               const key = channelKey(ch);
               const checked = selectedKeys.has(key);
               const isExisting = diffResult ? existingKeySet.has(key) : false;
+              const bellLabel = ch.bell && ch.bell !== 'unknown' ? t(bellLabels[ch.bell]) : null;
+              const bellTitle = bellLabel ? t('bellTitle', bellLabel) : undefined;
 
               return (
                 <label
@@ -216,17 +216,16 @@ export function CurateStep({
                       {t('subscribed')}
                     </span>
                   )}
-                  {ch.bell && ch.bell !== 'unknown' && (
+                  {bellLabel && (
                     <span
-                      title={t('bellTitle', t(bellLabels[ch.bell]))}
+                      title={bellTitle}
                       className="inline-flex items-center gap-0.5 text-[10.5px] text-[var(--sc-muted)] shrink-0"
                     >
-                      <Bell
-                        aria-label={t('bellTitle', t(bellLabels[ch.bell]))}
-                        className="w-3 h-3"
-                        strokeWidth={1.75}
-                      />
-                      <span className="hidden sm:inline">{t(bellLabels[ch.bell])}</span>
+                      <Bell aria-hidden="true" className="w-3 h-3" strokeWidth={1.75} />
+                      <span className="sr-only">{bellTitle}</span>
+                      <span aria-hidden="true" className="hidden sm:inline">
+                        {bellLabel}
+                      </span>
                     </span>
                   )}
                 </label>

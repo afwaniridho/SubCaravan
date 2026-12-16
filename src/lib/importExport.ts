@@ -470,6 +470,12 @@ export function exportJobReportCsv(job: TransferJob): string {
   return [header, ...lines].join('\n');
 }
 
+export function snapshotSlug(name: string): string {
+  const words = name.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu);
+  if (!words) return 'snapshot';
+  return Array.from(words.join('-')).slice(0, 32).join('').replace(/-$/, '');
+}
+
 export function triggerDownload(filename: string, content: string, mimeType: string): void {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
