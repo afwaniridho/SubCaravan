@@ -23,7 +23,7 @@ Transfer, export, back up & bulk unsubscribe YouTube subscriptions across accoun
 Transfer, back up, export, and manage your YouTube™ channel subscriptions across accounts in minutes — free, open-source, 100% local, and with zero API keys or OAuth setup.
 
 WHY SUBCARAVAN
-Move subscriptions between personal, work, and Brand Accounts in your browser. SubCaravan works with any YouTube interface language, skips channels you already follow, and lets you import Google Takeout archives. The extension follows your browser’s display language, with 19 supported languages and English as the fallback.
+Move subscriptions between personal, work, and Brand Accounts in your browser. SubCaravan works with any YouTube interface language, skips channels you already follow, and lets you import Google Takeout archives. Choose from 19 languages in Settings or follow your browser’s display language, with English as the fallback.
 
 KEY FEATURES
 • Full subscription capture — collect every subscribed channel from your active YouTube session, including Brand Accounts, regardless of your YouTube interface language.

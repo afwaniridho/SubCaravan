@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { getLocale, t } from './i18n';
+import { getLocale, setLanguage, t } from './i18n';
 import {
   type ChannelRecord,
   type DailyStats,
@@ -33,6 +33,7 @@ export const DEFAULT_RATING_PROMPT_STATE: RatingPromptState = {
 };
 
 export const DEFAULT_SETTINGS: UserSettings = {
+  language: 'auto',
   theme: 'system',
   defaultPacing: 'safe',
   customMinDelayMs: 1800,
@@ -113,6 +114,24 @@ export async function saveSettings(
   backend = chromeStorageBackend,
 ): Promise<void> {
   await backend.set({ [STORAGE_KEYS.settings]: settings });
+}
+
+// One subscription per extension page or worker. Serialize catalog loads so a
+// slower read can never overwrite a newer selection.
+export function watchSettings(onChange?: (settings: UserSettings) => void) {
+  async function refresh() {
+    const settings = await getSettings().catch(() => DEFAULT_SETTINGS);
+    await setLanguage(settings.language);
+    onChange?.(settings);
+  }
+
+  let pending = refresh();
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes[STORAGE_KEYS.settings]) {
+      pending = pending.then(refresh);
+    }
+  });
+  return () => pending;
 }
 
 export async function getSnapshots(backend = chromeStorageBackend): Promise<Snapshot[]> {

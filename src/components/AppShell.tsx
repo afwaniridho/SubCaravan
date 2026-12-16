@@ -9,22 +9,20 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { formatNumber, formatProgress, nameInitial, t } from '../lib/i18n';
+import { bridgeError, formatNumber, formatProgress, nameInitial, t } from '../lib/i18n';
 import { getJobCounts } from '../lib/jobEngine';
 import { sendCommand } from '../lib/runtime';
 import {
-  DEFAULT_SETTINGS,
   getActiveJob,
   getDailyStats,
   getJobHistory,
-  getSettings,
   getSnapshots,
   STORAGE_KEYS,
 } from '../lib/storage';
-import { applyThemePreference } from '../lib/theme';
 import type {
   AccountIdentity,
   DailyStats,
+  ErrorDetail,
   Snapshot,
   TransferJob,
   UserSettings,
@@ -37,19 +35,19 @@ import { SnapshotsView } from './SnapshotsView';
 export type MainTab = 'migrate' | 'snapshots' | 'history' | 'settings';
 
 interface AppShellProps {
+  settings: UserSettings;
   layout: 'sidepanel' | 'workspace';
 }
 
-export function AppShell({ layout }: AppShellProps) {
+export function AppShell({ layout, settings }: AppShellProps) {
   const [tab, setTab] = useState<MainTab>('migrate');
-  const [account, setAccount] = useState<AccountIdentity | null>(null);
-  const [accountError, setAccountError] = useState<string | null>(null);
+  const [detectedAccount, setAccount] = useState<AccountIdentity | null>(null);
+  const [accountError, setAccountError] = useState<ErrorDetail | null>(null);
   const [detectingAccount, setDetectingAccount] = useState(false);
 
   const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
   const [activeJob, setActiveJob] = useState<TransferJob | null>(null);
   const [history, setHistory] = useState<TransferJob[]>([]);
-  const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [dailyStats, setDailyStats] = useState<DailyStats>({
     date: '',
     subscribeCount: 0,
@@ -59,19 +57,16 @@ export function AppShell({ layout }: AppShellProps) {
   const [loadedSnapshotForMigrate, setLoadedSnapshotForMigrate] = useState<Snapshot | null>(null);
 
   const refreshState = useCallback(async () => {
-    const [snaps, job, hist, cfg, stats] = await Promise.all([
+    const [snaps, job, hist, stats] = await Promise.all([
       getSnapshots(),
       getActiveJob(),
       getJobHistory(),
-      getSettings(),
       getDailyStats(),
     ]);
     setSnapshots(snaps);
     setActiveJob(job);
     setHistory(hist);
-    setSettings(cfg);
     setDailyStats(stats);
-    applyThemePreference(cfg.theme);
   }, []);
 
   const detectActiveAccount = useCallback(async () => {
@@ -82,14 +77,14 @@ export function AppShell({ layout }: AppShellProps) {
       setAccount(res.data);
     } else {
       setAccount(null);
-      setAccountError(res.error);
+      setAccountError(res);
     }
     setDetectingAccount(false);
   }, []);
 
   useEffect(() => {
-    void refreshState();
     void detectActiveAccount();
+    void refreshState();
 
     const onStorageChange = (
       changes: Record<string, chrome.storage.StorageChange>,
@@ -100,7 +95,6 @@ export function AppShell({ layout }: AppShellProps) {
         changes[STORAGE_KEYS.snapshots] ||
         changes[STORAGE_KEYS.activeJob] ||
         changes[STORAGE_KEYS.history] ||
-        changes[STORAGE_KEYS.settings] ||
         changes[STORAGE_KEYS.dailyStats]
       ) {
         void refreshState();
@@ -113,6 +107,9 @@ export function AppShell({ layout }: AppShellProps) {
     };
   }, [detectActiveAccount, refreshState]);
 
+  const account = detectedAccount?.titleIsFallback
+    ? { ...detectedAccount, title: t('activeAccount') }
+    : detectedAccount;
   const activeCounts = activeJob ? getJobCounts(activeJob) : null;
   const isJobLive = activeJob?.status === 'running' || activeJob?.status === 'rate_limited';
 
@@ -213,7 +210,11 @@ export function AppShell({ layout }: AppShellProps) {
             ) : (
               <div className="flex items-center justify-between gap-2 w-full min-w-0">
                 <span className="text-[12px] text-[var(--sc-muted)]">
-                  {detectingAccount ? t('detectingAccount') : (accountError ?? t('connectAccount'))}
+                  {detectingAccount
+                    ? t('detectingAccount')
+                    : accountError
+                      ? bridgeError(accountError)
+                      : t('connectAccount')}
                 </span>
                 <button
                   type="button"

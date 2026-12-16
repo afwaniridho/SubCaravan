@@ -7,20 +7,12 @@ import {
   ShieldCheck,
   Upload,
 } from 'lucide-react';
-import { useEffect } from 'react';
 import { t } from '../lib/i18n';
-import { getSettings, YOUTUBE_DAILY_SAFE_CAP } from '../lib/storage';
-import { applyThemePreference } from '../lib/theme';
+import { YOUTUBE_DAILY_SAFE_CAP } from '../lib/storage';
 
 const YOUTUBE_CHANNELS_URL = 'https://www.youtube.com/feed/channels';
 
 export function WelcomePage() {
-  useEffect(() => {
-    void getSettings().then((settings) => {
-      applyThemePreference(settings.theme);
-    });
-  }, []);
-
   const openWorkspace = () => {
     const url = chrome.runtime.getURL('workspace.html');
     void chrome.tabs.create({ url });

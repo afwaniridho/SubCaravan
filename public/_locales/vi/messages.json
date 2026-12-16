@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "Ngôn ngữ"
+  },
+  "languageAuto": {
+    "message": "Tự động (ngôn ngữ trình duyệt)"
+  },
   "appearance": {
     "message": "Giao diện"
   },

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ErrorKey } from './i18n';
+import { type Language, languageNames } from './languages';
 
 export const BellPreferenceSchema = z.enum(['all', 'personalized', 'none', 'unknown']);
 export type BellPreference = z.infer<typeof BellPreferenceSchema>;
@@ -23,6 +24,7 @@ export const ChannelRecordSchema = z.object({
 export type ChannelRecord = z.infer<typeof ChannelRecordSchema>;
 
 export const AccountIdentitySchema = z.object({
+  titleIsFallback: z.boolean().optional(),
   channelId: z.string().optional(),
   title: z.string(),
   handle: z.string().optional(),
@@ -149,6 +151,7 @@ export const ThemePreferenceSchema = z.enum(['system', 'light', 'dark']);
 export type ThemePreference = z.infer<typeof ThemePreferenceSchema>;
 
 export const UserSettingsSchema = z.object({
+  language: z.enum(['auto', ...(Object.keys(languageNames) as Language[])]).catch('auto'),
   theme: ThemePreferenceSchema,
   defaultPacing: PacingPresetSchema,
   customMinDelayMs: z.number().int().min(250).max(60000),
@@ -185,9 +188,14 @@ export type ExtensionMessage =
   | { type: 'OPEN_WORKSPACE' }
   | { type: 'OPEN_YOUTUBE' };
 
+export interface ErrorDetail {
+  errorKey: ErrorKey;
+  errorArg?: string;
+}
+
 export type ExtensionResponse<T = unknown> =
   | { ok: true; data: T }
-  | { ok: false; error: string; code?: AdapterErrorCode };
+  | ({ ok: false; error: string; code?: AdapterErrorCode } & ErrorDetail);
 
 export type CaptureProgressEvent = {
   type: 'CAPTURE_PROGRESS';
@@ -208,11 +216,9 @@ export type BridgeRequest =
     };
 
 // The YouTube MAIN world cannot access chrome.i18n. Format errors in the worker.
-export type BridgeFailure = {
+export type BridgeFailure = ErrorDetail & {
   ok: false;
   code: AdapterErrorCode;
-  errorKey: ErrorKey;
-  errorArg?: string;
 };
 
 export type BridgeResponse<T = unknown> =

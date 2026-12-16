@@ -1,8 +1,9 @@
 import { ShieldCheck, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { formatPacingRange, t } from '../lib/i18n';
+import { languageNames } from '../lib/languages';
 import { clearAllLocalData, PACING_PRESETS, saveSettings } from '../lib/storage';
-import { applyThemePreference, getResolvedSystemTheme } from '../lib/theme';
+import { getResolvedSystemTheme } from '../lib/theme';
 import type { UserSettings } from '../lib/types';
 import { ConfirmDialog } from './ConfirmDialog';
 import { BellSelect, SelectField } from './SelectField';
@@ -17,12 +18,7 @@ export function SettingsView({ settings, onRefreshState }: SettingsViewProps) {
   const systemTheme = getResolvedSystemTheme();
 
   async function updateSettings(patch: Partial<UserSettings>) {
-    const next = { ...settings, ...patch };
-    if (patch.theme) {
-      applyThemePreference(patch.theme);
-    }
-    await saveSettings(next);
-    await onRefreshState();
+    await saveSettings({ ...settings, ...patch });
   }
 
   return (
@@ -51,6 +47,14 @@ export function SettingsView({ settings, onRefreshState }: SettingsViewProps) {
             </button>
           ))}
         </div>
+        <SelectField
+          id="sc-language"
+          label={t('language')}
+          value={settings.language}
+          onChange={(language) => void updateSettings({ language })}
+          options={{ auto: t('languageAuto'), ...languageNames }}
+          optionLanguage={(key) => (key === 'auto' ? undefined : key)}
+        />
       </section>
 
       <section className="sc-card p-4 space-y-3">

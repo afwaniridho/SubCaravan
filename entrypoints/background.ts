@@ -16,15 +16,18 @@ import {
   createSnapshotObject,
   DEFAULT_SETTINGS,
   getActiveJob,
-  getSettings,
+  STORAGE_KEYS,
   saveSettings,
   saveSnapshot,
+  watchSettings,
 } from '../src/lib/storage';
 import type {
   AccountIdentity,
+  AdapterErrorCode,
   BridgeRequest,
   BridgeResponse,
   ChannelRecord,
+  ErrorDetail,
   ExtensionMessage,
   ExtensionResponse,
 } from '../src/lib/types';
@@ -32,8 +35,19 @@ import type {
 let loopTimer: ReturnType<typeof setTimeout> | null = null;
 let stepInFlight = false;
 
+// Keep the key for live UI updates and the localized text for message consumers.
+function commandFailure({ errorKey, errorArg, code }: ErrorDetail & { code?: AdapterErrorCode }) {
+  return {
+    ok: false,
+    code,
+    errorKey,
+    errorArg,
+    error: bridgeError({ errorKey, errorArg }),
+  } satisfies ExtensionResponse;
+}
+
 function withAccountTitle(account: AccountIdentity): AccountIdentity {
-  return account.title ? account : { ...account, title: t('activeAccount') };
+  return account.title ? account : { ...account, title: t('activeAccount'), titleIsFallback: true };
 }
 
 async function findYouTubeTab(): Promise<chrome.tabs.Tab | null> {
@@ -178,14 +192,16 @@ async function runJobLoopStep(): Promise<void> {
 }
 
 export default defineBackground(() => {
+  const settingsReady = watchSettings();
+
   chrome.runtime.onInstalled.addListener(async (details) => {
     try {
       await chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true });
     } catch {
       // Side panel API unavailable in Firefox
     }
-    const existing = await chrome.storage.local.get('subcaravan:v1:settings');
-    if (!existing['subcaravan:v1:settings']) {
+    const existing = await chrome.storage.local.get(STORAGE_KEYS.settings);
+    if (!existing[STORAGE_KEYS.settings]) {
       await saveSettings(DEFAULT_SETTINGS);
     }
     if (details.reason === 'install') {
@@ -217,6 +233,7 @@ export default defineBackground(() => {
   });
 
   chrome.alarms.onAlarm.addListener(async (alarm) => {
+    await settingsReady();
     if (alarm.name === ALARM_WATCHDOG) {
       const job = await getActiveJob();
       if (job?.status === 'running' && !stepInFlight && loopTimer === null) {
@@ -243,15 +260,12 @@ export default defineBackground(() => {
 
     (async () => {
       try {
+        await settingsReady();
         switch (message.type) {
           case 'DETECT_ACCOUNT': {
             const tab = await findYouTubeTab();
             if (!tab?.id) {
-              sendResponse({
-                ok: false,
-                code: 'NO_YOUTUBE_TAB',
-                error: t('errNoTab'),
-              } satisfies ExtensionResponse);
+              sendResponse(commandFailure({ code: 'NO_YOUTUBE_TAB', errorKey: 'errNoTab' }));
               return;
             }
             const res = await sendBridgeMessage<AccountIdentity>(tab.id, {
@@ -263,11 +277,7 @@ export default defineBackground(() => {
                 data: withAccountTitle(res.data),
               } satisfies ExtensionResponse<AccountIdentity>);
             } else {
-              sendResponse({
-                ok: false,
-                error: bridgeError(res),
-                code: res.code,
-              } satisfies ExtensionResponse);
+              sendResponse(commandFailure(res));
             }
             return;
           }
@@ -275,11 +285,7 @@ export default defineBackground(() => {
           case 'CAPTURE_SUBSCRIPTIONS': {
             const tab = await findYouTubeTab();
             if (!tab?.id) {
-              sendResponse({
-                ok: false,
-                code: 'NO_YOUTUBE_TAB',
-                error: t('errNoTab'),
-              } satisfies ExtensionResponse);
+              sendResponse(commandFailure({ code: 'NO_YOUTUBE_TAB', errorKey: 'errNoTab' }));
               return;
             }
             const accountRes = await sendBridgeMessage<AccountIdentity>(tab.id, {
@@ -289,11 +295,7 @@ export default defineBackground(() => {
               kind: 'CAPTURE_CHANNELS',
             });
             if (!channelsRes.ok) {
-              sendResponse({
-                ok: false,
-                error: bridgeError(channelsRes),
-                code: channelsRes.code,
-              } satisfies ExtensionResponse);
+              sendResponse(commandFailure(channelsRes));
               return;
             }
 
@@ -371,10 +373,7 @@ export default defineBackground(() => {
               onScheduleAlarm: scheduleAlarm,
             });
             if (!job) {
-              sendResponse({
-                ok: false,
-                error: t('errNoRetry'),
-              } satisfies ExtensionResponse);
+              sendResponse(commandFailure({ errorKey: 'errNoRetry' }));
               return;
             }
             void runJobLoopStep();
@@ -403,11 +402,7 @@ export default defineBackground(() => {
           }
         }
       } catch {
-        sendResponse({
-          ok: false,
-          code: 'UNKNOWN',
-          error: t('errBackground'),
-        } satisfies ExtensionResponse);
+        sendResponse(commandFailure({ code: 'UNKNOWN', errorKey: 'errBackground' }));
       }
     })();
 
@@ -416,8 +411,7 @@ export default defineBackground(() => {
 
   // Resume an interrupted running job if the service worker restarts
   void (async () => {
-    const settings = await getSettings();
-    if (!settings) return;
+    await settingsReady();
     const job = await getActiveJob();
     if (job?.status === 'running') {
       void runJobLoopStep();

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { languageNames } from '../src/lib/languages';
 import config from '../wxt.config';
 
 const LOCALES_DIR = path.resolve(process.cwd(), 'public', '_locales');
@@ -65,6 +66,11 @@ describe('Extension localization', () => {
       .map((entry) => entry.name)
       .sort();
     expect(actual).toEqual(EXPECTED_LOCALES);
+    expect(
+      Object.keys(languageNames)
+        .map((tag) => tag.replace('-', '_'))
+        .sort(),
+    ).toEqual(actual);
   });
 
   it('uses unique case-insensitive Chrome message names', () => {

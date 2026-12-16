@@ -35,12 +35,12 @@ To load the extension manually in Chrome:
 
 ## Translating the extension
 
-The English catalog in `public/_locales/en/messages.json` defines the message keys. Chrome selects the catalog using its display language and falls back to English. Each catalog’s `languageTag` identifies the selected language for number and date formatting, plural rules, and text direction. For example, the `pt_BR` folder uses `pt-BR`.
+The English catalog in `public/_locales/en/messages.json` defines the message keys. In Automatic mode Chrome selects the catalog using its display language and falls back to English. An explicit language choice loads the corresponding bundled catalog in each extension page and the worker. Add each language’s native name and BCP 47 tag to `src/lib/languages.ts` for the selector. Each catalog’s `languageTag` identifies the selected language for number and date formatting, plural rules, and text direction. For example, the `pt_BR` folder uses `pt-BR`.
 
 - Add a complete message to every catalog and call `t('key', ...values)` from `src/lib/i18n.ts`. Include titles, accessible labels, errors, and notifications.
 - Give substitutions meaningful names such as `$ACCOUNT$`. Translators can move them anywhere in the sentence while keeping the same mapping to `$1`, `$2`, and so on. Use `channelCount(count)` for channel counts and `isolate(name)` for names embedded in a message.
 - YouTube’s main-world script returns an error key and optional argument. Translate the error in the extension context. Keep storage keys, API values, and machine-readable file fields stable across languages.
-- Run `pnpm test` to check all catalogs and substitutions. Load the built extension in a browser with Spanish or Arabic as its display language. Check the welcome page, a narrow side panel, and the workspace. Confirm that Arabic reads right to left and an unsupported language falls back to English.
+- Run `pnpm test` to check all catalogs and substitutions. Load the built extension in a browser with Spanish or Arabic as its display language. Check the welcome page, a narrow side panel, and the workspace. Switch languages in Settings and verify that open pages and notifications update. Confirm that Arabic reads right to left and Automatic restores the browser language or English fallback.
 
 ## Quality Checks
 

@@ -42,20 +42,16 @@ describe('jobEngine', () => {
   it('localizes worker-created backups, progress and completion notifications', async () => {
     const storage = createMemoryStorage();
     const onNotify = vi.fn();
+    const { DEFAULT_SETTINGS, STORAGE_KEYS, watchSettings } = await import('../src/lib/storage');
+    await storage.set({ [STORAGE_KEYS.settings]: { ...DEFAULT_SETTINGS, language: 'es' } });
     vi.stubGlobal('chrome', {
-      i18n: {
-        getMessage(key: keyof typeof spanish, args: string[] = []) {
-          const entry = spanish[key];
-          if (!('placeholders' in entry)) return entry.message;
-          const placeholders: Record<string, { content: string }> = entry.placeholders;
-          return entry.message.replace(
-            /\$(\w+)\$/g,
-            (_, name: string) =>
-              args[Number(placeholders[name.toLowerCase()]!.content.slice(1)) - 1] ?? '',
-          );
-        },
-      },
+      runtime: { getURL: (path: string) => path },
+      storage: { local: storage, onChanged: { addListener: vi.fn() } },
+      i18n: { getMessage: () => 'en' },
     });
+    vi.stubGlobal('fetch', async () => Response.json(spanish));
+    const ready = watchSettings();
+    await ready();
     const { startJob, processNextJobItem } = await import('../src/lib/jobEngine');
     const job = await startJob(
       {

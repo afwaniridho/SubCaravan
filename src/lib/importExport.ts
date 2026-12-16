@@ -1,9 +1,13 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { dedupeChannels, isCanonicalChannelId, normalizeHandle } from './diff';
-import { t } from './i18n';
+import { type ErrorKey, t } from './i18n';
 import type { BellPreference, ChannelRecord, Snapshot, SnapshotSource, TransferJob } from './types';
 
-export class ImportError extends Error {}
+export class ImportError extends Error {
+  constructor(readonly errorKey: ErrorKey) {
+    super(t(errorKey));
+  }
+}
 
 export interface ImportResult {
   channels: ChannelRecord[];
@@ -218,7 +222,7 @@ export function parseJsonChannels(jsonText: string): ChannelRecord[] {
       : null;
 
   if (!list) {
-    throw new ImportError(t('errJsonFormat'));
+    throw new ImportError('errJsonFormat');
   }
 
   const channels: ChannelRecord[] = [];
@@ -346,7 +350,7 @@ export function parseTakeoutZipBytes(bytes: Uint8Array): ImportResult {
     }
   }
 
-  throw new ImportError(t('errArchive'));
+  throw new ImportError('errArchive');
 }
 
 export async function importFromFile(file: File): Promise<ImportResult> {
@@ -360,19 +364,19 @@ export async function importFromFile(file: File): Promise<ImportResult> {
   const text = await file.text();
   if (name.endsWith('.csv') || name.endsWith('.tsv')) {
     const channels = parseCsvChannels(text);
-    if (channels.length === 0) throw new ImportError(t('errCsv'));
+    if (channels.length === 0) throw new ImportError('errCsv');
     return { channels, source: 'csv', warnings: [] };
   }
 
   if (name.endsWith('.json')) {
     const channels = parseJsonChannels(text);
-    if (channels.length === 0) throw new ImportError(t('errJson'));
+    if (channels.length === 0) throw new ImportError('errJson');
     return { channels, source: 'json', warnings: [] };
   }
 
   if (name.endsWith('.opml') || name.endsWith('.xml')) {
     const channels = parseOpmlChannels(text);
-    if (channels.length === 0) throw new ImportError(t('errOpml'));
+    if (channels.length === 0) throw new ImportError('errOpml');
     return { channels, source: 'opml', warnings: [] };
   }
 
@@ -381,7 +385,7 @@ export async function importFromFile(file: File): Promise<ImportResult> {
     return { channels: fallback, source: 'manual', warnings: [] };
   }
 
-  throw new ImportError(t('errUnsupported'));
+  throw new ImportError('errUnsupported');
 }
 
 function csvCell(value: string): string {

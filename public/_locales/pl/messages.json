@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "Język"
+  },
+  "languageAuto": {
+    "message": "Automatycznie (język przeglądarki)"
+  },
   "appearance": {
     "message": "Wygląd"
   },

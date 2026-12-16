@@ -43,6 +43,14 @@ interface RunStepProps {
   onCancel: () => void;
 }
 
+function jobMessage(job: TransferJob): string {
+  if (job.status === 'paused') return t('pausedByUser');
+  if (job.status === 'rate_limited') {
+    return t(job.items[job.cursor]?.errorCode === 'DAILY_CAP' ? 'errDaily' : 'errLimit');
+  }
+  return job.lastMessage ?? t('working');
+}
+
 export function RunStep({
   account,
   selectedCount,
@@ -204,7 +212,7 @@ export function RunStep({
             {activeJob.action === 'subscribe' ? t('subscribing') : t('unsubscribing')}
           </h2>
           <p role="status" aria-live="polite" className="text-[12px] text-[var(--sc-muted)] mt-0.5">
-            {activeJob.lastMessage ?? t('working')}
+            {jobMessage(activeJob)}
           </p>
         </div>
         <span className="text-[12.5px] font-semibold tabular-nums shrink-0">

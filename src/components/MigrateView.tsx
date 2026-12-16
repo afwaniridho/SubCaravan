@@ -1,7 +1,15 @@
 import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { channelKey, computeChannelDiff, type DiffResult } from '../lib/diff';
-import { channelCount, formatNumber, formatSnapshotName, getLocale, isolate, t } from '../lib/i18n';
+import {
+  bridgeError,
+  channelCount,
+  formatNumber,
+  formatSnapshotName,
+  getLocale,
+  isolate,
+  t,
+} from '../lib/i18n';
 import { ImportError, importFromFile, importFromText } from '../lib/importExport';
 import { sendCommand } from '../lib/runtime';
 import {
@@ -16,6 +24,7 @@ import type {
   CaptureProgressEvent,
   ChannelRecord,
   DailyStats,
+  ErrorDetail,
   JobAction,
   PacingPreset,
   Snapshot,
@@ -43,6 +52,26 @@ interface MigrateViewProps {
 
 type Step = 1 | 2 | 3 | 4;
 
+type BannerInfo =
+  | { key: 'fallbackCapture' }
+  | { key: 'importSuccess'; count: number; filename: string }
+  | { key: 'compareResult'; account?: string; added: number; existing: number };
+
+function formatBanner(info: BannerInfo): string {
+  switch (info.key) {
+    case 'fallbackCapture':
+      return t('fallbackCapture');
+    case 'importSuccess':
+      return t('importSuccess', channelCount(info.count), isolate(info.filename));
+    case 'compareResult':
+      return t(
+        'compareResult',
+        isolate(info.account ?? t('activeAccount')),
+        t('diffSummary', info.added, info.existing),
+      );
+  }
+}
+
 export function MigrateView({
   layout,
   account,
@@ -68,8 +97,8 @@ export function MigrateView({
     null,
   );
   const [importingFile, setImportingFile] = useState(false);
-  const [bannerError, setBannerError] = useState<string | null>(null);
-  const [bannerInfo, setBannerInfo] = useState<string | null>(null);
+  const [bannerError, setBannerError] = useState<ErrorDetail | null>(null);
+  const [bannerInfo, setBannerInfo] = useState<BannerInfo | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState<CurateFilterMode>('all');
@@ -143,7 +172,7 @@ export function MigrateView({
     setCaptureProgress(null);
 
     if (!res.ok) {
-      setBannerError(res.error);
+      setBannerError(res);
       return;
     }
 
@@ -151,7 +180,7 @@ export function MigrateView({
     await onRefreshState();
     loadSnapshot(res.data.snapshot);
     if (res.data.usedFallback) {
-      setBannerInfo(t('fallbackCapture'));
+      setBannerInfo({ key: 'fallbackCapture' });
     }
   }
 
@@ -171,9 +200,9 @@ export function MigrateView({
       await saveSnapshot(snap);
       await onRefreshState();
       loadSnapshot(snap);
-      setBannerInfo(t('importSuccess', channelCount(imported.channels.length), isolate(file.name)));
+      setBannerInfo({ key: 'importSuccess', count: imported.channels.length, filename: file.name });
     } catch (err) {
-      setBannerError(err instanceof ImportError ? err.message : t('errParseFile'));
+      setBannerError({ errorKey: err instanceof ImportError ? err.errorKey : 'errParseFile' });
     } finally {
       setImportingFile(false);
     }
@@ -183,7 +212,7 @@ export function MigrateView({
     setBannerError(null);
     const parsed = importFromText(rawText);
     if (parsed.length === 0) {
-      setBannerError(t('errPaste'));
+      setBannerError({ errorKey: 'errPaste' });
       return false;
     }
     const snap = createSnapshotObject({
@@ -212,7 +241,7 @@ export function MigrateView({
 
     setComparingDiff(false);
     if (!res.ok) {
-      setBannerError(res.error);
+      setBannerError(res);
       return;
     }
 
@@ -228,13 +257,12 @@ export function MigrateView({
     }
 
     await onRefreshState();
-    setBannerInfo(
-      t(
-        'compareResult',
-        isolate(res.data.account?.title ?? t('activeAccount')),
-        t('diffSummary', diff.toAdd.length, diff.alreadySubscribed.length),
-      ),
-    );
+    setBannerInfo({
+      key: 'compareResult',
+      account: res.data.account?.titleIsFallback ? undefined : res.data.account?.title,
+      added: diff.toAdd.length,
+      existing: diff.alreadySubscribed.length,
+    });
   }
 
   const existingKeySet = useMemo(() => {
@@ -242,8 +270,9 @@ export function MigrateView({
     return new Set(diffResult.alreadySubscribed.map((c) => channelKey(c)));
   }, [diffResult]);
 
+  const locale = getLocale();
   const filteredChannels = useMemo(() => {
-    const q = searchQuery.trim().toLocaleLowerCase(getLocale());
+    const q = searchQuery.trim().toLocaleLowerCase(locale);
     return channels.filter((ch) => {
       const k = channelKey(ch);
       if (filterMode === 'selected' && !selectedKeys.has(k)) return false;
@@ -252,12 +281,12 @@ export function MigrateView({
 
       if (!q) return true;
       return (
-        ch.title.toLocaleLowerCase(getLocale()).includes(q) ||
-        (ch.handle?.toLocaleLowerCase(getLocale()).includes(q) ?? false) ||
-        ch.channelId.toLocaleLowerCase(getLocale()).includes(q)
+        ch.title.toLocaleLowerCase(locale).includes(q) ||
+        (ch.handle?.toLocaleLowerCase(locale).includes(q) ?? false) ||
+        ch.channelId.toLocaleLowerCase(locale).includes(q)
       );
     });
-  }, [channels, diffResult, existingKeySet, filterMode, searchQuery, selectedKeys]);
+  }, [channels, diffResult, existingKeySet, filterMode, searchQuery, selectedKeys, locale]);
 
   const selectedChannels = useMemo(
     () => channels.filter((c) => selectedKeys.has(channelKey(c))),
@@ -308,7 +337,7 @@ export function MigrateView({
 
     setStartingJob(false);
     if (!res.ok) {
-      setBannerError(res.error);
+      setBannerError(res);
       return;
     }
     await onRefreshState();
@@ -372,7 +401,7 @@ export function MigrateView({
           className="flex items-start gap-2 p-3 sc-inner bg-[#D91B42]/10 border border-[#D91B42]/25 text-[12.5px] text-[var(--sc-text)]"
         >
           <AlertTriangle className="w-4 h-4 text-[#D91B42] shrink-0 mt-0.5" strokeWidth={1.75} />
-          <span className="leading-snug">{bannerError}</span>
+          <span className="leading-snug">{bridgeError(bannerError)}</span>
         </div>
       )}
 
@@ -386,7 +415,7 @@ export function MigrateView({
             className="w-4 h-4 text-[var(--sc-accent)] shrink-0 mt-0.5"
             strokeWidth={1.75}
           />
-          <span className="leading-snug">{bannerInfo}</span>
+          <span className="leading-snug">{formatBanner(bannerInfo)}</span>
         </div>
       )}
 

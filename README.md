@@ -131,7 +131,7 @@ YouTube offers no native way to move subscriptions between accounts—and Google
 - **Durable MV3 Background Queue:** Survives tab switches and service-worker suspends via `chrome.storage.local` + `chrome.alarms` watchdogs, updating the toolbar badge (`42/120`) and sending desktop notifications when finished.
 - **Adaptive Rate-Limit Protection:** Choose **Safe** (`1.8–3.5s` jitter + batch cooldowns), **Balanced**, or **Custom** delays. If YouTube's daily subscribe cap (~75/day) triggers, SubCaravan pauses automatically, preserves remaining channels, and schedules a cooldown reminder.
 - **Safe Bulk Unsubscribe:** Requires explicit `<dialog>` confirmation and automatically saves a **Pre-Unsubscribe Backup** snapshot before removing any channel.
-- **19 languages** — SubCaravan follows your browser’s display language. English is the default and fallback. The welcome guide, side panel, workspace, notifications, and store metadata also support Arabic (right to left), Brazilian Portuguese, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Russian, Simplified Chinese, Spanish, Thai, Traditional Chinese, Turkish, and Vietnamese.
+- **19 languages** — Choose **Settings → Appearance → Language** to use a different language for SubCaravan without changing your browser. **Automatic** follows your browser’s display language and falls back to English. Your choice is saved on this device. The welcome guide, side panel, workspace, notifications, and store metadata also support Arabic (right to left), Brazilian Portuguese, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Russian, Simplified Chinese, Spanish, Thai, Traditional Chinese, Turkish, and Vietnamese.
 
 ---
 

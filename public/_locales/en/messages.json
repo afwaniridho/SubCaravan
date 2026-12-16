@@ -713,6 +713,12 @@
       }
     }
   },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Automatic (browser language)"
+  },
   "appearance": {
     "message": "Appearance"
   },

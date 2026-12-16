@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "ภาษา"
+  },
+  "languageAuto": {
+    "message": "อัตโนมัติ (ภาษาของเบราว์เซอร์)"
+  },
   "appearance": {
     "message": "รูปลักษณ์"
   },

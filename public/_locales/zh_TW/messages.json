@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "語言"
+  },
+  "languageAuto": {
+    "message": "自動（使用瀏覽器語言）"
+  },
   "appearance": {
     "message": "外觀"
   },

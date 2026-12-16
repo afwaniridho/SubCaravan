@@ -8,6 +8,7 @@ interface SelectFieldProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   options: Record<T, string>;
+  optionLanguage?: (key: T) => string | undefined;
 }
 
 // Native selects clip long translations. Let the visible label wrap and keep
@@ -18,6 +19,7 @@ export function SelectField<T extends string>({
   value,
   onChange,
   options,
+  optionLanguage,
 }: SelectFieldProps<T>) {
   return (
     <div className="space-y-1">
@@ -36,7 +38,7 @@ export function SelectField<T extends string>({
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
         >
           {(Object.keys(options) as T[]).map((key) => (
-            <option key={key} value={key}>
+            <option key={key} value={key} lang={optionLanguage?.(key)} dir="auto">
               {options[key]}
             </option>
           ))}

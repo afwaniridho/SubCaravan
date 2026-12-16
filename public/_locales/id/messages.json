@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "Bahasa"
+  },
+  "languageAuto": {
+    "message": "Otomatis (bahasa browser)"
+  },
   "appearance": {
     "message": "Tampilan"
   },

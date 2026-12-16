@@ -7,12 +7,13 @@ export async function sendCommand<T = unknown>(
   try {
     const res = (await chrome.runtime.sendMessage(message)) as ExtensionResponse<T> | undefined;
     if (!res) {
-      return { ok: false, error: t('errWorker') };
+      return { ok: false, errorKey: 'errWorker', error: t('errWorker') };
     }
     return res;
   } catch {
     return {
       ok: false,
+      errorKey: 'errWorker',
       error: t('errWorker'),
     };
   }

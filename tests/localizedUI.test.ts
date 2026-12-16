@@ -5,8 +5,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
 import { expect, it } from 'vitest';
 import english from '../public/_locales/en/messages.json';
+import { SettingsView } from '../src/components/SettingsView';
 import { SnapshotsView } from '../src/components/SnapshotsView';
 import { formatRelativeDate } from '../src/lib/runtime';
+import { DEFAULT_SETTINGS } from '../src/lib/storage';
 
 it('isolates the snapshot date from Latin source names in RTL text', () => {
   const createdAt = new Date(2026, 11, 15, 15, 38).getTime();
@@ -24,6 +26,23 @@ it('isolates the snapshot date from Latin source names in RTL text', () => {
     'Google Takeout',
     formatRelativeDate(createdAt),
   ]);
+});
+
+it('offers a labeled browser default and all native language names in Settings', () => {
+  const template = document.createElement('template');
+  template.innerHTML = renderToStaticMarkup(
+    createElement(SettingsView, {
+      settings: DEFAULT_SETTINGS,
+      onRefreshState: async () => {},
+    }),
+  );
+  const select = template.content.querySelector<HTMLSelectElement>('#sc-language')!;
+  expect(select.labels?.[0]?.textContent).toBe('Language');
+  expect(select.value).toBe('auto');
+  expect(select.options.length).toBe(20);
+  expect(select.options[0]?.text).toBe(english.languageAuto.message);
+  expect(select.querySelector('option[lang="es"]')?.textContent).toBe('Español');
+  expect(select.querySelector('option[lang="ar"]')?.textContent).toBe('العربية');
 });
 
 function inspectSource(check: (node: ts.Node, source: ts.SourceFile) => void) {
