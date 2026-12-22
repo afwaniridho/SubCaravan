@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "भाषा"
+  },
+  "languageAuto": {
+    "message": "अपने आप (ब्राउज़र की भाषा)"
+  },
   "appearance": {
     "message": "दिखावट"
   },

@@ -105,10 +105,10 @@ describe('Localized extension messages', () => {
   );
 
   it('localizes page failures in the extension context and rejects unknown page messages', async () => {
-    const { bridgeError } = await import('../src/lib/i18n');
+    const { formatError } = await import('../src/lib/i18n');
     const error = classifyInnerTubeError(503, '');
     expect(error.code).toBe('NETWORK');
-    expect(bridgeError(error)).toContain('503');
-    expect(bridgeError({ ...error, errorKey: 'appName' as never })).toBe('Operation failed.');
+    expect(formatError(error)).toContain('503');
+    expect(formatError({ ...error, errorKey: 'appName' })).toBe('Operation failed.');
   });
 });

@@ -1,4 +1,4 @@
-import { channelCount, formatProgress, formatResults, isolate, t } from './i18n';
+import { channelCount, formatError, formatProgress, formatResults, isolate, t } from './i18n';
 import {
   archiveJobToHistory,
   chromeStorageBackend,
@@ -15,7 +15,9 @@ import type {
   AdapterErrorCode,
   BellSyncMode,
   ChannelRecord,
+  ErrorDetail,
   JobItem,
+  JobProgress,
   StartJobPayload,
   TransferJob,
 } from './types';
@@ -30,6 +32,7 @@ export interface ExecuteItemResult {
   usedFallback?: boolean;
   errorCode?: AdapterErrorCode;
   errorMessage?: string;
+  errorDetail?: ErrorDetail;
 }
 
 export type AlarmScheduleOptions = { delayInMinutes: number } | { periodInMinutes: number };
@@ -48,6 +51,31 @@ export interface JobEngineDeps {
   onClearAlarm?: (name: string) => Promise<void> | void;
   random?: () => number;
   now?: () => number;
+}
+
+function formatJobProgress(job: TransferJob, progress: JobProgress): string {
+  if (progress === 'queued') return t('queued', channelCount(job.items.length));
+  if (typeof progress === 'string') return t(progress);
+
+  const item = job.items[progress.index];
+  if (!item) return t('working');
+  const title = isolate(item.channel.title);
+  if (item.status === 'failed') {
+    const error = progress.errorKey
+      ? formatError({ errorKey: progress.errorKey, errorArg: progress.errorArg })
+      : (item.errorMessage ?? t('errOperation'));
+    return t('channelFailed', title, error);
+  }
+  return t(job.action === 'subscribe' ? 'subscribedTo' : 'unsubscribedFrom', title);
+}
+
+export function getJobMessage(job: TransferJob): string {
+  if (job.status === 'paused') return t('pausedByUser');
+  if (job.status === 'rate_limited') {
+    return t(job.items[job.cursor]?.errorCode === 'DAILY_CAP' ? 'errDaily' : 'errLimit');
+  }
+  if (job.status === 'running' && job.progress) return formatJobProgress(job, job.progress);
+  return job.lastMessage ?? t('working');
 }
 
 export function getJobCounts(job: TransferJob): {
@@ -130,9 +158,10 @@ export async function startJob(
     pacing: payload.pacing,
     cursor: 0,
     items,
-    lastMessage: t('queued', channelCount(items.length)),
+    progress: 'queued',
   };
 
+  job.lastMessage = getJobMessage(job);
   await setActiveJob(job, storage);
   await deps.onBadgeUpdate?.(formatProgress(0, items.length), '#E11D48');
   await deps.onScheduleAlarm?.(ALARM_WATCHDOG, { periodInMinutes: 0.5 });
@@ -205,6 +234,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     ? { ...prevItem.channel, channelId: result.resolvedChannelId }
     : prevItem.channel;
 
+  const errorMessage = result.errorDetail ? formatError(result.errorDetail) : result.errorMessage;
   if (result.ok) {
     updatedItems[nextIdx] = {
       ...prevItem,
@@ -230,7 +260,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       attempts: prevItem.attempts + 1,
       updatedAt: nowFn(),
       errorCode: result.errorCode,
-      errorMessage: result.errorMessage ?? t('errLimit'),
+      errorMessage: errorMessage ?? t('errLimit'),
     };
 
     const pausedJob: TransferJob = {
@@ -239,7 +269,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       resumeAfter,
       cursor: nextIdx,
       items: updatedItems,
-      lastMessage: result.errorMessage ?? t('errLimit'),
+      lastMessage: errorMessage ?? t('errLimit'),
     };
 
     await setActiveJob(pausedJob, storage);
@@ -263,7 +293,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
       attempts: prevItem.attempts + 1,
       updatedAt: nowFn(),
       errorCode: result.errorCode ?? 'UNKNOWN',
-      errorMessage: result.errorMessage ?? t('errOperation'),
+      errorMessage: errorMessage ?? t('errOperation'),
     };
   }
 
@@ -272,6 +302,7 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     (item, idx) => idx >= nextCursor && item.status === 'pending',
   );
 
+  const progress = { index: nextIdx, ...result.errorDetail };
   const nextJob: TransferJob = {
     ...latestJob,
     cursor: nextCursor,
@@ -279,13 +310,9 @@ export async function processNextJobItem(deps: JobEngineDeps): Promise<StepOutco
     usedFallbackEngine: latestJob.usedFallbackEngine || result.usedFallback,
     status: remainingPending ? (latestJob.status === 'paused' ? 'paused' : 'running') : 'completed',
     completedAt: remainingPending ? undefined : nowFn(),
-    lastMessage: result.ok
-      ? t(
-          latestJob.action === 'subscribe' ? 'subscribedTo' : 'unsubscribedFrom',
-          isolate(updatedChannel.title),
-        )
-      : t('channelFailed', isolate(updatedChannel.title), result.errorMessage ?? t('errOperation')),
+    progress,
   };
+  nextJob.lastMessage = formatJobProgress(nextJob, progress);
 
   await setActiveJob(nextJob, storage);
 
@@ -351,6 +378,7 @@ export async function resumeJob(
     resumeAfter: undefined,
     cursor: firstPending,
     items,
+    progress: 'resuming',
     lastMessage: t('resuming'),
   };
 
@@ -427,6 +455,7 @@ export async function retryFailedItems(
     resumeAfter: undefined,
     cursor: Math.max(firstPending, 0),
     items: resetItems,
+    progress: 'retrying',
     lastMessage: t('retrying'),
   };
 

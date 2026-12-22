@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "Dil"
+  },
+  "languageAuto": {
+    "message": "Otomatik (tarayıcı dili)"
+  },
   "appearance": {
     "message": "Görünüm"
   },

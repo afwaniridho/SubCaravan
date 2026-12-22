@@ -1,26 +1,50 @@
 import english from '../../public/_locales/en/messages.json';
-import type {
-  BellPreference,
-  BridgeFailure,
-  JobStatus,
-  PacingConfig,
-  Snapshot,
-  SnapshotSource,
-} from './types';
+import type { LanguagePreference } from './languages';
+import type { BellPreference, JobStatus, PacingConfig, Snapshot, SnapshotSource } from './types';
 
 export type MessageKey = keyof typeof english;
 export type ErrorKey = Extract<MessageKey, `err${string}`>;
 
-// Use the catalog Chrome actually selected. An unsupported UI language falls back to English.
-// Delay API access until runtime because WXT imports entrypoints while building.
-let catalogLocale: string | undefined;
+interface Message {
+  message: string;
+  placeholders?: Record<string, { content: string }>;
+}
+type Catalog = Record<MessageKey, Message>;
+let override: Catalog | undefined;
+let browserLocale: string | undefined;
 let numbers: Intl.NumberFormat | undefined;
 let plurals: Intl.PluralRules | undefined;
 let graphemes: Intl.Segmenter | undefined;
 
 export function getLocale(): string {
-  catalogLocale ??= globalThis.chrome?.i18n?.getMessage('languageTag') || 'en';
-  return catalogLocale;
+  if (override) return override.languageTag.message;
+  browserLocale ??= globalThis.chrome?.i18n?.getMessage('languageTag') || 'en';
+  return browserLocale;
+}
+
+// Automatic mode uses Chrome's fallback chain. For an explicit choice, load
+// only that catalog from the installed extension.
+export async function setLanguage(language: LanguagePreference): Promise<void> {
+  if (language === 'auto') {
+    if (!override) return;
+    override = undefined;
+  } else if (language === override?.languageTag.message) {
+    return;
+  } else if (language === 'en') {
+    override = english;
+  } else {
+    try {
+      const path = `_locales/${language.replace('-', '_')}/messages.json`;
+      const response = await fetch(chrome.runtime.getURL(path));
+      const catalog = response.ok ? await response.json() : null;
+      override = catalog?.languageTag?.message === language ? catalog : english;
+    } catch {
+      override = english;
+    }
+  }
+  numbers = undefined;
+  plurals = undefined;
+  graphemes = undefined;
 }
 
 export function formatNumber(value: number): string {
@@ -36,28 +60,36 @@ export function nameInitial(name: string): string {
 
 export function t(key: MessageKey, ...values: (string | number)[]): string {
   const args = values.map((value) => (typeof value === 'number' ? formatNumber(value) : value));
-  const localized = globalThis.chrome?.i18n?.getMessage(key, args);
-  if (localized) return localized;
+  if (!override) {
+    const localized = globalThis.chrome?.i18n?.getMessage(key, args);
+    if (localized) return localized;
+  }
 
-  // Also support running the shared modules outside an extension (e.g. unit tests).
-  const entry = english[key];
-  if (!('placeholders' in entry)) return entry.message;
-  const placeholders: Record<string, { content: string }> = entry.placeholders;
-  return entry.message.replace(/\$(\w+)\$/g, (_, name: string) => {
+  const { message, placeholders }: Message = override?.[key] ?? english[key];
+  if (!placeholders) return message;
+  return message.replace(/\$(\w+)\$/g, (_, name: string) => {
     const position = placeholders[name.toLowerCase()]!.content.slice(1);
     return args[Number(position) - 1] ?? '';
   });
 }
 
-export function bridgeError({ errorKey, errorArg }: BridgeFailure): string {
-  // The page may return an unknown key or a response from a previous extension version.
-  if (
-    typeof errorKey !== 'string' ||
-    !errorKey.startsWith('err') ||
-    !Object.hasOwn(english, errorKey)
-  ) {
-    return t('errOperation');
-  }
+export function accountTitle(title?: string): string {
+  return title || t('activeAccount');
+}
+
+function isErrorKey(key: unknown): key is ErrorKey {
+  return typeof key === 'string' && key.startsWith('err') && Object.hasOwn(english, key);
+}
+
+export function formatError({
+  errorKey,
+  errorArg,
+}: {
+  errorKey: string;
+  errorArg?: string;
+}): string {
+  // Stored jobs and page responses can come from a previous extension version.
+  if (!isErrorKey(errorKey)) return t('errOperation');
   return typeof errorArg === 'string' ? t(errorKey, isolate(errorArg)) : t(errorKey);
 }
 

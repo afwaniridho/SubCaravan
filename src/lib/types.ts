@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ErrorKey } from './i18n';
+import { type Language, languageNames } from './languages';
 
 export const BellPreferenceSchema = z.enum(['all', 'personalized', 'none', 'unknown']);
 export type BellPreference = z.infer<typeof BellPreferenceSchema>;
@@ -119,6 +120,18 @@ export const PacingConfigSchema = z.object({
 });
 export type PacingConfig = z.infer<typeof PacingConfigSchema>;
 
+// Older jobs only have a rendered lastMessage. Keep enough context to
+// translate new progress updates while a job is running.
+const JobProgressSchema = z.union([
+  z.enum(['queued', 'resuming', 'retrying']),
+  z.object({
+    index: z.number().int().nonnegative(),
+    errorKey: z.string().optional(),
+    errorArg: z.string().optional(),
+  }),
+]);
+export type JobProgress = z.infer<typeof JobProgressSchema>;
+
 export const TransferJobSchema = z.object({
   id: z.string(),
   action: JobActionSchema,
@@ -134,6 +147,7 @@ export const TransferJobSchema = z.object({
   cursor: z.number().int().nonnegative(),
   items: z.array(JobItemSchema),
   lastMessage: z.string().optional(),
+  progress: JobProgressSchema.optional(),
   usedFallbackEngine: z.boolean().optional(),
 });
 export type TransferJob = z.infer<typeof TransferJobSchema>;
@@ -148,14 +162,23 @@ export type DailyStats = z.infer<typeof DailyStatsSchema>;
 export const ThemePreferenceSchema = z.enum(['system', 'light', 'dark']);
 export type ThemePreference = z.infer<typeof ThemePreferenceSchema>;
 
+export const MIN_DELAY_MS = 250;
+export const MAX_DELAY_MS = 60000;
+
+const delayMs = z
+  .number()
+  .finite()
+  .transform((value) => Math.min(MAX_DELAY_MS, Math.max(MIN_DELAY_MS, Math.round(value))));
+
 export const UserSettingsSchema = z.object({
-  theme: ThemePreferenceSchema,
-  defaultPacing: PacingPresetSchema,
-  customMinDelayMs: z.number().int().min(250).max(60000),
-  customMaxDelayMs: z.number().int().min(250).max(60000),
-  defaultBellSync: BellSyncModeSchema,
-  notifyOnComplete: z.boolean(),
-  preferDomFallback: z.boolean(),
+  language: z.enum(['auto', ...(Object.keys(languageNames) as Language[])]).catch('auto'),
+  theme: ThemePreferenceSchema.catch('system'),
+  defaultPacing: PacingPresetSchema.catch('safe'),
+  customMinDelayMs: delayMs.catch(1800),
+  customMaxDelayMs: delayMs.catch(3500),
+  defaultBellSync: BellSyncModeSchema.catch('keep-default'),
+  notifyOnComplete: z.boolean().catch(true),
+  preferDomFallback: z.boolean().catch(false),
 });
 export type UserSettings = z.infer<typeof UserSettingsSchema>;
 
@@ -185,9 +208,14 @@ export type ExtensionMessage =
   | { type: 'OPEN_WORKSPACE' }
   | { type: 'OPEN_YOUTUBE' };
 
+export interface ErrorDetail {
+  errorKey: ErrorKey;
+  errorArg?: string;
+}
+
 export type ExtensionResponse<T = unknown> =
   | { ok: true; data: T }
-  | { ok: false; error: string; code?: AdapterErrorCode };
+  | ({ ok: false; error: string; code?: AdapterErrorCode } & ErrorDetail);
 
 export type CaptureProgressEvent = {
   type: 'CAPTURE_PROGRESS';
@@ -208,11 +236,9 @@ export type BridgeRequest =
     };
 
 // The YouTube MAIN world cannot access chrome.i18n. Format errors in the worker.
-export type BridgeFailure = {
+export type BridgeFailure = ErrorDetail & {
   ok: false;
   code: AdapterErrorCode;
-  errorKey: ErrorKey;
-  errorArg?: string;
 };
 
 export type BridgeResponse<T = unknown> =

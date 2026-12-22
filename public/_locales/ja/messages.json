@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "自動（ブラウザの言語）"
+  },
   "appearance": {
     "message": "外観"
   },

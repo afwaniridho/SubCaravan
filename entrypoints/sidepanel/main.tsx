@@ -1,15 +1,4 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
 import { AppShell } from '../../src/components/AppShell';
-import { localizeDocument } from '../../src/lib/i18n';
-import '../../src/styles/app.css';
+import { mountPage } from '../../src/components/mountPage';
 
-localizeDocument('appShortName');
-const rootEl = document.getElementById('root');
-if (rootEl) {
-  createRoot(rootEl).render(
-    <StrictMode>
-      <AppShell layout="sidepanel" />
-    </StrictMode>,
-  );
-}
+mountPage('appShortName', (settings) => <AppShell layout="sidepanel" settings={settings} />);

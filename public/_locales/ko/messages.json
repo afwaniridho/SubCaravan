@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "언어"
+  },
+  "languageAuto": {
+    "message": "자동(브라우저 언어)"
+  },
   "appearance": {
     "message": "화면 모드"
   },

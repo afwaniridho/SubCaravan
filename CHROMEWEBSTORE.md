@@ -1,6 +1,6 @@
 # Chrome Web Store, Edge, Firefox & GitHub Launch Kit — SubCaravan
 
-> Last Updated: 2026-12-16 · Release `v1.1.1`
+> Last Updated: 2026-12-16 · Release `v1.1.2`
 
 This guide includes store listing copy for all 19 extension locales. English is the default. Review the localized descriptions and release version before submitting a new package.
 
@@ -23,7 +23,7 @@ Transfer, export, back up & bulk unsubscribe YouTube subscriptions across accoun
 Transfer, back up, export, and manage your YouTube™ channel subscriptions across accounts in minutes — free, open-source, 100% local, and with zero API keys or OAuth setup.
 
 WHY SUBCARAVAN
-Move subscriptions between personal, work, and Brand Accounts in your browser. SubCaravan works with any YouTube interface language, skips channels you already follow, and lets you import Google Takeout archives. The extension follows your browser’s display language, with 19 supported languages and English as the fallback.
+Move subscriptions between personal, work, and Brand Accounts in your browser. SubCaravan works with any YouTube interface language, skips channels you already follow, and lets you import Google Takeout archives. Choose from 19 languages in Settings or follow your browser’s display language, with English as the fallback.
 
 KEY FEATURES
 • Full subscription capture — collect every subscribed channel from your active YouTube session, including Brand Accounts, regardless of your YouTube interface language.
@@ -698,8 +698,8 @@ Transfer, back up, export, and bulk manage YouTube channel subscriptions locally
 
 ## 5. Distribution & Multi-Store Packages
 
-- **Chrome Web Store & Microsoft Edge Add-ons ZIP:** `dist/subcaravan-1.1.1-chrome.zip` (built via `pnpm run zip`)
-- **Firefox Add-ons (AMO) ZIP:** `dist/subcaravan-1.1.1-firefox.zip` (built via `pnpm run zip:firefox`)
+- **Chrome Web Store & Microsoft Edge Add-ons ZIP:** `dist/subcaravan-1.1.2-chrome.zip` (built via `pnpm run zip`)
+- **Firefox Add-ons (AMO) ZIP:** `dist/subcaravan-1.1.2-firefox.zip` (built via `pnpm run zip:firefox`)
 - **Visibility:** `Public`
 - **Regions:** `All regions`
 
@@ -727,8 +727,8 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 
 ### Post-Publish Growth Steps
 1. **Verify Official URL in Google Search Console:** Verify `https://afwaniridho.github.io/SubCaravan/`, submit `https://afwaniridho.github.io/SubCaravan/sitemap.xml`, and attach the verified domain as the **Official URL** in Chrome Web Store Developer Dashboard.
-2. **Nominate for the CWS Featured Badge:** Once `v1.1.1` is live with all 5 screenshots, promo tiles, Official URL, and clean privacy practices, submit a self-nomination via Chrome Web Store One Stop Support.
-3. **Cross-Publish to Microsoft Edge Add-ons & Firefox AMO:** Upload `dist/subcaravan-1.1.1-chrome.zip` to Microsoft Partner Center and `dist/subcaravan-1.1.1-firefox.zip` to addons.mozilla.org.
+2. **Nominate for the CWS Featured Badge:** Once `v1.1.2` is live with all 5 screenshots, promo tiles, Official URL, and clean privacy practices, submit a self-nomination via Chrome Web Store One Stop Support.
+3. **Cross-Publish to Microsoft Edge Add-ons & Firefox AMO:** Upload `dist/subcaravan-1.1.2-chrome.zip` to Microsoft Partner Center and `dist/subcaravan-1.1.2-firefox.zip` to addons.mozilla.org.
 4. **Organic Community Launch:** Share on Hacker News (`Show HN`), AlternativeTo (as an open-source alternative to SubShift & YouTube Subscriptions Transfer), and helpful posts in `r/chrome_extensions`, `r/firefox`, `r/youtube`, `r/degoogle`, `r/NewPipe`, and `r/rss`.
 
 ---
@@ -737,7 +737,8 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 
 | Version | Date | Changes | Status |
 | :--- | :--- | :--- | :--- |
-| `1.1.1` | 2026-12-16 | Localized the extension UI and store metadata for 19 locales, including Spanish and right-to-left Arabic. English remains the default. | Ready for Submission |
+| `1.1.2` | 2026-12-16 | Choose among 19 languages independently of the browser. The toolbar and transfer progress update immediately. Fixed lost settings during rapid edits and invalid delay entry. | Ready for Submission |
+| `1.1.1` | 2026-12-16 | Localized the extension UI and store metadata for 19 locales, including Spanish and right-to-left Arabic. English remains the default. | Previous version |
 | `1.1.0` | 2026-12-03 | Added 10-language store localization (`_locales/`), first-install quick-start guide, dismissible post-success rating banner, 5 framed `1280×800` store screenshots, GitHub Pages SEO landing site, and upgraded store copy. | Previous version |
 | `1.0.0` | 2026-11-28 | Initial Chromium & Firefox MV3 release with full subscription capture, Brand Account detection, localized Takeout/OPML import & export, Smart Diff, adaptive pacing, bell sync, and safe bulk unsubscribe. | Published |
 
@@ -748,4 +749,4 @@ youtube youtube-subscriptions youtube-subscriptions-transfer youtube-subscriptio
 - [x] Zero remotely hosted code, zero analytics, zero external network requests
 - [x] First-install onboarding guide (`entrypoints/welcome/`) and dismissible rating banner (`src/components/RatingBanner.tsx`)
 - [x] All 5 `store-assets/screenshot-*.png` and promo tiles verified as 24-bit opaque RGB PNGs
-- [x] `dist/subcaravan-1.1.1-chrome.zip` and `dist/subcaravan-1.1.1-firefox.zip` built and verified clean
+- [x] `dist/subcaravan-1.1.2-chrome.zip` and `dist/subcaravan-1.1.2-firefox.zip` built and verified clean

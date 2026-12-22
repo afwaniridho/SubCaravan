@@ -1,9 +1,10 @@
 import { ShieldCheck, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { formatPacingRange, t } from '../lib/i18n';
-import { clearAllLocalData, PACING_PRESETS, saveSettings } from '../lib/storage';
-import { applyThemePreference, getResolvedSystemTheme } from '../lib/theme';
-import type { UserSettings } from '../lib/types';
+import { languageNames } from '../lib/languages';
+import { clearAllLocalData, PACING_PRESETS, updateSettings } from '../lib/storage';
+import { getResolvedSystemTheme } from '../lib/theme';
+import { MAX_DELAY_MS, MIN_DELAY_MS, type UserSettings } from '../lib/types';
 import { ConfirmDialog } from './ConfirmDialog';
 import { BellSelect, SelectField } from './SelectField';
 
@@ -12,18 +13,44 @@ interface SettingsViewProps {
   onRefreshState: () => Promise<void>;
 }
 
+function DelayField({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  // Keep partial input like "1" intact while storage normalizes the delay.
+  const [draft, setDraft] = useState<string>();
+  return (
+    <div>
+      <label htmlFor={id} className="text-[11.5px] text-[var(--sc-muted)] block mb-1">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="number"
+        min={MIN_DELAY_MS}
+        max={MAX_DELAY_MS}
+        value={draft ?? value}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          onChange(Number(event.target.value));
+        }}
+        onBlur={() => setDraft(undefined)}
+        className="w-full px-2.5 py-1.5 sc-inner bg-[var(--sc-surface-subtle)] border border-[var(--sc-border)] text-[12.5px] tabular-nums"
+      />
+    </div>
+  );
+}
+
 export function SettingsView({ settings, onRefreshState }: SettingsViewProps) {
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const systemTheme = getResolvedSystemTheme();
-
-  async function updateSettings(patch: Partial<UserSettings>) {
-    const next = { ...settings, ...patch };
-    if (patch.theme) {
-      applyThemePreference(patch.theme);
-    }
-    await saveSettings(next);
-    await onRefreshState();
-  }
 
   return (
     <div className="space-y-3">
@@ -51,6 +78,14 @@ export function SettingsView({ settings, onRefreshState }: SettingsViewProps) {
             </button>
           ))}
         </div>
+        <SelectField
+          id="sc-language"
+          label={t('language')}
+          value={settings.language}
+          onChange={(language) => void updateSettings({ language })}
+          options={{ auto: t('languageAuto'), ...languageNames }}
+          optionLanguage={(key) => (key === 'auto' ? undefined : key)}
+        />
       </section>
 
       <section className="sc-card p-4 space-y-3">
@@ -69,48 +104,18 @@ export function SettingsView({ settings, onRefreshState }: SettingsViewProps) {
         />
 
         <div className="grid grid-cols-2 gap-2">
-          <div>
-            <label
-              htmlFor="sc-min-delay"
-              className="text-[11.5px] text-[var(--sc-muted)] block mb-1"
-            >
-              {t('minDelay')}
-            </label>
-            <input
-              id="sc-min-delay"
-              type="number"
-              min={250}
-              max={60000}
-              value={settings.customMinDelayMs}
-              onChange={(e) =>
-                void updateSettings({
-                  customMinDelayMs: Math.max(250, Number(e.target.value) || 250),
-                })
-              }
-              className="w-full px-2.5 py-1.5 sc-inner bg-[var(--sc-surface-subtle)] border border-[var(--sc-border)] text-[12.5px] tabular-nums"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="sc-max-delay"
-              className="text-[11.5px] text-[var(--sc-muted)] block mb-1"
-            >
-              {t('maxDelay')}
-            </label>
-            <input
-              id="sc-max-delay"
-              type="number"
-              min={250}
-              max={60000}
-              value={settings.customMaxDelayMs}
-              onChange={(e) =>
-                void updateSettings({
-                  customMaxDelayMs: Math.max(250, Number(e.target.value) || 250),
-                })
-              }
-              className="w-full px-2.5 py-1.5 sc-inner bg-[var(--sc-surface-subtle)] border border-[var(--sc-border)] text-[12.5px] tabular-nums"
-            />
-          </div>
+          <DelayField
+            id="sc-min-delay"
+            label={t('minDelay')}
+            value={settings.customMinDelayMs}
+            onChange={(customMinDelayMs) => void updateSettings({ customMinDelayMs })}
+          />
+          <DelayField
+            id="sc-max-delay"
+            label={t('maxDelay')}
+            value={settings.customMaxDelayMs}
+            onChange={(customMaxDelayMs) => void updateSettings({ customMaxDelayMs })}
+          />
         </div>
 
         <BellSelect

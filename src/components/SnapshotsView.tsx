@@ -41,17 +41,18 @@ export function SnapshotsView({ snapshots, onLoadInMigrate, onRefreshState }: Sn
     void recordSuccessfulOutcome(1).then(setRatingState);
   };
 
+  const locale = getLocale();
   const filtered = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase(getLocale());
+    const q = query.trim().toLocaleLowerCase(locale);
     if (!q) return snapshots;
     return snapshots.filter(
       (s) =>
-        s.name.toLocaleLowerCase(getLocale()).includes(q) ||
-        (s.accountName?.toLocaleLowerCase(getLocale()).includes(q) ?? false) ||
-        t(snapshotSources[s.source]).toLocaleLowerCase(getLocale()).includes(q) ||
-        s.source.toLocaleLowerCase(getLocale()).includes(q),
+        s.name.toLocaleLowerCase(locale).includes(q) ||
+        (s.accountName?.toLocaleLowerCase(locale).includes(q) ?? false) ||
+        t(snapshotSources[s.source]).toLocaleLowerCase(locale).includes(q) ||
+        s.source.toLocaleLowerCase(locale).includes(q),
     );
-  }, [query, snapshots]);
+  }, [query, snapshots, locale]);
 
   return (
     <div className="space-y-3">

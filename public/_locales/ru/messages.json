@@ -695,6 +695,12 @@
       }
     }
   },
+  "language": {
+    "message": "Язык"
+  },
+  "languageAuto": {
+    "message": "Автоматически (язык браузера)"
+  },
   "appearance": {
     "message": "Оформление"
   },

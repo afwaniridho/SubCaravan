@@ -8,7 +8,7 @@ import {
   isolate,
   t,
 } from '../../lib/i18n';
-import { getJobCounts } from '../../lib/jobEngine';
+import { getJobCounts, getJobMessage } from '../../lib/jobEngine';
 import { formatDurationMs } from '../../lib/runtime';
 import { PACING_PRESETS, YOUTUBE_DAILY_SAFE_CAP } from '../../lib/storage';
 import type {
@@ -204,7 +204,7 @@ export function RunStep({
             {activeJob.action === 'subscribe' ? t('subscribing') : t('unsubscribing')}
           </h2>
           <p role="status" aria-live="polite" className="text-[12px] text-[var(--sc-muted)] mt-0.5">
-            {activeJob.lastMessage ?? t('working')}
+            {getJobMessage(activeJob)}
           </p>
         </div>
         <span className="text-[12.5px] font-semibold tabular-nums shrink-0">

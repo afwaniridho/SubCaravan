@@ -42,20 +42,17 @@ describe('jobEngine', () => {
   it('localizes worker-created backups, progress and completion notifications', async () => {
     const storage = createMemoryStorage();
     const onNotify = vi.fn();
+    const { DEFAULT_SETTINGS, STORAGE_KEYS } = await import('../src/lib/storage');
+    await storage.set({ [STORAGE_KEYS.settings]: { ...DEFAULT_SETTINGS, language: 'es' } });
     vi.stubGlobal('chrome', {
-      i18n: {
-        getMessage(key: keyof typeof spanish, args: string[] = []) {
-          const entry = spanish[key];
-          if (!('placeholders' in entry)) return entry.message;
-          const placeholders: Record<string, { content: string }> = entry.placeholders;
-          return entry.message.replace(
-            /\$(\w+)\$/g,
-            (_, name: string) =>
-              args[Number(placeholders[name.toLowerCase()]!.content.slice(1)) - 1] ?? '',
-          );
-        },
-      },
+      runtime: { getURL: (path: string) => path },
+      storage: { local: storage, onChanged: { addListener: vi.fn() } },
+      i18n: { getMessage: () => 'en' },
     });
+    vi.stubGlobal('fetch', async () => Response.json(spanish));
+    const { startSettingsSync } = await import('../src/lib/settingsSync');
+    const { ready } = startSettingsSync();
+    await ready();
     const { startJob, processNextJobItem } = await import('../src/lib/jobEngine');
     const job = await startJob(
       {
@@ -79,6 +76,50 @@ describe('jobEngine', () => {
       spanish.completeTitle.message,
       'Correctas (1) · Omitidas (0) · Fallidas (0)',
     );
+  });
+
+  it('retranslates active progress without rewriting stored reports or older messages', async () => {
+    const { startJob, processNextJobItem, getJobMessage, pauseJob, resumeJob } = await import(
+      '../src/lib/jobEngine'
+    );
+    const { setLanguage, isolate, t } = await import('../src/lib/i18n');
+    const { PACING_PRESETS } = await import('../src/lib/storage');
+    const storage = createMemoryStorage();
+    const queued = await startJob(
+      {
+        action: 'subscribe',
+        channels: CHANNELS,
+        pacing: PACING_PRESETS.safe,
+        bellSync: 'keep-default',
+      },
+      { storage },
+    );
+    await processNextJobItem({ storage, executeItem: async () => ({ ok: true }) });
+    const success = await getActiveJob(storage);
+    await processNextJobItem({
+      storage,
+      executeItem: async () => ({
+        ok: false,
+        errorCode: 'NOT_FOUND',
+        errorDetail: { errorKey: 'errInvalidHandle', errorArg: '@missing' },
+      }),
+    });
+    const failed = await getActiveJob(storage);
+    const paused = await pauseJob({ storage });
+    const resumed = await resumeJob({ storage });
+
+    vi.stubGlobal('chrome', { runtime: { getURL: (path: string) => path } });
+    vi.stubGlobal('fetch', async () => Response.json(spanish));
+    await setLanguage('es');
+    expect(getJobMessage(queued)).toBe('En cola · 3 canales');
+    expect(getJobMessage(success!)).toBe(t('subscribedTo', isolate('Channel One')));
+    expect(getJobMessage(failed!)).toBe(
+      t('channelFailed', isolate('Channel Two'), t('errInvalidHandle', isolate('@missing'))),
+    );
+    expect(failed?.items[1]?.errorMessage).toContain('@missing');
+    expect(getJobMessage(paused!)).toBe(spanish.pausedByUser.message);
+    expect(getJobMessage(resumed!)).toBe(spanish.resuming.message);
+    expect(getJobMessage({ ...queued, progress: undefined })).toBe('Queued · 3 channels');
   });
 
   it('updates items by exact index so an earlier failure is never overwritten by a later success', async () => {

@@ -4,6 +4,7 @@ import {
   type ChannelRecord,
   type DailyStats,
   DailyStatsSchema,
+  MIN_DELAY_MS,
   type PacingConfig,
   type PacingPreset,
   type RatingPromptState,
@@ -32,15 +33,7 @@ export const DEFAULT_RATING_PROMPT_STATE: RatingPromptState = {
   completedActions: 0,
 };
 
-export const DEFAULT_SETTINGS: UserSettings = {
-  theme: 'system',
-  defaultPacing: 'safe',
-  customMinDelayMs: 1800,
-  customMaxDelayMs: 3500,
-  defaultBellSync: 'keep-default',
-  notifyOnComplete: true,
-  preferDomFallback: false,
-};
+export const DEFAULT_SETTINGS = UserSettingsSchema.parse({});
 
 export const PACING_PRESETS: Record<Exclude<PacingPreset, 'custom'>, PacingConfig> = {
   safe: {
@@ -73,7 +66,7 @@ export function buildPacingConfig(settings: UserSettings, preset?: PacingPreset)
   if (chosen === 'safe' || chosen === 'balanced') {
     return PACING_PRESETS[chosen];
   }
-  const min = Math.max(250, settings.customMinDelayMs);
+  const min = Math.max(MIN_DELAY_MS, settings.customMinDelayMs);
   const max = Math.max(min, settings.customMaxDelayMs);
   return {
     preset: 'custom',
@@ -108,11 +101,17 @@ export async function getSettings(backend = chromeStorageBackend): Promise<UserS
   return parsed.success ? parsed.data : DEFAULT_SETTINGS;
 }
 
-export async function saveSettings(
-  settings: UserSettings,
+// The side panel and workspace can edit the same object before either page
+// re-renders. Merge each patch under one lock shared by extension pages.
+export async function updateSettings(
+  patch: Partial<UserSettings>,
   backend = chromeStorageBackend,
 ): Promise<void> {
-  await backend.set({ [STORAGE_KEYS.settings]: settings });
+  await navigator.locks.request(STORAGE_KEYS.settings, async () => {
+    const current = await getSettings(backend);
+    const settings = UserSettingsSchema.parse({ ...current, ...patch });
+    await backend.set({ [STORAGE_KEYS.settings]: settings });
+  });
 }
 
 export async function getSnapshots(backend = chromeStorageBackend): Promise<Snapshot[]> {
